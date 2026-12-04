@@ -1,0 +1,63 @@
+{
+ "_comment": "Curated mapping from an observed identity string to a catalog record. catalog_ref/candidates are '<repo>:<path>' at the commit pinned in sources.json. link_status: exact_commit | name_match | family_only | ambiguous | no_catalog_record. A link never upgrades evidence; it only says which record the run is about.",
+ "hardware": {
+  "NVIDIA GeForce RTX 5070 Ti": {
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded"
+  },
+  "NVIDIA RTX PRO 4000 Blackwell SFF Edition": {
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed card name equals spec.model_name of nvidia-rtx-pro-4000-blackwell-sff"
+  },
+  "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)": {
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ]
+  }
+ },
+ "engine": {
+  "llama.cpp@620d2225cc436ab0b001e3200e590e3b286ef9ab": {
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "exact_commit",
+   "link_basis": "build receipt runtime_commit equals the source commit in the provenance URLs of inference-llama-cpp v0.7.0"
+  },
+  "llama.cpp@c06f84160": {
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, different commit from the catalog record (620d222); the catalog record also lists no vulkan backend"
+  },
+  "llama.cpp@45b6604b2": {
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, contributor-stated commit differs from the catalog record; no vulkan backend in the record"
+  },
+  "llama.cpp@unknown": {
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "llama-server named without commit or build"
+  },
+  "transformers@5.0.0": {
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no inference_engine record for Hugging Face Transformers in catalog/proposals at the pinned commit"
+  }
+ },
+ "model": {
+  "HuggingFaceTB/SmolLM2-135M-Instruct": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "no model record at the pinned commit; the run pins revision and file hashes"},
+  "ibm-granite/granite-3.1-1b-a400m-instruct": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "no model record at the pinned commit; the run pins revision and file hashes"},
+  "bartowski/SmolLM2-135M-Instruct-GGUF": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "no model record at the pinned commit; artifact pinned by evidence/mr09-smollm2-f16-gguf.json"},
+  "Qwen3 4B Instruct Awq": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "contributor label only; no repository, revision or hash"},
+  "Qwen-Agentworld-35B-A3B": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "contributor label only; no repository, revision or hash"},
+  "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (GGUF, two shards)": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "no model record; repository and revision are pinned in the record"},
+  "Qwen3-Coder-30B-A3B-Instruct-Q6_K": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "file label only; no repository, revision or hash"},
+  "Qwen3.8-27B-UD-IQ4_XS": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "file label only; no repository, revision or hash"},
+  "Qwen3-Coder-Next-UD-Q4_K_XL": {"catalog_ref": null, "link_status": "no_catalog_record", "link_basis": "file label only; no repository, revision or hash"}
+ }
+}

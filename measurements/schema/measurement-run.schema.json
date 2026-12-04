@@ -1,0 +1,108 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/measurements/schema/measurement-run.schema.json",
+ "title": "measurement_run (vNext proposal, data-quality draft)",
+ "description": "What was run. Everything here must match before two results are compared. Unknown stays null; a null limits use, it never blocks storage. Not part of frozen contracts/v1.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["run_id", "origin", "record_class", "verification", "review_disposition", "hardware", "model", "engine", "settings", "workload", "system", "repeats", "supersedes", "gaps", "notes"],
+ "properties": {
+  "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+  "origin": {"$ref": "#/$defs/origin"},
+  "record_class": {"const": "individual_run"},
+  "verification": {"enum": ["verified_individual_run", "unverified_individual_run", "unverified_contributor_report"]},
+  "review_disposition": {"type": "string", "description": "Source label copied verbatim; never upgraded by import."},
+  "hardware": {
+   "type": "object", "additionalProperties": false,
+   "required": ["observed_name", "catalog_ref", "link_status", "link_basis", "candidates", "device_count", "memory_kind", "installed_memory_bytes", "gpu_addressable_memory_bytes", "power_limit_w"],
+   "properties": {
+    "observed_name": {"type": ["string", "null"]},
+    "catalog_ref": {"$ref": "#/$defs/ref"}, "link_status": {"$ref": "#/$defs/link_status"},
+    "link_basis": {"type": ["string", "null"]}, "candidates": {"$ref": "#/$defs/candidates"},
+    "device_count": {"type": ["integer", "null"], "minimum": 1},
+    "memory_kind": {"enum": ["dedicated", "unified", null]},
+    "installed_memory_bytes": {"type": ["integer", "null"], "minimum": 0},
+    "gpu_addressable_memory_bytes": {"type": ["integer", "null"], "minimum": 0},
+    "power_limit_w": {"type": ["number", "null"], "minimum": 0}
+   }
+  },
+  "model": {
+   "type": "object", "additionalProperties": false,
+   "required": ["observed_id", "catalog_ref", "link_status", "link_basis", "candidates", "revision", "format", "weight_dtype", "quantization", "artifacts"],
+   "properties": {
+    "observed_id": {"type": ["string", "null"]},
+    "catalog_ref": {"$ref": "#/$defs/ref"}, "link_status": {"$ref": "#/$defs/link_status"},
+    "link_basis": {"type": ["string", "null"]}, "candidates": {"$ref": "#/$defs/candidates"},
+    "revision": {"type": ["string", "null"]}, "format": {"type": ["string", "null"]},
+    "weight_dtype": {"type": ["string", "null"]}, "quantization": {"type": ["string", "null"]},
+    "artifacts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["file", "sha256"],
+     "properties": {"file": {"type": "string"}, "bytes": {"type": ["integer", "null"]}, "sha256": {"$ref": "#/$defs/sha256_or_null"}}}}
+   }
+  },
+  "engine": {
+   "type": "object", "additionalProperties": false,
+   "required": ["name", "version", "commit", "binary_sha256", "artifacts", "backend", "command", "catalog_ref", "link_status", "link_basis", "candidates"],
+   "properties": {
+    "name": {"type": ["string", "null"]}, "version": {"type": ["string", "null"]},
+    "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$"},
+    "binary_sha256": {"$ref": "#/$defs/sha256_or_null"},
+    "artifacts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["file", "sha256"],
+     "properties": {"file": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256_or_null"}}}},
+    "backend": {"type": ["string", "null"], "description": "Free text on purpose: v1 has no vulkan value (research #46/#47)."},
+    "command": {"type": ["string", "null"]},
+    "catalog_ref": {"$ref": "#/$defs/ref"}, "link_status": {"$ref": "#/$defs/link_status"},
+    "link_basis": {"type": ["string", "null"]}, "candidates": {"$ref": "#/$defs/candidates"}
+   }
+  },
+  "settings": {
+   "type": "object", "additionalProperties": false,
+   "required": ["context_tokens", "parallel_sequences", "batch", "ubatch", "kv_cache_type", "flash_attention", "speculative_decoding", "offload", "basis"],
+   "properties": {
+    "context_tokens": {"type": ["integer", "null"], "minimum": 0},
+    "parallel_sequences": {"type": ["integer", "null"], "minimum": 1},
+    "batch": {"type": ["integer", "null"], "minimum": 1}, "ubatch": {"type": ["integer", "null"], "minimum": 1},
+    "kv_cache_type": {"type": ["string", "null"]}, "flash_attention": {"type": ["boolean", "null"]},
+    "speculative_decoding": {"type": ["boolean", "null"]}, "offload": {"type": ["boolean", "null"]},
+    "basis": {"type": ["string", "null"]}
+   }
+  },
+  "workload": {
+   "type": "object", "additionalProperties": false,
+   "required": ["harness", "harness_sha256", "protocol_sha256", "prompt_tokens", "output_tokens", "warmup", "cache_state", "seed"],
+   "properties": {
+    "harness": {"type": ["string", "null"]}, "harness_sha256": {"$ref": "#/$defs/sha256_or_null"},
+    "protocol_sha256": {"$ref": "#/$defs/sha256_or_null"},
+    "prompt_tokens": {"type": ["integer", "null"], "minimum": 0}, "output_tokens": {"type": ["integer", "null"], "minimum": 0},
+    "warmup": {"type": ["boolean", "null"]}, "cache_state": {"type": ["string", "null"]}, "seed": {"type": ["integer", "null"]}
+   }
+  },
+  "system": {
+   "type": "object", "additionalProperties": false, "required": ["os", "kernel", "driver", "runtime_versions"],
+   "properties": {"os": {"type": ["string", "null"]}, "kernel": {"type": ["string", "null"]}, "driver": {"type": ["string", "null"]},
+    "runtime_versions": {"type": "object", "additionalProperties": {"type": "string"}}}
+  },
+  "repeats": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/repeat"}},
+  "supersedes": {"type": ["string", "null"], "description": "run_id this corrected run replaces; the old row is kept."},
+  "gaps": {"type": "array", "items": {"type": "string"}},
+  "notes": {"type": "array", "items": {"type": "string"}}
+ },
+ "$defs": {
+  "origin": {"type": "object", "additionalProperties": false, "required": ["repository", "commit", "pull_request"],
+   "properties": {"repository": {"type": "string"}, "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "pull_request": {"type": ["string", "null"]}}},
+  "ref": {"type": ["string", "null"], "pattern": "^(research|hardware):[^:]+\\.json$"},
+  "candidates": {"type": "array", "items": {"type": "string", "pattern": "^(research|hardware):[^:]+\\.json$"}},
+  "link_status": {"enum": ["exact_commit", "name_match", "family_only", "ambiguous", "no_catalog_record", "unmapped", null]},
+  "sha256_or_null": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+  "repeat": {"type": "object", "additionalProperties": false,
+   "required": ["repeat", "source_path", "source_sha256", "started_utc", "finished_utc", "status", "integrity"],
+   "properties": {
+    "repeat": {"type": "integer", "minimum": 1}, "source_path": {"type": "string"},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "started_utc": {"type": ["string", "null"]}, "finished_utc": {"type": ["string", "null"]},
+    "status": {"type": "string"},
+    "integrity": {"type": "object", "additionalProperties": false, "required": ["status", "reference_path"],
+     "properties": {"status": {"enum": ["matched_in_tree_reference", "no_in_tree_reference", "external_evidence_unfetched"]},
+      "reference_path": {"type": ["string", "null"]}}}
+   }}
+ }
+}

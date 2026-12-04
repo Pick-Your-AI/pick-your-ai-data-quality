@@ -1,0 +1,5334 @@
+[
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/initial_cuda_reported_free_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/initial_cuda_reported_free_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "driver_free_bytes",
+  "phase": "pre_run",
+  "scope": "device:cuda:0",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 15769534464,
+   "median": 15769534464,
+   "mean": null,
+   "max": 15769534464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/native_kv_prefill_payload_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/native_kv_prefill_payload_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "kv_payload_bytes",
+  "phase": "prefill",
+  "scope": "kv_tensors",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 12582912,
+   "median": 12582912,
+   "mean": null,
+   "max": 12582912
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/baseline/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/baseline/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/baseline/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/baseline/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/baseline/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/baseline/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/baseline/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/baseline/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/decode/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/decode/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2691935744,
+   "median": 2691935744,
+   "mean": null,
+   "max": 2691935744
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/decode/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/decode/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2740977664,
+   "median": 2740977664,
+   "mean": null,
+   "max": 2740977664
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/decode/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/decode/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2697602048,
+   "median": 2697602048,
+   "mean": null,
+   "max": 2697602048
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/decode/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/decode/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2740977664,
+   "median": 2740977664,
+   "mean": null,
+   "max": 2740977664
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/loading/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/loading/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2669257728,
+   "median": 2669257728,
+   "mean": null,
+   "max": 2669257728
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/loading/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/loading/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2675965952,
+   "median": 2675965952,
+   "mean": null,
+   "max": 2675965952
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/loading/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/loading/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2669257728,
+   "median": 2669257728,
+   "mean": null,
+   "max": 2669257728
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/loading/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/loading/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2675965952,
+   "median": 2675965952,
+   "mean": null,
+   "max": 2675965952
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/prefill/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/prefill/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2690461696,
+   "median": 2690461696,
+   "mean": null,
+   "max": 2690461696
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/prefill/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/prefill/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2740977664,
+   "median": 2740977664,
+   "mean": null,
+   "max": 2740977664
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/prefill/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/prefill/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2711454720,
+   "median": 2711454720,
+   "mean": null,
+   "max": 2711454720
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/prefill/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/prefill/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2740977664,
+   "median": 2740977664,
+   "mean": null,
+   "max": 2740977664
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/steady_state/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/steady_state/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2691935744,
+   "median": 2691935744,
+   "mean": null,
+   "max": 2691935744
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/steady_state/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/steady_state/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2740977664,
+   "median": 2740977664,
+   "mean": null,
+   "max": 2740977664
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/steady_state/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/steady_state/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2691935744,
+   "median": 2691935744,
+   "mean": null,
+   "max": 2691935744
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/steady_state/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/steady_state/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2740977664,
+   "median": 2740977664,
+   "mean": null,
+   "max": 2740977664
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/warmup/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/warmup/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2681073664,
+   "median": 2681073664,
+   "mean": null,
+   "max": 2681073664
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/warmup/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/warmup/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "current_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2707423232,
+   "median": 2707423232,
+   "mean": null,
+   "max": 2707423232
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/warmup/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/warmup/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2686198272,
+   "median": 2686198272,
+   "mean": null,
+   "max": 2686198272
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "granite31-2026-10-18/mr09-results-summary.json#/cells/GM1/phases/warmup/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+  "source_sha256": "08c7a78d9d908616ce9495e8f94133ca8a0a3ca56d546effebc701d41f9f58d2",
+  "pointer": "/cells/GM1/phases/warmup/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-GM1",
+  "metric": "peak_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 2707423232,
+   "median": 2707423232,
+   "mean": null,
+   "max": 2707423232
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "local-comparison-2026-10-19/comparison-summary.json#/observations[*]/exact_admitted_live_buffer_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/local-comparison-2026-10-19/comparison-summary.json",
+  "source_sha256": "59148c7ea0007ea7e61e96f3723b42d74243085a333caf00f44dbfe76aad69bb",
+  "pointer": "/observations[*]/exact_admitted_live_buffer_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-llamacpp-H1",
+  "metric": "managed_device_live_bytes",
+  "phase": "initialized",
+  "scope": "device:CUDA0 managed buffers",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301674752,
+   "median": 301674752,
+   "mean": null,
+   "max": 301674752
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "one prospective H1 configuration, three descriptive supplemental comparisons; receiving acceptance pending",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/initial_cuda_reported_free_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/initial_cuda_reported_free_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "driver_free_bytes",
+  "phase": "pre_run",
+  "scope": "device:cuda:0",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 15769534464,
+   "median": 15769534464,
+   "mean": null,
+   "max": 15769534464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/native_kv_prefill_payload_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/native_kv_prefill_payload_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "kv_payload_bytes",
+  "phase": "prefill",
+  "scope": "kv_tensors",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 5898240,
+   "median": 5898240,
+   "mean": null,
+   "max": 5898240
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/baseline/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/baseline/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/baseline/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/baseline/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/baseline/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/baseline/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/baseline/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/baseline/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/decode/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/decode/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 284212224,
+   "median": 284212224,
+   "mean": null,
+   "max": 284212224
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/decode/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/decode/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 312475648,
+   "median": 312475648,
+   "mean": null,
+   "max": 312475648
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/decode/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/decode/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 286668800,
+   "median": 286668800,
+   "mean": null,
+   "max": 286668800
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/decode/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/decode/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 312475648,
+   "median": 312475648,
+   "mean": null,
+   "max": 312475648
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/loading/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/loading/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/loading/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/loading/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/loading/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/loading/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/loading/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/loading/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/prefill/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/prefill/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 283573248,
+   "median": 283573248,
+   "mean": null,
+   "max": 283573248
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/prefill/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/prefill/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 312475648,
+   "median": 312475648,
+   "mean": null,
+   "max": 312475648
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/prefill/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/prefill/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 293047808,
+   "median": 293047808,
+   "mean": null,
+   "max": 293047808
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/prefill/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/prefill/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 312475648,
+   "median": 312475648,
+   "mean": null,
+   "max": 312475648
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/steady_state/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/steady_state/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 284212224,
+   "median": 284212224,
+   "mean": null,
+   "max": 284212224
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/steady_state/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/steady_state/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 312475648,
+   "median": 312475648,
+   "mean": null,
+   "max": 312475648
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/steady_state/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/steady_state/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 284212224,
+   "median": 284212224,
+   "mean": null,
+   "max": 284212224
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/steady_state/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/steady_state/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 312475648,
+   "median": 312475648,
+   "mean": null,
+   "max": 312475648
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/warmup/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/warmup/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 279180288,
+   "median": 279180288,
+   "mean": null,
+   "max": 279180288
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/warmup/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/warmup/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "current_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 304087040,
+   "median": 304087040,
+   "mean": null,
+   "max": 304087040
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/warmup/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/warmup/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 280509440,
+   "median": 280509440,
+   "mean": null,
+   "max": 280509440
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D1/phases/warmup/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D1/phases/warmup/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D1",
+  "metric": "peak_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 304087040,
+   "median": 304087040,
+   "mean": null,
+   "max": 304087040
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/initial_cuda_reported_free_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/initial_cuda_reported_free_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "driver_free_bytes",
+  "phase": "pre_run",
+  "scope": "device:cuda:0",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 15769534464,
+   "median": 15769534464,
+   "mean": null,
+   "max": 15769534464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/native_kv_prefill_payload_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/native_kv_prefill_payload_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "kv_payload_bytes",
+  "phase": "prefill",
+  "scope": "kv_tensors",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 47185920,
+   "median": 47185920,
+   "mean": null,
+   "max": 47185920
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/baseline/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/baseline/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/baseline/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/baseline/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/baseline/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/baseline/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/baseline/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/baseline/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/decode/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/decode/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 325514240,
+   "median": 325514240,
+   "mean": null,
+   "max": 325514240
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/decode/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/decode/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 771751936,
+   "median": 771751936,
+   "mean": null,
+   "max": 771751936
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/decode/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/decode/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 344099840,
+   "median": 344099840,
+   "mean": null,
+   "max": 344099840
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/decode/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/decode/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 771751936,
+   "median": 771751936,
+   "mean": null,
+   "max": 771751936
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/loading/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/loading/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/loading/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/loading/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/loading/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/loading/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/loading/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/loading/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/prefill/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/prefill/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 324875264,
+   "median": 324875264,
+   "mean": null,
+   "max": 324875264
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/prefill/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/prefill/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 771751936,
+   "median": 771751936,
+   "mean": null,
+   "max": 771751936
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/prefill/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/prefill/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 714357760,
+   "median": 714357760,
+   "mean": null,
+   "max": 714357760
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/prefill/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/prefill/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 771751936,
+   "median": 771751936,
+   "mean": null,
+   "max": 771751936
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/steady_state/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/steady_state/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 325514240,
+   "median": 325514240,
+   "mean": null,
+   "max": 325514240
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/steady_state/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/steady_state/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 771751936,
+   "median": 771751936,
+   "mean": null,
+   "max": 771751936
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/steady_state/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/steady_state/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 325514240,
+   "median": 325514240,
+   "mean": null,
+   "max": 325514240
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/steady_state/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/steady_state/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 771751936,
+   "median": 771751936,
+   "mean": null,
+   "max": 771751936
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/warmup/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/warmup/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 279194624,
+   "median": 279194624,
+   "mean": null,
+   "max": 279194624
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/warmup/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/warmup/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "current_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 304087040,
+   "median": 304087040,
+   "mean": null,
+   "max": 304087040
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/warmup/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/warmup/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 280523776,
+   "median": 280523776,
+   "mean": null,
+   "max": 280523776
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D2/phases/warmup/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D2/phases/warmup/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D2",
+  "metric": "peak_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 304087040,
+   "median": 304087040,
+   "mean": null,
+   "max": 304087040
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/initial_cuda_reported_free_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/initial_cuda_reported_free_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "driver_free_bytes",
+  "phase": "pre_run",
+  "scope": "device:cuda:0",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 15769534464,
+   "median": 15769534464,
+   "mean": null,
+   "max": 15769534464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/native_kv_prefill_payload_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/native_kv_prefill_payload_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "kv_payload_bytes",
+  "phase": "prefill",
+  "scope": "kv_tensors",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 94371840,
+   "median": 94371840,
+   "mean": null,
+   "max": 94371840
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/baseline/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/baseline/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/baseline/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/baseline/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/baseline/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/baseline/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/baseline/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/baseline/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/decode/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/decode/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 376014848,
+   "median": 376014848,
+   "mean": null,
+   "max": 376014848
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/decode/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/decode/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1235222528,
+   "median": 1235222528,
+   "mean": null,
+   "max": 1235222528
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/decode/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/decode/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 411351040,
+   "median": 411351040,
+   "mean": null,
+   "max": 411351040
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/decode/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/decode/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1235222528,
+   "median": 1235222528,
+   "mean": null,
+   "max": 1235222528
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/loading/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/loading/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/loading/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/loading/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/loading/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/loading/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/loading/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/loading/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/prefill/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/prefill/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 376370176,
+   "median": 376370176,
+   "mean": null,
+   "max": 376370176
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/prefill/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/prefill/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1235222528,
+   "median": 1235222528,
+   "mean": null,
+   "max": 1235222528
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/prefill/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/prefill/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1135920128,
+   "median": 1135920128,
+   "mean": null,
+   "max": 1135920128
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/prefill/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/prefill/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1235222528,
+   "median": 1235222528,
+   "mean": null,
+   "max": 1235222528
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/steady_state/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/steady_state/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 376014848,
+   "median": 376014848,
+   "mean": null,
+   "max": 376014848
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/steady_state/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/steady_state/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1235222528,
+   "median": 1235222528,
+   "mean": null,
+   "max": 1235222528
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/steady_state/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/steady_state/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 376014848,
+   "median": 376014848,
+   "mean": null,
+   "max": 376014848
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/steady_state/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/steady_state/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1235222528,
+   "median": 1235222528,
+   "mean": null,
+   "max": 1235222528
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/warmup/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/warmup/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 280814592,
+   "median": 280814592,
+   "mean": null,
+   "max": 280814592
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/warmup/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/warmup/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "current_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 306184192,
+   "median": 306184192,
+   "mean": null,
+   "max": 306184192
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/warmup/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/warmup/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 283440128,
+   "median": 283440128,
+   "mean": null,
+   "max": 283440128
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D3/phases/warmup/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D3/phases/warmup/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D3",
+  "metric": "peak_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 306184192,
+   "median": 306184192,
+   "mean": null,
+   "max": 306184192
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/initial_cuda_reported_free_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/initial_cuda_reported_free_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "driver_free_bytes",
+  "phase": "pre_run",
+  "scope": "device:cuda:0",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 15769534464,
+   "median": 15769534464,
+   "mean": null,
+   "max": 15769534464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/int4_kv_prefill_payload_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/int4_kv_prefill_payload_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "kv_payload_bytes",
+  "phase": "prefill",
+  "scope": "kv_tensors",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 13271040,
+   "median": 13271040,
+   "mean": null,
+   "max": 13271040
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/baseline/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/baseline/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/baseline/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/baseline/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/baseline/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/baseline/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/baseline/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/baseline/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/decode/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/decode/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 291599360,
+   "median": 291599360,
+   "mean": null,
+   "max": 291599360
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/decode/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/decode/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 723517440,
+   "median": 723517440,
+   "mean": null,
+   "max": 723517440
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/decode/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/decode/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 311782400,
+   "median": 311782400,
+   "mean": null,
+   "max": 311782400
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/decode/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/decode/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 723517440,
+   "median": 723517440,
+   "mean": null,
+   "max": 723517440
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/loading/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/loading/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/loading/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/loading/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/loading/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/loading/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/loading/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/loading/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/prefill/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/prefill/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 290960384,
+   "median": 290960384,
+   "mean": null,
+   "max": 290960384
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/prefill/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/prefill/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 723517440,
+   "median": 723517440,
+   "mean": null,
+   "max": 723517440
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/prefill/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/prefill/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 682015744,
+   "median": 682015744,
+   "mean": null,
+   "max": 682015744
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/prefill/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/prefill/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 723517440,
+   "median": 723517440,
+   "mean": null,
+   "max": 723517440
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/steady_state/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/steady_state/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 291599360,
+   "median": 291599360,
+   "mean": null,
+   "max": 291599360
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/steady_state/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/steady_state/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 723517440,
+   "median": 723517440,
+   "mean": null,
+   "max": 723517440
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/steady_state/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/steady_state/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 291599360,
+   "median": 291599360,
+   "mean": null,
+   "max": 291599360
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/steady_state/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/steady_state/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 723517440,
+   "median": 723517440,
+   "mean": null,
+   "max": 723517440
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/warmup/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/warmup/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 278150144,
+   "median": 278150144,
+   "mean": null,
+   "max": 278150144
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/warmup/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/warmup/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "current_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 304087040,
+   "median": 304087040,
+   "mean": null,
+   "max": 304087040
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/warmup/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/warmup/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 279528448,
+   "median": 279528448,
+   "mean": null,
+   "max": 279528448
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D4/phases/warmup/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D4/phases/warmup/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D4",
+  "metric": "peak_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 304087040,
+   "median": 304087040,
+   "mean": null,
+   "max": 304087040
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/initial_cuda_reported_free_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/initial_cuda_reported_free_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "driver_free_bytes",
+  "phase": "pre_run",
+  "scope": "device:cuda:0",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 15769534464,
+   "median": 15769534464,
+   "mean": null,
+   "max": 15769534464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/int4_kv_prefill_payload_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/int4_kv_prefill_payload_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "kv_payload_bytes",
+  "phase": "prefill",
+  "scope": "kv_tensors",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 26542080,
+   "median": 26542080,
+   "mean": null,
+   "max": 26542080
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/baseline/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/baseline/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/baseline/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/baseline/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/baseline/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/baseline/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_allocated_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/baseline/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/baseline/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_reserved_bytes",
+  "phase": "baseline",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 0,
+   "median": 0,
+   "mean": null,
+   "max": 0
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/decode/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/decode/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 305624064,
+   "median": 305624064,
+   "mean": null,
+   "max": 305624064
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/decode/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/decode/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1132462080,
+   "median": 1132462080,
+   "mean": null,
+   "max": 1132462080
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/decode/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/decode/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_allocated_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 344936448,
+   "median": 344936448,
+   "mean": null,
+   "max": 344936448
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/decode/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/decode/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_reserved_bytes",
+  "phase": "decode",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1132462080,
+   "median": 1132462080,
+   "mean": null,
+   "max": 1132462080
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/loading/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/loading/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/loading/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/loading/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/loading/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/loading/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_allocated_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 269054464,
+   "median": 269054464,
+   "mean": null,
+   "max": 269054464
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/loading/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/loading/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_reserved_bytes",
+  "phase": "loading",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 301989888,
+   "median": 301989888,
+   "mean": null,
+   "max": 301989888
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/prefill/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/prefill/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 304346112,
+   "median": 304346112,
+   "mean": null,
+   "max": 304346112
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/prefill/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/prefill/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1130364928,
+   "median": 1130364928,
+   "mean": null,
+   "max": 1130364928
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/prefill/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/prefill/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_allocated_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1067992064,
+   "median": 1067992064,
+   "mean": null,
+   "max": 1067992064
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/prefill/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/prefill/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_reserved_bytes",
+  "phase": "prefill",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1130364928,
+   "median": 1130364928,
+   "mean": null,
+   "max": 1130364928
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/steady_state/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/steady_state/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 305624064,
+   "median": 305624064,
+   "mean": null,
+   "max": 305624064
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/steady_state/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/steady_state/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1132462080,
+   "median": 1132462080,
+   "mean": null,
+   "max": 1132462080
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/steady_state/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/steady_state/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_allocated_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 305624064,
+   "median": 305624064,
+   "mean": null,
+   "max": 305624064
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/steady_state/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/steady_state/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_reserved_bytes",
+  "phase": "steady_state",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 1132462080,
+   "median": 1132462080,
+   "mean": null,
+   "max": 1132462080
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/warmup/current_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/warmup/current_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 278725632,
+   "median": 278725632,
+   "mean": null,
+   "max": 278725632
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/warmup/current_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/warmup/current_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "current_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 306184192,
+   "median": 306184192,
+   "mean": null,
+   "max": 306184192
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/warmup/peak_allocated_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/warmup/peak_allocated_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_allocated_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 281449472,
+   "median": 281449472,
+   "mean": null,
+   "max": 281449472
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/mr09-results-summary.json#/cells/D5/phases/warmup/peak_reserved_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/mr09-results-summary.json",
+  "source_sha256": "198a6eb24ede1af6a1435ad48472595b28147d56d857af575ccb93e85100710e",
+  "pointer": "/cells/D5/phases/warmup/peak_reserved_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-transformers-D5",
+  "metric": "peak_reserved_bytes",
+  "phase": "warmup",
+  "scope": "process:torch_cuda_allocator",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 306184192,
+   "median": 306184192,
+   "mean": null,
+   "max": 306184192
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "summary of real model inference; no universal fit/error bounds",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json#/idle/power_draw_w",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json",
+  "source_sha256": "cdd9e68e72d0bdcf320386c40c9ae7a933561ad3c84099dd89d1307c101ed22c",
+  "pointer": "/idle/power_draw_w",
+  "record_class": "summary_series",
+  "member_run_id": null,
+  "metric": "board_power_draw_w",
+  "phase": "low_activity",
+  "scope": "device:0 00000000:01:00.0",
+  "unit": "W",
+  "statistic": {
+   "n": 86,
+   "min": 7.15,
+   "median": 7.82,
+   "mean": 7.76,
+   "max": 8.02
+  },
+  "denominator": {
+   "samples_total": 90,
+   "samples_used": 86,
+   "samples_excluded": 4,
+   "exclusion_rule": "The four later index-0 rows no longer satisfy the selected 0-percent utilization, exactly 244-MiB memory and P5 predicate. Their utilization is 0-2 percent, memory 258-723 MiB and P-state P0; they are excluded from the selected low-activity statistics."
+  },
+  "reconciliation": {
+   "status": "no_member_values_in_tree",
+   "detail": null
+  },
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware_catalog_ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json"
+ },
+ {
+  "series_id": "measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json#/load/series/A_gpu_index_0",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json",
+  "source_sha256": "cdd9e68e72d0bdcf320386c40c9ae7a933561ad3c84099dd89d1307c101ed22c",
+  "pointer": "/load/series/A_gpu_index_0",
+  "record_class": "summary_series",
+  "member_run_id": null,
+  "metric": "board_power_draw_w",
+  "phase": "high_utilization",
+  "scope": "device:0 00000000:01:00.0 raw-capture-A-20261018T235741Z.csv",
+  "unit": "W",
+  "statistic": {
+   "n": 71,
+   "min": 58.1,
+   "median": null,
+   "mean": 69.23,
+   "max": 70.84
+  },
+  "denominator": {
+   "samples_total": 90,
+   "samples_used": 71,
+   "samples_excluded": 19,
+   "exclusion_rule": "Rows with utilization 80 percent or higher, one series per source file and reported device index/PCI address."
+  },
+  "reconciliation": {
+   "status": "no_member_values_in_tree",
+   "detail": null
+  },
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware_catalog_ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json"
+ },
+ {
+  "series_id": "measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json#/load/series/A_gpu_index_1",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json",
+  "source_sha256": "cdd9e68e72d0bdcf320386c40c9ae7a933561ad3c84099dd89d1307c101ed22c",
+  "pointer": "/load/series/A_gpu_index_1",
+  "record_class": "summary_series",
+  "member_run_id": null,
+  "metric": "board_power_draw_w",
+  "phase": "high_utilization",
+  "scope": "device:1 00000000:05:00.0 raw-capture-A-20261018T235741Z.csv",
+  "unit": "W",
+  "statistic": {
+   "n": 90,
+   "min": 61.3,
+   "median": null,
+   "mean": 69.9,
+   "max": 70.16
+  },
+  "denominator": {
+   "samples_total": 90,
+   "samples_used": 90,
+   "samples_excluded": 0,
+   "exclusion_rule": "Rows with utilization 80 percent or higher, one series per source file and reported device index/PCI address."
+  },
+  "reconciliation": {
+   "status": "no_member_values_in_tree",
+   "detail": null
+  },
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware_catalog_ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json"
+ },
+ {
+  "series_id": "measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json#/load/series/IDLE_gpu_index_1",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json",
+  "source_sha256": "cdd9e68e72d0bdcf320386c40c9ae7a933561ad3c84099dd89d1307c101ed22c",
+  "pointer": "/load/series/IDLE_gpu_index_1",
+  "record_class": "summary_series",
+  "member_run_id": null,
+  "metric": "board_power_draw_w",
+  "phase": "high_utilization",
+  "scope": "device:1 00000000:05:00.0 raw-capture-IDLE-20261019T000959Z.csv",
+  "unit": "W",
+  "statistic": {
+   "n": 89,
+   "min": 66.1,
+   "median": null,
+   "mean": 69.92,
+   "max": 71.25
+  },
+  "denominator": {
+   "samples_total": 90,
+   "samples_used": 89,
+   "samples_excluded": 1,
+   "exclusion_rule": "Rows with utilization 80 percent or higher, one series per source file and reported device index/PCI address."
+  },
+  "reconciliation": {
+   "status": "no_member_values_in_tree",
+   "detail": null
+  },
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware_catalog_ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json"
+ },
+ {
+  "series_id": "native-qualification-2026-10-18/qualification-summary.json#/observations[*]/exact_admitted_live_buffer_bytes",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/native-qualification-2026-10-18/qualification-summary.json",
+  "source_sha256": "5f4bfec024860c418f2f9c5e6252cd5548c2f64e5ed80431b09ee855d5cf7ba5",
+  "pointer": "/observations[*]/exact_admitted_live_buffer_bytes",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-llamacpp-native-init",
+  "metric": "managed_device_live_bytes",
+  "phase": "initialized",
+  "scope": "device:CUDA0 managed buffers",
+  "unit": "bytes",
+  "statistic": {
+   "n": 3,
+   "min": 334511360,
+   "median": 334511360,
+   "mean": null,
+   "max": 334511360
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "three real native initialization qualification trials; receiving review outstanding",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "native-qualification-2026-10-18/qualification-summary.json#/observations[*]/native_device_row/compute",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/native-qualification-2026-10-18/qualification-summary.json",
+  "source_sha256": "5f4bfec024860c418f2f9c5e6252cd5548c2f64e5ed80431b09ee855d5cf7ba5",
+  "pointer": "/observations[*]/native_device_row/compute",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-llamacpp-native-init",
+  "metric": "fit_breakdown_compute_mib",
+  "phase": "initialized",
+  "scope": "device:CUDA0",
+  "unit": "MiB",
+  "statistic": {
+   "n": 3,
+   "min": 51,
+   "median": 51,
+   "mean": null,
+   "max": 51
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "three real native initialization qualification trials; receiving review outstanding",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "native-qualification-2026-10-18/qualification-summary.json#/observations[*]/native_device_row/context",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/native-qualification-2026-10-18/qualification-summary.json",
+  "source_sha256": "5f4bfec024860c418f2f9c5e6252cd5548c2f64e5ed80431b09ee855d5cf7ba5",
+  "pointer": "/observations[*]/native_device_row/context",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-llamacpp-native-init",
+  "metric": "fit_breakdown_context_mib",
+  "phase": "initialized",
+  "scope": "device:CUDA0",
+  "unit": "MiB",
+  "statistic": {
+   "n": 3,
+   "min": 11,
+   "median": 11,
+   "mean": null,
+   "max": 11
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "three real native initialization qualification trials; receiving review outstanding",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "native-qualification-2026-10-18/qualification-summary.json#/observations[*]/native_device_row/model",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/native-qualification-2026-10-18/qualification-summary.json",
+  "source_sha256": "5f4bfec024860c418f2f9c5e6252cd5548c2f64e5ed80431b09ee855d5cf7ba5",
+  "pointer": "/observations[*]/native_device_row/model",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-llamacpp-native-init",
+  "metric": "fit_breakdown_model_mib",
+  "phase": "initialized",
+  "scope": "device:CUDA0",
+  "unit": "MiB",
+  "statistic": {
+   "n": 3,
+   "min": 256,
+   "median": 256,
+   "mean": null,
+   "max": 256
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "three real native initialization qualification trials; receiving review outstanding",
+  "hardware_catalog_ref": null
+ },
+ {
+  "series_id": "native-qualification-2026-10-18/qualification-summary.json#/observations[*]/native_device_row/self",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "source_path": "research/market/measurements/native-qualification-2026-10-18/qualification-summary.json",
+  "source_sha256": "5f4bfec024860c418f2f9c5e6252cd5548c2f64e5ed80431b09ee855d5cf7ba5",
+  "pointer": "/observations[*]/native_device_row/self",
+  "record_class": "summary_series",
+  "member_run_id": "mr09-llamacpp-native-init",
+  "metric": "fit_breakdown_self_mib",
+  "phase": "initialized",
+  "scope": "device:CUDA0",
+  "unit": "MiB",
+  "statistic": {
+   "n": 3,
+   "min": 319,
+   "median": 319,
+   "mean": null,
+   "max": 319
+  },
+  "denominator": null,
+  "reconciliation": {
+   "status": "matches_member_values",
+   "detail": null
+  },
+  "verification": "verified_summary",
+  "review_disposition": "three real native initialization qualification trials; receiving review outstanding",
+  "hardware_catalog_ref": null
+ }
+]

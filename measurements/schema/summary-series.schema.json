@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/measurements/schema/summary-series.schema.json",
+ "title": "summary_series (vNext proposal, data-quality draft)",
+ "description": "A published aggregate. Kept apart from measurement_value; reconciled against member values when they exist in the tree.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["series_id", "origin", "source_path", "source_sha256", "pointer", "record_class", "member_run_id", "metric", "phase", "scope", "unit", "statistic", "denominator", "reconciliation", "verification", "review_disposition", "hardware_catalog_ref"],
+ "properties": {
+  "series_id": {"type": "string"},
+  "origin": {"type": "object"},
+  "source_path": {"type": "string"},
+  "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "pointer": {"type": "string"},
+  "record_class": {"const": "summary_series"},
+  "member_run_id": {"type": ["string", "null"]},
+  "metric": {"type": "string"}, "phase": {"type": ["string", "null"]}, "scope": {"type": "string"},
+  "unit": {"enum": ["bytes", "MiB", "GiB", "GB", "s", "tokens/s", "W"]},
+  "statistic": {"type": "object", "additionalProperties": false, "required": ["n", "min", "median", "mean", "max"],
+   "properties": {"n": {"type": "integer", "minimum": 0}, "min": {"type": ["number", "null"]}, "median": {"type": ["number", "null"]},
+    "mean": {"type": ["number", "null"]}, "max": {"type": ["number", "null"]}}},
+  "denominator": {"type": ["object", "null"], "additionalProperties": false,
+   "required": ["samples_total", "samples_used", "samples_excluded", "exclusion_rule"],
+   "properties": {"samples_total": {"type": "integer", "minimum": 0}, "samples_used": {"type": "integer", "minimum": 0},
+    "samples_excluded": {"type": "integer", "minimum": 0}, "exclusion_rule": {"type": "string"}}},
+  "reconciliation": {"type": "object", "additionalProperties": false, "required": ["status", "detail"],
+   "properties": {"status": {"enum": ["matches_member_values", "mismatch", "no_member_values_in_tree"]}, "detail": {"type": ["object", "null"]}}},
+  "verification": {"enum": ["verified_summary", "unreconciled_summary", "unverified_contributor_report"]},
+  "review_disposition": {"type": "string"},
+  "hardware_catalog_ref": {"type": ["string", "null"]}
+ }
+}
