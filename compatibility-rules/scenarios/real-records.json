@@ -1,0 +1,692 @@
+{
+  "note": "Scenarios over pinned real records only.",
+  "scenarios": [
+    {
+      "id": "api-gpt54-fits-shared-window",
+      "description": "GPT-5.4 on OpenAI, 900,000 input + 128,000 reserved output against its 1,050,000 combined window and 128,000 output cap.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 900000,
+            "reserved_output_tokens": 128000
+          }
+        }
+      ],
+      "expect": {
+        "ctx-01.shared-window": "pass",
+        "ctx-01.output-cap": "pass",
+        "ctx-01.policy-ceiling": "pass",
+        "ctx-01.separate-budget": "skipped",
+        "ctx-02.native-runtime-limit": "skipped",
+        "ctx-03.strategy-support": "skipped",
+        "ctx-04.price-classification": "unknown",
+        "t1-o1": "pass",
+        "t1-o2": "skipped",
+        "compute-01.constraint": "skipped",
+        "compute-01.applicability": "skipped",
+        "engine-01.constraint": "skipped",
+        "t2-hosting-private-networking": "skipped",
+        "t2-hosting-offering-membership-applicability": "skipped",
+        "emb-01": "skipped",
+        "emb-04": "skipped",
+        "rag-01": "skipped",
+        "rag-06": "skipped"
+      }
+    },
+    {
+      "id": "api-gpt54-exceeds-shared-window",
+      "description": "1,000,000 + 128,000 exceeds GPT-5.4's 1,050,000 combined window and the published policy ceiling.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000000,
+            "reserved_output_tokens": 128000
+          }
+        }
+      ],
+      "expect": {
+        "ctx-01.shared-window": "fail",
+        "ctx-01.policy-ceiling": "fail",
+        "ctx-01.output-cap": "pass"
+      }
+    },
+    {
+      "id": "api-gpt54-output-over-cap",
+      "description": "Reserved output 200,000 exceeds GPT-5.4's 128,000 output cap while the sum fits.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 100000,
+            "reserved_output_tokens": 200000
+          }
+        }
+      ],
+      "expect": {
+        "ctx-01.output-cap": "fail",
+        "ctx-01.shared-window": "pass"
+      }
+    },
+    {
+      "id": "sonnet55-direct-record-on-bedrock-provider",
+      "description": "Anthropic-direct Sonnet 5.5 record selected with the AWS Bedrock provider (T1-O1 synthetic fail shape, real records). Flat long-context price skips CTX-04.",
+      "selections": [
+        {
+          "item": "cat.model.sonnet55_anthropic"
+        },
+        {
+          "item": "cat.model_provider.aws_bedrock"
+        },
+        {
+          "item": "cat.context_policy.sonnet55_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 500000,
+            "reserved_output_tokens": 64000
+          }
+        }
+      ],
+      "expect": {
+        "t1-o1": "fail",
+        "ctx-04.price-classification": "skipped",
+        "ctx-01.shared-window": "pass"
+      }
+    },
+    {
+      "id": "fine-tune-gpt54-with-trl",
+      "description": "Fine-tuning (TRL selected) on GPT-5.4 whose record explicitly has supports_fine_tuning=false.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "cat.training_framework.trl"
+        }
+      ],
+      "expect": {
+        "t1-o2": "fail"
+      }
+    },
+    {
+      "id": "fine-tune-sonnet55-with-trl",
+      "description": "Fine-tuning on Sonnet 5.5: neither the model nor the provider record states the capability.",
+      "selections": [
+        {
+          "item": "cat.model.sonnet55_anthropic"
+        },
+        {
+          "item": "cat.model_provider.anthropic"
+        },
+        {
+          "item": "cat.context_policy.sonnet55_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "cat.training_framework.trl"
+        }
+      ],
+      "expect": {
+        "t1-o2": "unknown"
+      }
+    },
+    {
+      "id": "gpt54-truncate-oldest",
+      "description": "truncate_oldest selected; the real context-policy records carry no supported_truncation list.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000,
+            "truncation_strategy": "truncate_oldest"
+          }
+        }
+      ],
+      "expect": {
+        "ctx-03.strategy-support": "unknown",
+        "ctx-03.recount": "unknown"
+      }
+    },
+    {
+      "id": "gpt54-reject-strategy",
+      "description": "reject strategy needs no recount.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000,
+            "truncation_strategy": "reject"
+          }
+        }
+      ],
+      "expect": {
+        "ctx-03.recount": "skipped",
+        "ctx-03.strategy-support": "unknown"
+      }
+    },
+    {
+      "id": "gpt54-on-llama-cpp-l40s-g6e",
+      "description": "API-only GPT-5.4 artifact pointed at llama.cpp v0.7.0 on a g6e.xlarge (1x L40S) in us-east-1.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "aws-ec2-g6e-xlarge-us-east-1",
+          "settings": {
+            "instances": 1
+          }
+        },
+        {
+          "item": "inference-llama-cpp"
+        },
+        {
+          "item": "aws-ec2",
+          "settings": {
+            "region": "us-east-1"
+          }
+        }
+      ],
+      "expect": {
+        "engine-01.constraint": "fail",
+        "engine-01.applicability": "pass",
+        "ctx-02.native-runtime-limit": "unknown",
+        "compute-01.constraint": "unknown",
+        "compute-01.evidence": "unknown",
+        "compute-01.applicability": "pass",
+        "compute-02.constraint": "unknown",
+        "compute-02.applicability": "pass",
+        "compute-03.applicability": "unknown",
+        "compute-04.constraint": "skipped",
+        "engine-03.constraint": "skipped",
+        "engine-04.constraint": "unknown",
+        "t2-hosting-offering-membership": "pass",
+        "t2-hosting-offering-membership-evidence": "pass",
+        "t2-hosting-private-networking": "unknown",
+        "t2-hosting-mounted-storage-locality": "skipped"
+      }
+    },
+    {
+      "id": "vllm-p4de-private-network",
+      "description": "vLLM on p4de.24xlarge (8x A100 80GB) with private network isolation on AWS EC2.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "nvidia-a100-80gb",
+          "settings": {
+            "device_count": 8
+          }
+        },
+        {
+          "item": "aws-ec2-p4de-24xlarge-us-east-1",
+          "settings": {
+            "instances": 1
+          }
+        },
+        {
+          "item": "inference-vllm"
+        },
+        {
+          "item": "aws-ec2",
+          "settings": {
+            "network_isolation": "private"
+          }
+        }
+      ],
+      "expect": {
+        "compute-04.constraint": "unknown",
+        "compute-04.applicability": "pass",
+        "compute-04.evidence": "unknown",
+        "engine-01.constraint": "unknown",
+        "t2-hosting-private-networking": "pass",
+        "t2-hosting-private-networking-evidence": "pass",
+        "t2-hosting-private-networking-applicability": "pass",
+        "t2-hosting-offering-membership": "pass"
+      }
+    },
+    {
+      "id": "p4de-device-count-mismatch",
+      "description": "p4de profile provides 8 A100s per instance but only 2 devices are selected.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "nvidia-a100-80gb",
+          "settings": {
+            "device_count": 2
+          }
+        },
+        {
+          "item": "aws-ec2-p4de-24xlarge-us-east-1",
+          "settings": {
+            "instances": 1
+          }
+        },
+        {
+          "item": "inference-vllm"
+        }
+      ],
+      "expect": {
+        "compute-04.constraint": "fail"
+      }
+    },
+    {
+      "id": "p4de-profile-with-l40s-accelerator",
+      "description": "p4de profile (A100) combined with an L40S accelerator selection.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 8
+          }
+        },
+        {
+          "item": "aws-ec2-p4de-24xlarge-us-east-1",
+          "settings": {
+            "instances": 1
+          }
+        },
+        {
+          "item": "aws-ec2"
+        }
+      ],
+      "expect": {
+        "compute-04.constraint": "fail",
+        "t2-hosting-offering-membership": "fail"
+      }
+    },
+    {
+      "id": "hf-endpoints-eu-west-1",
+      "description": "Hugging Face Endpoints (AWS) requested in eu-west-1, a listed region.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "huggingface-endpoints-aws",
+          "settings": {
+            "region": "eu-west-1"
+          }
+        }
+      ],
+      "expect": {
+        "t2-hosting-offering-membership": "pass",
+        "t2-hosting-offering-membership-applicability": "pass"
+      }
+    },
+    {
+      "id": "hf-endpoints-unlisted-region",
+      "description": "Region absent from an unmarked researched region list stays unknown, never fail.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "huggingface-endpoints-aws",
+          "settings": {
+            "region": "ap-south-1"
+          }
+        }
+      ],
+      "expect": {
+        "t2-hosting-offering-membership": "unknown",
+        "t2-hosting-offering-membership-evidence": "unknown"
+      }
+    },
+    {
+      "id": "hf-endpoints-no-offering-request",
+      "description": "Host selected with no region and no profile: offering scope unspecified.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "huggingface-endpoints-aws"
+        }
+      ],
+      "expect": {
+        "t2-hosting-offering-membership-applicability": "unknown"
+      }
+    },
+    {
+      "id": "runpod-pods-private-us-ks-2",
+      "description": "Runpod Pods record has no regions list and no private-networking value.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "runpod-pods",
+          "settings": {
+            "region": "US-KS-2",
+            "network_isolation": "private"
+          }
+        }
+      ],
+      "expect": {
+        "t2-hosting-offering-membership": "unknown",
+        "t2-hosting-private-networking": "unknown",
+        "t2-hosting-private-networking-evidence": "unknown"
+      }
+    },
+    {
+      "id": "g6e-profile-on-modal-host",
+      "description": "AWS g6e profile selected under the Modal Functions host.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "aws-ec2-g6e-xlarge-us-east-1",
+          "settings": {
+            "instances": 1
+          }
+        },
+        {
+          "item": "modal-functions"
+        }
+      ],
+      "expect": {
+        "t2-hosting-offering-membership": "fail"
+      }
+    },
+    {
+      "id": "ebs-volume-with-g6e",
+      "description": "EBS gp3 storage with a g6e profile: mount relation is not a v1 operand.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "aws-ec2-g6e-xlarge-us-east-1",
+          "settings": {
+            "instances": 1
+          }
+        },
+        {
+          "item": "aws-ebs-gp3"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        }
+      ],
+      "expect": {
+        "t2-hosting-mounted-storage-locality": "unknown",
+        "t2-hosting-mounted-storage-locality-applicability": "unknown"
+      }
+    },
+    {
+      "id": "bge-m3-qdrant-1024",
+      "description": "BGE-M3 dense selected at 1,024 dimensions with a 1,024-dimension Qdrant index.",
+      "selections": [
+        {
+          "item": "cat.embedding_model.baai-bge-m3-dense",
+          "settings": {
+            "output_dimensions": 1024
+          }
+        },
+        {
+          "item": "vector_database.qdrant",
+          "settings": {
+            "index_dimension": 1024,
+            "similarity_metric": "dot"
+          }
+        }
+      ],
+      "expect": {
+        "emb-01": "pass",
+        "emb-02": "unknown",
+        "emb-03": "unknown",
+        "emb-04": "unknown"
+      }
+    },
+    {
+      "id": "e5-large-pgvector-768",
+      "description": "multilingual-e5-large at 1,024 dimensions against a 768-dimension pgvector index.",
+      "selections": [
+        {
+          "item": "cat.embedding_model.intfloat-multilingual-e5-large",
+          "settings": {
+            "output_dimensions": 1024
+          }
+        },
+        {
+          "item": "vector_database.pgvector",
+          "settings": {
+            "index_dimension": 768,
+            "similarity_metric": "cosine"
+          }
+        }
+      ],
+      "expect": {
+        "emb-01": "fail"
+      }
+    },
+    {
+      "id": "bge-m3-qdrant-width-unrecorded",
+      "description": "Selected output width not recorded; the catalog default is not used as selected-width evidence.",
+      "selections": [
+        {
+          "item": "cat.embedding_model.baai-bge-m3-dense"
+        },
+        {
+          "item": "vector_database.qdrant",
+          "settings": {
+            "index_dimension": 1024,
+            "similarity_metric": "dot"
+          }
+        }
+      ],
+      "expect": {
+        "emb-01": "unknown"
+      }
+    },
+    {
+      "id": "sweep-model-provider-context",
+      "description": "Every real model x provider x context policy at 200,000 + 32,000.",
+      "selections": [
+        {
+          "item": "*",
+          "kind": "model"
+        },
+        {
+          "item": "*",
+          "kind": "model_provider"
+        },
+        {
+          "item": "*",
+          "kind": "context_policy",
+          "settings": {
+            "requested_context_tokens": 200000,
+            "reserved_output_tokens": 32000
+          }
+        }
+      ]
+    },
+    {
+      "id": "sweep-profile-accelerator",
+      "description": "Every real compute profile x accelerator (1 device, 1 instance) under AWS EC2 with GPT-5.4 and vLLM.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "*",
+          "kind": "compute_profile",
+          "settings": {
+            "instances": 1
+          }
+        },
+        {
+          "item": "*",
+          "kind": "accelerator",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "inference-vllm"
+        },
+        {
+          "item": "aws-ec2"
+        }
+      ]
+    },
+    {
+      "id": "sweep-engine",
+      "description": "Every real engine on 1x L40S for each real model.",
+      "selections": [
+        {
+          "item": "*",
+          "kind": "model"
+        },
+        {
+          "item": "*",
+          "kind": "inference_engine"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        }
+      ]
+    },
+    {
+      "id": "sweep-host-private",
+      "description": "Every real host with private isolation requested in us-east-1.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "*",
+          "kind": "hosting_platform",
+          "settings": {
+            "network_isolation": "private",
+            "region": "us-east-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sweep-embedding-vector",
+      "description": "Every real embedding model x vector database at 1,024 / 1,024, dot.",
+      "selections": [
+        {
+          "item": "*",
+          "kind": "embedding_model",
+          "settings": {
+            "output_dimensions": 1024
+          }
+        },
+        {
+          "item": "*",
+          "kind": "vector_database",
+          "settings": {
+            "index_dimension": 1024,
+            "similarity_metric": "dot"
+          }
+        }
+      ]
+    }
+  ]
+}

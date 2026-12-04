@@ -1,0 +1,347 @@
+{
+  "note": "Real records = catalog/proposals at the pinned research commit, kinds read by these rules.",
+  "fields": [
+    {
+      "kind": "compute_profile",
+      "pointer": "/spec/accelerator_count",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "compute-04.applicability",
+        "compute-04.constraint",
+        "compute-04.evidence"
+      ]
+    },
+    {
+      "kind": "compute_profile",
+      "pointer": "/spec/accelerator_ref",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "compute-04.constraint",
+        "t2-hosting-offering-membership"
+      ]
+    },
+    {
+      "kind": "compute_profile",
+      "pointer": "/spec/hosting_ref",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "t2-hosting-mounted-storage-locality",
+        "t2-hosting-offering-membership"
+      ]
+    },
+    {
+      "kind": "compute_profile",
+      "pointer": "/spec/region",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "t2-hosting-mounted-storage-locality",
+        "t2-hosting-offering-membership",
+        "t2-hosting-offering-membership-evidence"
+      ]
+    },
+    {
+      "kind": "context_policy",
+      "pointer": "/spec/max_allowed_tokens",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "ctx-01.policy-ceiling"
+      ]
+    },
+    {
+      "kind": "context_policy",
+      "pointer": "/spec/supported_truncation",
+      "records_of_kind": 2,
+      "records_with_field": 0,
+      "records": [],
+      "rules": [
+        "ctx-03.strategy-support"
+      ]
+    },
+    {
+      "kind": "fine_tuned_model",
+      "pointer": "/spec/adapter_only",
+      "records_of_kind": 0,
+      "records_with_field": 0,
+      "records": "all",
+      "rules": [
+        "engine-03.applicability",
+        "engine-03.constraint",
+        "engine-03.evidence"
+      ]
+    },
+    {
+      "kind": "fine_tuned_model",
+      "pointer": "/spec/base_model_ref",
+      "records_of_kind": 0,
+      "records_with_field": 0,
+      "records": "all",
+      "rules": [
+        "engine-03.constraint"
+      ]
+    },
+    {
+      "kind": "hosting_platform",
+      "pointer": "/spec/regions",
+      "records_of_kind": 5,
+      "records_with_field": 3,
+      "records": [
+        "aws-ec2",
+        "huggingface-endpoints-aws",
+        "modal-functions"
+      ],
+      "rules": [
+        "t2-hosting-offering-membership",
+        "t2-hosting-offering-membership-evidence"
+      ]
+    },
+    {
+      "kind": "hosting_platform",
+      "pointer": "/spec/supports_private_networking",
+      "records_of_kind": 5,
+      "records_with_field": 2,
+      "records": [
+        "aws-ec2",
+        "huggingface-endpoints-aws"
+      ],
+      "rules": [
+        "t2-hosting-private-networking",
+        "t2-hosting-private-networking-evidence"
+      ]
+    },
+    {
+      "kind": "inference_engine",
+      "pointer": "/id",
+      "records_of_kind": 3,
+      "records_with_field": 3,
+      "records": "all",
+      "rules": [
+        "engine-01.constraint"
+      ]
+    },
+    {
+      "kind": "inference_engine",
+      "pointer": "/spec/model_formats",
+      "records_of_kind": 3,
+      "records_with_field": 3,
+      "records": "all",
+      "rules": [
+        "engine-01.constraint"
+      ]
+    },
+    {
+      "kind": "inference_engine",
+      "pointer": "/spec/supports_tool_calling",
+      "records_of_kind": 3,
+      "records_with_field": 0,
+      "records": [],
+      "rules": [
+        "engine-04.constraint"
+      ]
+    },
+    {
+      "kind": "inference_engine",
+      "pointer": "/version",
+      "records_of_kind": 3,
+      "records_with_field": 3,
+      "records": "all",
+      "rules": [
+        "engine-01.constraint"
+      ]
+    },
+    {
+      "kind": "knowledge_base",
+      "pointer": "/spec/supports_acl",
+      "records_of_kind": 0,
+      "records_with_field": 0,
+      "records": "all",
+      "rules": [
+        "rag-02"
+      ]
+    },
+    {
+      "kind": "model",
+      "pointer": "/id",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "ctx-01.separate-budget",
+        "ctx-01.shared-window",
+        "ctx-04.price-classification"
+      ]
+    },
+    {
+      "kind": "model",
+      "pointer": "/spec/access_modes",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "compute-01.applicability",
+        "compute-01.constraint",
+        "compute-01.evidence",
+        "compute-02.applicability",
+        "compute-02.constraint",
+        "compute-02.evidence",
+        "compute-03.applicability",
+        "compute-03.constraint",
+        "compute-03.evidence",
+        "compute-04.applicability",
+        "compute-04.constraint",
+        "compute-04.evidence",
+        "engine-01.applicability",
+        "engine-01.constraint",
+        "engine-01.evidence",
+        "engine-03.applicability",
+        "engine-03.constraint",
+        "engine-03.evidence",
+        "engine-04.applicability",
+        "engine-04.constraint",
+        "engine-04.evidence"
+      ]
+    },
+    {
+      "kind": "model",
+      "pointer": "/spec/context_window_tokens",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "ctx-01.shared-window",
+        "ctx-02.native-runtime-limit"
+      ]
+    },
+    {
+      "kind": "model",
+      "pointer": "/spec/max_output_tokens",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "ctx-01.output-cap"
+      ]
+    },
+    {
+      "kind": "model",
+      "pointer": "/spec/min_weights_vram_gb",
+      "records_of_kind": 2,
+      "records_with_field": 0,
+      "records": [],
+      "rules": [
+        "compute-01.constraint"
+      ]
+    },
+    {
+      "kind": "model",
+      "pointer": "/spec/model_formats",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "engine-01.constraint"
+      ]
+    },
+    {
+      "kind": "model",
+      "pointer": "/spec/provider_ref",
+      "records_of_kind": 2,
+      "records_with_field": 2,
+      "records": "all",
+      "rules": [
+        "t1-o1"
+      ]
+    },
+    {
+      "kind": "model",
+      "pointer": "/spec/supports_fine_tuning",
+      "records_of_kind": 2,
+      "records_with_field": 1,
+      "records": [
+        "cat.model.gpt54_openai"
+      ],
+      "rules": [
+        "t1-o2"
+      ]
+    },
+    {
+      "kind": "model_provider",
+      "pointer": "/spec/supports_fine_tuning",
+      "records_of_kind": 8,
+      "records_with_field": 0,
+      "records": [],
+      "rules": [
+        "t1-o2"
+      ]
+    },
+    {
+      "kind": "rag_pipeline",
+      "pointer": "/spec/retrieval_mode",
+      "records_of_kind": 0,
+      "records_with_field": 0,
+      "records": "all",
+      "rules": [
+        "emb-01",
+        "emb-02",
+        "emb-03",
+        "rag-04",
+        "rag-05"
+      ]
+    },
+    {
+      "kind": "rag_pipeline",
+      "pointer": "/spec/supports_rerank",
+      "records_of_kind": 0,
+      "records_with_field": 0,
+      "records": "all",
+      "rules": [
+        "rag-03"
+      ]
+    },
+    {
+      "kind": "storage",
+      "pointer": "/spec/hosting_ref",
+      "records_of_kind": 7,
+      "records_with_field": 3,
+      "records": [
+        "aws-ebs-gp3",
+        "modal-volumes-v1",
+        "runpod-network-standard-us-ks-2"
+      ],
+      "rules": [
+        "t2-hosting-mounted-storage-locality"
+      ]
+    },
+    {
+      "kind": "storage",
+      "pointer": "/spec/region",
+      "records_of_kind": 7,
+      "records_with_field": 1,
+      "records": [
+        "runpod-network-standard-us-ks-2"
+      ],
+      "rules": [
+        "t2-hosting-mounted-storage-locality"
+      ]
+    },
+    {
+      "kind": "vector_database",
+      "pointer": "/spec/supports_hybrid_search",
+      "records_of_kind": 3,
+      "records_with_field": 0,
+      "records": [],
+      "rules": [
+        "rag-04"
+      ]
+    }
+  ]
+}

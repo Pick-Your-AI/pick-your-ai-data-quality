@@ -1,0 +1,421 @@
+{
+  "convention": "A predicate eq(build pointer '/x-dq-needs/<tag>', true). The frozen build schema has additionalProperties:false at its root, so the pointer never resolves and the frozen evaluator returns unknown. It stands for an operand that does not exist in contracts/v1; replace it with a real operand in a reviewed vNext ruleset.",
+  "needs": {
+    "adapter.lineage-loading": {
+      "operand": "Adapter base/tokenizer lineage and engine adapter-loading mode",
+      "proposal": "research #40, #33 artifact manifest",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/engine-compatibility.md",
+          "quote": "#40 must review lineage/conditional-support fields."
+        }
+      ],
+      "used_by": [
+        "engine-03.constraint",
+        "engine-03.evidence"
+      ]
+    },
+    "consumer.request-contract": {
+      "operand": "Workload output_format / build output_enforcement (#81 W-R1) and endpoint request-contract evidence",
+      "proposal": "#81 W-R1, research #40",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/engine-compatibility.md",
+          "quote": "These are proposed contract inputs, not existing v1 JSON pointers."
+        }
+      ],
+      "used_by": [
+        "engine-04.applicability",
+        "engine-04.constraint",
+        "engine-04.evidence"
+      ]
+    },
+    "ctx.budget-semantics": {
+      "operand": "Route context-budget semantics (shared window vs independent input/output budgets) per offering",
+      "proposal": "research #40 (CTX-01 version/migration)",
+      "evidence": [
+        {
+          "file": "research/T1-model-selection/rules/context-fit.md",
+          "quote": "Offering identity and independent input-limit semantics are research operands pending #40, not invented v1 pointers."
+        }
+      ],
+      "used_by": [
+        "ctx-01.shared-window"
+      ]
+    },
+    "ctx.native-runtime-limit": {
+      "operand": "Native vs conditionally extended context limit and configured runtime maximum, with configuration provenance",
+      "proposal": "research #40 (CTX-02)",
+      "evidence": [
+        {
+          "file": "research/T1-model-selection/rules/context-fit.md",
+          "quote": "Exact YaRN/config/tokenizer and cache settings are research evidence, pending typed operands through #40."
+        }
+      ],
+      "used_by": [
+        "ctx-02.native-runtime-limit"
+      ]
+    },
+    "ctx.recount-provenance": {
+      "operand": "Recount provenance of a transformed request",
+      "proposal": "research #40 (CTX-03)",
+      "evidence": [
+        {
+          "file": "research/T1-model-selection/rules/context-warnings.md",
+          "quote": "recount provenance and consumer preservation policy remain research operands pending #40."
+        }
+      ],
+      "used_by": [
+        "ctx-03.recount"
+      ]
+    },
+    "ctx.separate-input-limit": {
+      "operand": "Independent input-token cap for separate-budget routes (e.g. Gemini 2.5, CW06/CW07)",
+      "proposal": "research #40",
+      "evidence": [
+        {
+          "file": "research/T1-model-selection/rules/context-fit.md",
+          "quote": "v1's sum metric cannot encode independent input semantics or route overrides safely."
+        }
+      ],
+      "used_by": [
+        "ctx-01.separate-budget"
+      ]
+    },
+    "deploy.component-operator": {
+      "operand": "Per-component runtime operator/capacity (customer-operated vs provider-operated) object",
+      "proposal": "#81 component deployment object, research #40",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/compute-capacity.md",
+          "quote": "The component deployment object and configuration key are #81 proposals awaiting #40 versioning."
+        }
+      ],
+      "used_by": [
+        "compute-01.applicability",
+        "compute-01.constraint",
+        "compute-01.evidence",
+        "compute-02.applicability",
+        "compute-02.constraint",
+        "compute-02.evidence",
+        "compute-03.applicability",
+        "compute-03.constraint",
+        "compute-03.evidence",
+        "compute-04.applicability",
+        "compute-04.constraint",
+        "compute-04.evidence",
+        "engine-01.applicability",
+        "engine-01.constraint",
+        "engine-01.evidence",
+        "engine-03.applicability",
+        "engine-03.constraint",
+        "engine-03.evidence",
+        "engine-04.applicability",
+        "engine-04.constraint",
+        "engine-04.evidence"
+      ]
+    },
+    "emb.generation-pair": {
+      "operand": "Query/document representation profiles and index-generation lineage",
+      "proposal": "research #40 (EMB-02)",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/embedding-rules.md",
+          "quote": "Artifact/tokenizer/runtime/pooling/normalization/instruction profiles, compatible pair identity and generation-population provenance are conceptual operands, not new v1 fields."
+        }
+      ],
+      "used_by": [
+        "emb-02"
+      ]
+    },
+    "emb.input-accounting": {
+      "operand": "Embedding tokenizer/revision, prefix and special-token accounting, item/request limits, truncation and content-retention policy",
+      "proposal": "research #40 (EMB-04)",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/embedding-rules.md",
+          "quote": "Selected tokenizer/revision, prefix/special-token accounting, item/request limits, truncation behavior and content-retention requirement are conceptual per-role operands."
+        }
+      ],
+      "used_by": [
+        "emb-04"
+      ]
+    },
+    "emb.scoring-contract": {
+      "operand": "Index operator, normalization, score transformation and ordering direction",
+      "proposal": "research #40 (EMB-03)",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/embedding-rules.md",
+          "quote": "Normalization, operator, score transformation and ordering direction are conceptual evidence operands."
+        }
+      ],
+      "used_by": [
+        "emb-03"
+      ]
+    },
+    "emb.selected-width": {
+      "operand": "Evidence that the selected encoder configuration uses its published default width",
+      "proposal": "research #40 (EMB-01)",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/embedding-rules.md",
+          "quote": "A catalog default or `max_dimensions` value alone cannot fill missing selected-index evidence."
+        }
+      ],
+      "used_by": [
+        "emb-01"
+      ]
+    },
+    "engine.loader-architecture": {
+      "operand": "Exact architecture/artifact revision and plugin/build versions for the loader path",
+      "proposal": "research #40",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/engine-compatibility.md",
+          "quote": "Exact architecture/artifact revision and plugin/build versions remain note-only inputs."
+        }
+      ],
+      "used_by": [
+        "engine-01.constraint",
+        "engine-01.evidence"
+      ]
+    },
+    "inventory.replica-arithmetic": {
+      "operand": "Provisioned device inventory across instances (accelerator_count x instances) and parallel plan",
+      "proposal": "#81 placement, research #40",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/compute-capacity.md",
+          "quote": "Explicit TP/PP/DP/EP plan, node/fabric and KV partitioning are note inputs pending #40."
+        },
+        {
+          "file": "contracts/v1/schemas/ruleset.schema.json",
+          "fact": "expression op enum is eq/ne/lt/lte/gt/gte/in/contains/subset_of/intersects/exists/all/any/not/implies: no arithmetic operator"
+        }
+      ],
+      "used_by": [
+        "compute-04.constraint"
+      ]
+    },
+    "kv.attention-architecture": {
+      "operand": "Attention architecture (full-attention decoder with resident KV vs MLA/other)",
+      "proposal": "research #40 (COMPUTE-03)",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/compute-capacity.md",
+          "quote": "#40 needs architecture/cache dtype/strategy metadata and estimation assumptions; preserve v1."
+        }
+      ],
+      "used_by": [
+        "compute-03.applicability",
+        "compute-03.constraint",
+        "compute-03.evidence"
+      ]
+    },
+    "kv.geometry": {
+      "operand": "KV cache geometry (layers, KV heads, head dim), cache dtype/layout and engine admission limit",
+      "proposal": "research #40 (COMPUTE-03)",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/compute-capacity.md",
+          "quote": "unknown for missing geometry, cache dtype/layout, both admission and peak demand, or context"
+        }
+      ],
+      "used_by": [
+        "compute-03.constraint",
+        "compute-03.evidence"
+      ]
+    },
+    "list.completeness": {
+      "operand": "Evidence-completeness marker on a support/offering list (exhaustive vs researched subset)",
+      "proposal": "research #40 CD-3 / CD-9",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/compute-capacity.md",
+          "quote": "Explicit unsupported documentation, or omission from an exhaustively sourced complete list, gives `fail`; omission from an unmarked subset gives `unknown`."
+        },
+        {
+          "file": "research/T2-infrastructure/rules/hosting-rules.md",
+          "quote": "#40 must adopt evidence completeness and provider-location mapping before negative membership checks."
+        }
+      ],
+      "used_by": [
+        "ctx-03.strategy-support",
+        "t2-hosting-offering-membership",
+        "t2-hosting-offering-membership-evidence"
+      ]
+    },
+    "location.provider-mapping": {
+      "operand": "Cross-provider location mapping",
+      "proposal": "research #40 CD-9",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/hosting-rules.md",
+          "quote": "Provider geographies cannot be compared by arbitrary free text."
+        }
+      ],
+      "used_by": [
+        "t2-hosting-mounted-storage-locality"
+      ]
+    },
+    "offering.scope": {
+      "operand": "Explicit offering request (region/device) when neither a host region nor a compute profile is selected",
+      "proposal": "research #40 CD-3 / CD-9",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/hosting-rules.md",
+          "quote": "Applicability is `pass` for a known explicit offering request and `unknown` for unspecified scope."
+        }
+      ],
+      "used_by": [
+        "t2-hosting-offering-membership",
+        "t2-hosting-offering-membership-applicability",
+        "t2-hosting-offering-membership-evidence"
+      ]
+    },
+    "price.rate-condition": {
+      "operand": "Prompt-dependent rate condition (comparator, threshold, request/session scope, tier eligibility)",
+      "proposal": "research #39/#40 (CTX-04)",
+      "evidence": [
+        {
+          "file": "research/T1-model-selection/rules/context-warnings.md",
+          "quote": "Token-threshold comparator, request/session scope and tier eligibility are research operands requiring #39/#40 agreement."
+        }
+      ],
+      "used_by": [
+        "ctx-04.price-classification"
+      ]
+    },
+    "rag.authorization-binding": {
+      "operand": "Caller/resource/action binding, mandatory scope, enforcement point and ACL revision",
+      "proposal": "research #40 gap G5",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/retrieval-rules.md",
+          "quote": "Authenticated caller, requested resource/action, mandatory authorized scope and ACL/revocation revision are conceptual evidence operands pending #40; no frozen-v1 boolean proves them."
+        }
+      ],
+      "used_by": [
+        "rag-02"
+      ]
+    },
+    "rag.citation-requirement": {
+      "operand": "Workload citation requirement/granularity and request-composition support",
+      "proposal": "research #40 gap G5",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/retrieval-rules.md",
+          "quote": "These are note-only request operands."
+        }
+      ],
+      "used_by": [
+        "rag-06"
+      ]
+    },
+    "rag.filtered-search-method": {
+      "operand": "Filter presence, search method (exact/approximate) and shortfall mitigation",
+      "proposal": "research #40",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/retrieval-rules.md",
+          "quote": "needs filter-strategy, query/configuration and separate measurement operands; no frozen-v1 schema change."
+        }
+      ],
+      "used_by": [
+        "rag-05"
+      ]
+    },
+    "rag.hybrid-operation": {
+      "operand": "Operation-level hybrid support record for the exact store/API/configuration",
+      "proposal": "research #40",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/retrieval-rules.md",
+          "quote": "The richer operation/support record is note-only; `vector_database` `/spec/supports_hybrid_search` alone cannot identify the running query."
+        }
+      ],
+      "used_by": [
+        "rag-04"
+      ]
+    },
+    "rag.payload-bound": {
+      "operand": "Retrieved payload bound M x S + H with generation-tokenizer identity and serialization overhead H",
+      "proposal": "research #40 gap G5",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/retrieval-rules.md",
+          "quote": "needs a tokenizer-identity operand and an H operand."
+        },
+        {
+          "file": "contracts/v1/schemas/ruleset.schema.json",
+          "fact": "expression op enum is eq/ne/lt/lte/gt/gte/in/contains/subset_of/intersects/exists/all/any/not/implies: no arithmetic operator"
+        }
+      ],
+      "used_by": [
+        "rag-01"
+      ]
+    },
+    "rag.reranker-limits": {
+      "operand": "Reranker identity, tokenizer/template and applicable input limits",
+      "proposal": "research #40 gap G4",
+      "evidence": [
+        {
+          "file": "research/T3-knowledge-retrieval/rules/retrieval-rules.md",
+          "quote": "Exact reranker model/route/runtime, tokenizer and query/document template, applicable item/query/pair/batch limits, and required-content/truncation policy are note-only operands (G4)."
+        }
+      ],
+      "used_by": [
+        "rag-03"
+      ]
+    },
+    "storage.mount-relation": {
+      "operand": "Direct-mount vs remote-fetch attachment relation and placement guarantee",
+      "proposal": "research #40 CD-6",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/hosting-rules.md",
+          "quote": "A `stored_in` link alone does not prove direct mounting."
+        }
+      ],
+      "used_by": [
+        "t2-hosting-mounted-storage-locality",
+        "t2-hosting-mounted-storage-locality-applicability",
+        "t2-hosting-mounted-storage-locality-evidence"
+      ]
+    },
+    "support.joint-tuple": {
+      "operand": "Version-scoped joint support tuple (artifact/architecture/format/dtype/quantization/backend/driver)",
+      "proposal": "research #40 CD-3 / CD-6 / CD-7",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/compute-capacity.md",
+          "quote": "Nonempty array intersections are necessary, not sufficient."
+        },
+        {
+          "file": "research/T1-model-selection/rules/model-offering.md",
+          "quote": "Joint tuple, coverage metadata and lineage need CD-3/CD-6/CD-7 review before executable use."
+        }
+      ],
+      "used_by": [
+        "compute-02.constraint",
+        "compute-02.evidence"
+      ]
+    },
+    "workload.network-requirement": {
+      "operand": "Workload network requirement (#81 W-R8 `network`)",
+      "proposal": "#81 W-R8",
+      "evidence": [
+        {
+          "file": "research/T2-infrastructure/rules/hosting-rules.md",
+          "quote": "proposed #81 workload `network` (not a v1 field)"
+        }
+      ],
+      "used_by": [
+        "t2-hosting-private-networking",
+        "t2-hosting-private-networking-applicability",
+        "t2-hosting-private-networking-evidence"
+      ]
+    }
+  }
+}
