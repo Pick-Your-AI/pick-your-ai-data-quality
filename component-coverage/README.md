@@ -54,12 +54,20 @@ Current counts for every kind are in [COVERAGE.md](COVERAGE.md).
 ### How the hard kinds were handled
 
 - **`workload`, `deployment_mode` (T0).** The T0 decision records keep the workload as a build-owned profile and treat named presets only as a way to fill editable values. The workload records are therefore published benchmark scenarios (MLPerf Inference TTFT/TPOT limits at a pinned rules commit), marked `preview`. TTFT/TPOT live in `x_` extensions because v1 has a single `latency_budget_ms`. The deployment-mode records are project-authored definitions of the four v1 enum values from the T0 operator/capacity test, following the pattern of the existing `cost_policy` preview.
-- **`fine_tuned_model` (blocked).** Three public fine-tunes have complete lineage to existing training-framework and new training-dataset proposals: zephyr-7b-sft-full (TRL), zephyr-7b-sft-qlora (PEFT adapter) and OpenHermes-2.5-Mistral-7B (Axolotl). Intake requires `base_model_ref` to resolve to a `model` proposal, and no open-weight base model is promoted. They are held in research `fine-tuned-model.md`.
+- **`fine_tuned_model` (blocked).** Three public fine-tunes have complete, source-backed lineage to existing training-framework and new training-dataset proposals: [zephyr-7b-sft-full](https://huggingface.co/alignment-handbook/zephyr-7b-sft-full) (TRL, full safetensors), [zephyr-7b-sft-qlora](https://huggingface.co/alignment-handbook/zephyr-7b-sft-qlora) (PEFT adapter) and [OpenHermes-2.5-Mistral-7B](https://huggingface.co/teknium/OpenHermes-2.5-Mistral-7B) (Axolotl). Intake requires `base_model_ref` to resolve to a `model` proposal. The shared base, mistralai/Mistral-7B-v0.1, lacks **both** required v1 limits in weights scope:
+  - `context_window_tokens` is ambiguous. The [pinned config](https://huggingface.co/mistralai/Mistral-7B-v0.1/blob/27d67f1b5f57dc0953326b2601d68371d40ea8da/config.json) gives `max_position_embeddings` 32768 and `sliding_window` 4096. [Paper Table 1](https://arxiv.org/abs/2310.06825v1) gives `context_len` 8192 and a ~131K theoretical span. The card states none.
+  - `max_output_tokens` is missing. No publisher statement exists, and `generation_config.json` sets no length. It is not inferred from context, window or defaults.
+  - Comparable bases fail too. Qwen2.5-7B-Instruct's card says both "up to 8K" and "over 8K" for generation, its 131,072 context needs YaRN, and its TRL fine-tune s1.1-7B lacks licence and dataset metadata. Gemma 3's output figure is the shared context budget.
+  - No base, provider or fine-tune record is submitted. The evidence is in research `fine-tuned-model.md`.
 - **`knowledge_base`, `training_compute` (below target).** See the documented gaps in `targets.json`.
 
 ## Decisions needed
 
-1. **T1 base-model promotion.** Promote `mistralai/Mistral-7B-v0.1` (and a Mistral AI `model_provider`) so the three held fine-tunes can be added. This needs a reviewed context limit. Alternatively, research #40 could allow external base references for `fine_tuned_model`.
+1. **Fine-tuned model base limits** (pick one):
+   - T1 chooses which Mistral 7B figure is `context_window_tokens` (8192 trained or 32768 configured) and sets a policy for `max_output_tokens` on weights-access models that have no publisher cap.
+   - vNext (#40): make `max_output_tokens` optional, or allow an explicit "bounded by context" value, for weights access. This is additive.
+   - vNext (#40): allow `base_model_ref` to name an immutable external identity (repository plus commit).
+   - Leave the kind empty until a base with both limits documented is promoted.
 2. **vNext (#40), connector sources.** v1 `data_source.classification` is required and has no `unknown`. Customer-content connectors (S3, Blob, SaaS) cannot be catalogued without inventing it. Options: optional or `unknown` classification for connector-type sources, or a separate connector kind. Migration impact: additive if optional, and existing records stay valid.
 3. **vNext (#40), latency and mode.** Add TTFT/TPOT fields to `workload` (currently only `latency_budget_ms`) and an `unknown` deployment mode (defined by T0, not expressible in v1). Hierarchical chunking (Bedrock) also has no `rag_pipeline` enum value. All are additive enum or field changes.
 4. **Whether T0 kinds belong in the catalog.** Keep the benchmark-preset and definition records, or move T0 to build-owned profiles only, as the T0 note recommends.

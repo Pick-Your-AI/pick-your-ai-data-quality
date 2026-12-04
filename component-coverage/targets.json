@@ -18,7 +18,7 @@
   },
   "documented_gaps": {
     "fine_tuned_model": {
-      "reason": "Blocked: base_model_ref must resolve to a model proposal, and no open-weight base model (mistralai/Mistral-7B-v0.1) is promoted. Three candidates with full lineage are held in research/T5-training-fine-tuning/fine-tuned-model.md.",
+      "reason": "Blocked: base_model_ref must resolve to a model proposal, and the shared base mistralai/Mistral-7B-v0.1 (27d67f1b) lacks both required v1 limits in weights scope. context_window_tokens is ambiguous: config max_position_embeddings 32768 / sliding_window 4096 vs paper Table 1 context_len 8192 (~131K theoretical span). max_output_tokens is missing: no publisher statement. Qwen2.5-7B-Instruct and Gemma 3 were checked and rejected. Lineages for zephyr-7b-sft-full (TRL), zephyr-7b-sft-qlora (PEFT) and OpenHermes-2.5-Mistral-7B (Axolotl) are held in research/T5-training-fine-tuning/fine-tuned-model.md.",
       "allows_zero": true
     },
     "training_compute": {
