@@ -16,7 +16,7 @@ Tracked in internal-discussion:
 
 - #49 Link benchmark measurements to catalog items
 - #50 Turn the prose compatibility rules into machine-readable rules
-- #51 Fill the 10 component kinds that have no data
+- #51 Fill the 10 component kinds that have no data: see [component-coverage/](component-coverage/)
 - #52 Verify the 124 catalog records
 
 Starting points in research: `catalog/proposals/` (124 unverified records), `research/T1|T2|T3-*/rules/` (prose rules), `research/market/measurements/` and `research/T2-infrastructure/measurements/` (about 140 measurement files).
