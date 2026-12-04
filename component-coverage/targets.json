@@ -1,0 +1,33 @@
+{
+  "default_minimum": 3,
+  "focus": [
+    "workload",
+    "deployment_mode",
+    "data_source",
+    "knowledge_base",
+    "rag_pipeline",
+    "training_compute",
+    "training_dataset",
+    "fine_tuned_model",
+    "guardrail",
+    "deployment_target"
+  ],
+  "per_kind": {
+    "context_policy": 1,
+    "cost_policy": 1
+  },
+  "documented_gaps": {
+    "fine_tuned_model": {
+      "reason": "Blocked: base_model_ref must resolve to a model proposal, and no open-weight base model (mistralai/Mistral-7B-v0.1) is promoted. Three candidates with full lineage are held in research/T5-training-fine-tuning/fine-tuned-model.md.",
+      "allows_zero": true
+    },
+    "training_compute": {
+      "reason": "Limited by compute_profile coverage: only two compute_profile proposals exist to reference. More need T2 compute_profile records (research/T5-training-fine-tuning/training-compute.md).",
+      "allows_zero": false
+    },
+    "knowledge_base": {
+      "reason": "Connector-type sources (S3, Blob, SaaS) cannot be data_source records without inventing v1's required classification; vNext question for research #40 (research/T3-knowledge-retrieval/knowledge-base.md).",
+      "allows_zero": false
+    }
+  }
+}
