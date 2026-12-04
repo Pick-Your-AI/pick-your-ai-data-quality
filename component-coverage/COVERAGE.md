@@ -1,8 +1,8 @@
 # Component coverage snapshot
 
-Generated with `python component-coverage/coverage.py <research> --ref 9c6db0e581699b5a301ef1bf5ffd42c207977645 --schema`. That commit is the proposed research branch that adds the records; on research `main` (`0160812`), seven of the ten focus kinds are `missing` and three are blocked or below target. Regenerate after the research branch merges.
+Generated with `python component-coverage/coverage.py <research> --ref f1e04d33e69be4b763aadea39a1bb6670a5ec098 --schema`. That commit is the proposed research branch that adds the records; on research `main` (`0160812`), seven of the ten focus kinds are `missing` and three are blocked or below target. Regenerate after the research branch merges.
 
-Source: `9c6db0e581699b5a301ef1bf5ffd42c207977645` · proposal files: 159
+Source: `f1e04d33e69be4b763aadea39a1bb6670a5ec098` · proposal files: 159
 
 | Tier | Kind | Real proposals | Contract samples (not counted) | Target | State |
 |---|---|---:|---:|---:|---|
@@ -40,4 +40,4 @@ Source: `9c6db0e581699b5a301ef1bf5ffd42c207977645` · proposal files: 159
 
 - `knowledge_base`: Connector-type sources (S3, Blob, SaaS) cannot be data_source records without inventing v1's required classification; vNext question for research #40 (research/T3-knowledge-retrieval/knowledge-base.md).
 - `training_compute`: Limited by compute_profile coverage: only two compute_profile proposals exist to reference. More need T2 compute_profile records (research/T5-training-fine-tuning/training-compute.md).
-- `fine_tuned_model`: Blocked: base_model_ref must resolve to a model proposal, and no open-weight base model (mistralai/Mistral-7B-v0.1) is promoted. Three candidates with full lineage are held in research/T5-training-fine-tuning/fine-tuned-model.md.
+- `fine_tuned_model`: Blocked: base_model_ref must resolve to a model proposal, and the shared base mistralai/Mistral-7B-v0.1 (27d67f1b) lacks both required v1 limits in weights scope. context_window_tokens is ambiguous: config max_position_embeddings 32768 / sliding_window 4096 vs paper Table 1 context_len 8192 (~131K theoretical span). max_output_tokens is missing: no publisher statement. Qwen2.5-7B-Instruct and Gemma 3 were checked and rejected. Lineages for zephyr-7b-sft-full (TRL), zephyr-7b-sft-qlora (PEFT) and OpenHermes-2.5-Mistral-7B (Axolotl) are held in research/T5-training-fine-tuning/fine-tuned-model.md.
