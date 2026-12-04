@@ -1,0 +1,565 @@
+{
+  "note": "Edge cases: pinned real records plus SYNTHETIC fixtures from edge-catalog.json; metrics use the frozen evaluator's development override.",
+  "scenarios": [
+    {
+      "id": "edge-compute-01-pass-with-estimate",
+      "description": "SYNTHETIC: weights model on 1x RTX PRO 6000 (96 GB) with a fixture per-device peak of 25 GB.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "synthetic.context_policy.reject-only",
+          "settings": {
+            "requested_context_tokens": 8000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "nvidia-rtx-pro-6000-blackwell-workstation",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "inference-vllm"
+        }
+      ],
+      "metrics": {
+        "inference.estimated_peak_per_device_vram_gb": 25
+      },
+      "expect": {
+        "compute-01.constraint": "pass",
+        "compute-01.evidence": "pass",
+        "compute-01.applicability": "pass",
+        "engine-01.constraint": "unknown",
+        "ctx-01.shared-window": "unknown",
+        "ctx-01.separate-budget": "unknown",
+        "ctx-01.policy-ceiling": "skipped"
+      }
+    },
+    {
+      "id": "edge-compute-01-weights-exceed-allocation",
+      "description": "SYNTHETIC: 90 GB resident weights on 1x A100 80GB fails before any KV estimate.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "nvidia-a100-80gb",
+          "settings": {
+            "device_count": 1
+          }
+        }
+      ],
+      "expect": {
+        "compute-01.constraint": "fail"
+      }
+    },
+    {
+      "id": "edge-compute-04-pass-with-estimate",
+      "description": "SYNTHETIC estimate: p4de 8x A100 inventory reconciled, per-rank peak 40 GB.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "nvidia-a100-80gb",
+          "settings": {
+            "device_count": 8
+          }
+        },
+        {
+          "item": "aws-ec2-p4de-24xlarge-us-east-1",
+          "settings": {
+            "instances": 1
+          }
+        },
+        {
+          "item": "inference-vllm"
+        }
+      ],
+      "metrics": {
+        "inference.estimated_peak_per_device_vram_gb": 40
+      },
+      "expect": {
+        "compute-04.constraint": "pass",
+        "compute-04.evidence": "pass",
+        "compute-01.constraint": "pass"
+      }
+    },
+    {
+      "id": "edge-compute-04-multi-instance",
+      "description": "SYNTHETIC: two g6e instances; replica inventory needs multiplication v1 lacks.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 2
+          }
+        },
+        {
+          "item": "aws-ec2-g6e-xlarge-us-east-1",
+          "settings": {
+            "instances": 2
+          }
+        }
+      ],
+      "metrics": {
+        "inference.estimated_peak_per_device_vram_gb": 20
+      },
+      "expect": {
+        "compute-04.constraint": "unknown"
+      }
+    },
+    {
+      "id": "edge-engine-01-safetensors-on-llama-cpp",
+      "description": "SYNTHETIC: Safetensors checkpoint fed to llama.cpp v0.7.0's complete GGUF-only loader list.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "inference-llama-cpp"
+        }
+      ],
+      "expect": {
+        "engine-01.constraint": "fail"
+      }
+    },
+    {
+      "id": "edge-engine-03-adapter-other-base",
+      "description": "SYNTHETIC: unmerged adapter whose base differs from the selected model.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "inference-vllm"
+        },
+        {
+          "item": "synthetic.fine_tuned_model.adapter-other-base"
+        }
+      ],
+      "expect": {
+        "engine-03.constraint": "fail",
+        "engine-03.applicability": "pass",
+        "t1-o2": "unknown"
+      }
+    },
+    {
+      "id": "edge-engine-03-merged",
+      "description": "SYNTHETIC: merged checkpoint (adapter_only=false) skips adapter loading.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "inference-vllm"
+        },
+        {
+          "item": "synthetic.fine_tuned_model.merged"
+        }
+      ],
+      "expect": {
+        "engine-03.constraint": "skipped",
+        "engine-03.applicability": "skipped"
+      }
+    },
+    {
+      "id": "edge-engine-03-unmarked",
+      "description": "SYNTHETIC: adapter_only omitted -> applicability unknown, not a merged assumption.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "inference-vllm"
+        },
+        {
+          "item": "synthetic.fine_tuned_model.unmarked"
+        }
+      ],
+      "expect": {
+        "engine-03.applicability": "unknown",
+        "engine-03.constraint": "unknown"
+      }
+    },
+    {
+      "id": "edge-engine-04-tools-without-tool-calling",
+      "description": "SYNTHETIC: a real read-only GitHub tool with an engine that explicitly lacks tool calling.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        },
+        {
+          "item": "synthetic.engine.no-tool-calling"
+        },
+        {
+          "item": "tool.github.issues-read"
+        }
+      ],
+      "expect": {
+        "engine-04.constraint": "fail",
+        "engine-04.applicability": "pass",
+        "engine-04.evidence": "unknown"
+      }
+    },
+    {
+      "id": "edge-private-network-unsupported",
+      "description": "SYNTHETIC: private isolation requested on a host with explicit supports_private_networking=false.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "synthetic.hosting.no-private-network",
+          "settings": {
+            "network_isolation": "private",
+            "region": "synthetic-region-1"
+          }
+        }
+      ],
+      "expect": {
+        "t2-hosting-private-networking": "fail",
+        "t2-hosting-private-networking-evidence": "pass",
+        "t2-hosting-offering-membership": "pass"
+      }
+    },
+    {
+      "id": "edge-strategy-supported",
+      "description": "SYNTHETIC: reject strategy listed by the policy.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "synthetic.context_policy.reject-only",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000,
+            "truncation_strategy": "reject"
+          }
+        }
+      ],
+      "expect": {
+        "ctx-03.strategy-support": "pass",
+        "ctx-03.recount": "skipped",
+        "ctx-01.policy-ceiling": "skipped"
+      }
+    },
+    {
+      "id": "edge-fine-tuning-supported",
+      "description": "SYNTHETIC: model and provider both explicitly support fine-tuning.",
+      "selections": [
+        {
+          "item": "synthetic.model.fine-tunable"
+        },
+        {
+          "item": "synthetic.model_provider.fine-tunable"
+        },
+        {
+          "item": "cat.training_framework.peft"
+        }
+      ],
+      "expect": {
+        "t1-o2": "pass",
+        "t1-o1": "pass",
+        "ctx-04.price-classification": "unknown"
+      }
+    },
+    {
+      "id": "edge-rag-hybrid-violations",
+      "description": "SYNTHETIC: hybrid pipeline with rerank enabled but unsupported, no-hybrid backend, ACL KB not enforced, 9,000-token chunks vs 8,000 allowance.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 8000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "synthetic.rag.hybrid-no-rerank",
+          "settings": {
+            "rerank_enabled": true,
+            "max_chunks": 5
+          }
+        },
+        {
+          "item": "synthetic.knowledge_base.acl",
+          "settings": {
+            "chunk_size_tokens": 9000,
+            "acl_enforced": false
+          }
+        },
+        {
+          "item": "cat.embedding_model.baai-bge-m3-dense",
+          "settings": {
+            "output_dimensions": 1024
+          }
+        },
+        {
+          "item": "synthetic.vector_database.no-hybrid",
+          "settings": {
+            "index_dimension": 1024,
+            "similarity_metric": "dot"
+          }
+        }
+      ],
+      "expect": {
+        "rag-01": "fail",
+        "rag-02": "fail",
+        "rag-03": "fail",
+        "rag-04": "fail",
+        "rag-05": "unknown",
+        "rag-06": "unknown",
+        "emb-01": "pass"
+      }
+    },
+    {
+      "id": "edge-rag-keyword-public",
+      "description": "SYNTHETIC: keyword pipeline over a public KB with public data classification; M x S + H not decidable.",
+      "objectives": {
+        "data_classification": "public"
+      },
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 8000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "synthetic.rag.keyword",
+          "settings": {
+            "rerank_enabled": false,
+            "max_chunks": 5
+          }
+        },
+        {
+          "item": "synthetic.knowledge_base.public",
+          "settings": {
+            "chunk_size_tokens": 400
+          }
+        },
+        {
+          "item": "cat.embedding_model.baai-bge-m3-dense",
+          "settings": {
+            "output_dimensions": 1024
+          }
+        },
+        {
+          "item": "vector_database.qdrant",
+          "settings": {
+            "index_dimension": 1024,
+            "similarity_metric": "dot"
+          }
+        }
+      ],
+      "expect": {
+        "rag-01": "unknown",
+        "rag-02": "skipped",
+        "rag-03": "skipped",
+        "rag-04": "skipped",
+        "rag-05": "skipped",
+        "emb-01": "skipped",
+        "emb-02": "skipped",
+        "emb-03": "skipped",
+        "emb-04": "unknown"
+      }
+    },
+    {
+      "id": "edge-rag-acl-enforced",
+      "description": "SYNTHETIC: ACL enforced but caller binding not evidenced.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 8000,
+            "reserved_output_tokens": 1000
+          }
+        },
+        {
+          "item": "synthetic.rag.keyword"
+        },
+        {
+          "item": "synthetic.knowledge_base.acl",
+          "settings": {
+            "acl_enforced": true
+          }
+        }
+      ],
+      "expect": {
+        "rag-02": "unknown"
+      }
+    },
+    {
+      "id": "edge-rag-hybrid-on-qdrant",
+      "description": "SYNTHETIC hybrid pipeline on the real Qdrant record, which states no hybrid-search value.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai"
+        },
+        {
+          "item": "synthetic.rag.hybrid-no-rerank"
+        },
+        {
+          "item": "vector_database.qdrant",
+          "settings": {
+            "index_dimension": 1024,
+            "similarity_metric": "dot"
+          }
+        }
+      ],
+      "expect": {
+        "rag-04": "unknown",
+        "rag-03": "unknown"
+      }
+    },
+    {
+      "id": "edge-catalog-version-mismatch",
+      "description": "SYNTHETIC: selection pins a model version absent from the snapshot.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai",
+          "version": "gpt-5.4-unpinned"
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        }
+      ],
+      "expect": {
+        "ctx-01.output-cap": "unknown",
+        "ctx-01.shared-window": "unknown",
+        "t1-o1": "unknown"
+      }
+    },
+    {
+      "id": "edge-weights-model-no-allocation",
+      "description": "SYNTHETIC: weights-capable model with an engine but no visible allocation: component operator unknown.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "inference-vllm"
+        }
+      ],
+      "expect": {
+        "compute-01.applicability": "unknown",
+        "compute-02.applicability": "unknown",
+        "engine-01.applicability": "unknown",
+        "compute-03.constraint": "unknown"
+      }
+    },
+    {
+      "id": "edge-ctx-02-exceeds-advertised",
+      "description": "SYNTHETIC: 30,000 + 8,000 exceeds the model's advertised 32,768 window on a self-hosted engine.",
+      "selections": [
+        {
+          "item": "synthetic.model.weights-90gb"
+        },
+        {
+          "item": "synthetic.context_policy.reject-only",
+          "settings": {
+            "requested_context_tokens": 30000,
+            "reserved_output_tokens": 8000
+          }
+        },
+        {
+          "item": "inference-vllm"
+        },
+        {
+          "item": "nvidia-l40s",
+          "settings": {
+            "device_count": 1
+          }
+        }
+      ],
+      "expect": {
+        "ctx-02.native-runtime-limit": "fail",
+        "ctx-01.separate-budget": "unknown",
+        "t1-o1": "skipped"
+      }
+    },
+    {
+      "id": "edge-disabled-model",
+      "description": "Disabled model selection is skipped, not evaluated.",
+      "selections": [
+        {
+          "item": "cat.model.gpt54_openai",
+          "enabled": false
+        },
+        {
+          "item": "cat.model_provider.openai"
+        },
+        {
+          "item": "cat.context_policy.gpt54_published_ceiling",
+          "settings": {
+            "requested_context_tokens": 1000,
+            "reserved_output_tokens": 1000
+          }
+        }
+      ],
+      "expect": {
+        "ctx-01.shared-window": "skipped",
+        "ctx-01.output-cap": "skipped",
+        "t1-o1": "skipped"
+      }
+    }
+  ]
+}
