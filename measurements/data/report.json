@@ -1,0 +1,938 @@
+{
+ "denominator": {
+  "files_in_scope": 144,
+  "files_by_origin": {
+   "main": 143,
+   "pr533": 1
+  },
+  "files_by_class": {
+   "individual_run": 26,
+   "source_document": 113,
+   "summary_series": 5
+  },
+  "files_by_role": {
+   "artifact_manifest_or_plan": 7,
+   "build_environment_or_review_receipt": 21,
+   "capacity_preflight": 19,
+   "cleanup_receipt": 8,
+   "contributor_observations": 1,
+   "contributor_scenarios": 1,
+   "contributor_telemetry_summary": 1,
+   "estimator_build_receipt": 8,
+   "estimator_or_source_analysis": 17,
+   "execution_ledger": 2,
+   "harness_or_patch_source": 9,
+   "intake_disposition": 1,
+   "native_init_repeat": 6,
+   "protocol_or_narrative": 19,
+   "repeat_summary": 4,
+   "source_checked_note": 1,
+   "transformers_repeat": 18,
+   "upstream_license": 1
+  },
+  "run_files_imported": 26,
+  "summary_files_imported": 5,
+  "source_documents_not_imported_as_values": 113,
+  "unknown_files": []
+ },
+ "runs": {
+  "count": 21,
+  "by_verification": {
+   "unverified_contributor_report": 13,
+   "verified_individual_run": 8
+  },
+  "repeats": 51,
+  "runs_with_speed_values": [
+   "mr09-transformers-D1",
+   "mr09-transformers-D2",
+   "mr09-transformers-D3",
+   "mr09-transformers-D4",
+   "mr09-transformers-D5",
+   "mr09-transformers-GM1",
+   "pr533-strix-bb-npl1",
+   "pr533-strix-bb-npl12",
+   "pr533-strix-bb-npl16",
+   "pr533-strix-bb-npl4",
+   "pr533-strix-bb-npl8",
+   "pr533-strix-bb-npl9",
+   "t2-sff-M1_dense_fit",
+   "t2-sff-M2_moe_offload",
+   "t2-sff-M3_multigpu"
+  ],
+  "catalog_link_status": {
+   "hardware": {
+    "name_match": 11,
+    "ambiguous": 10
+   },
+   "model": {
+    "no_catalog_record": 21
+   },
+   "engine": {
+    "no_catalog_record": 6,
+    "exact_commit": 2,
+    "family_only": 13
+   }
+  }
+ },
+ "values": {
+  "count": 824,
+  "by_family": {
+   "memory": 686,
+   "speed": 138
+  }
+ },
+ "summary_series": {
+  "count": 166,
+  "by_reconciliation": {
+   "matches_member_values": 162,
+   "no_member_values_in_tree": 4
+  },
+  "by_verification": {
+   "unverified_contributor_report": 4,
+   "verified_summary": 162
+  }
+ },
+ "exclusions": {
+  "count": 150,
+  "by_reason": {
+   "constant device total; stored once as hardware.gpu_addressable_memory_bytes": 108,
+   "derived duplicate of stdout counters (self interval is a rounding interval of the printed MiB value)": 3,
+   "device-wide counters that include other processes; not attributable to this run": 6,
+   "empty statistic (n=0) for a cache type not used in this cell": 6,
+   "estimator prediction, not a measurement": 1,
+   "formula estimate, not a measurement": 12,
+   "range across series; derived, not pooled": 1,
+   "raw per-PID samples restate observed vram_*; kept in source only": 3,
+   "state 'house model back' has no identifiable model; kept in source only": 1,
+   "state 'no model loaded' has no identifiable model; kept in source only": 1,
+   "state 'start' has no identifiable model; kept in source only": 1,
+   "unit conversion, note or restatement of another stored value": 7
+  },
+  "rows": [
+   {
+    "source_path": "research/market/measurements/mr09-D1-r1.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r1.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r1.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r1.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r1.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r1.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r1.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r2.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r2.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r2.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r2.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r2.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r2.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r2.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r3.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r3.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r3.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r3.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r3.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r3.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D1-r3.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-results-summary.json",
+    "pointer": "/cells/D1/int4_kv_prefill_payload_bytes",
+    "reason": "empty statistic (n=0) for a cache type not used in this cell"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r1.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r1.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r1.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r1.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r1.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r1.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r1.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r2.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r2.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r2.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r2.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r2.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r2.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r2.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r3.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r3.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r3.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r3.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r3.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r3.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D2-r3.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-results-summary.json",
+    "pointer": "/cells/D2/int4_kv_prefill_payload_bytes",
+    "reason": "empty statistic (n=0) for a cache type not used in this cell"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r1.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r1.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r1.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r1.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r1.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r1.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r1.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r2.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r2.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r2.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r2.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r2.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r2.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r2.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r3.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r3.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r3.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r3.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r3.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r3.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D3-r3.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-results-summary.json",
+    "pointer": "/cells/D3/int4_kv_prefill_payload_bytes",
+    "reason": "empty statistic (n=0) for a cache type not used in this cell"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r1.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r1.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r1.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r1.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r1.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r1.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r2.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r2.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r2.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r2.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r2.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r2.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r3.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r3.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r3.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r3.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r3.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D4-r3.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-results-summary.json",
+    "pointer": "/cells/D4/native_kv_prefill_payload_bytes",
+    "reason": "empty statistic (n=0) for a cache type not used in this cell"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r1.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r1.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r1.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r1.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r1.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r1.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r2.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r2.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r2.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r2.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r2.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r2.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r3.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r3.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r3.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r3.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r3.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-D5-r3.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/mr09-results-summary.json",
+    "pointer": "/cells/D5/native_kv_prefill_payload_bytes",
+    "reason": "empty statistic (n=0) for a cache type not used in this cell"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r2.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r2.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r2.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r2.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r2.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r2.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r2.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r3.json",
+    "pointer": "/phases/0/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r3.json",
+    "pointer": "/phases/1/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r3.json",
+    "pointer": "/phases/2/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r3.json",
+    "pointer": "/phases/3/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r3.json",
+    "pointer": "/phases/4/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r3.json",
+    "pointer": "/phases/5/driver_total_bytes",
+    "reason": "constant device total; stored once as hardware.gpu_addressable_memory_bytes"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r3.json",
+    "pointer": "/native_kv_prefill_payload/estimated_bytes",
+    "reason": "formula estimate, not a measurement"
+   },
+   {
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json",
+    "pointer": "/cells/GM1/int4_kv_prefill_payload_bytes",
+    "reason": "empty statistic (n=0) for a cache type not used in this cell"
+   },
+   {
+    "source_path": "research/market/measurements/native-qualification-2026-10-18/init-r1.json",
+    "pointer": "/stdout type=fit_memory_breakdown kind=device free,unaccounted",
+    "reason": "device-wide counters that include other processes; not attributable to this run"
+   },
+   {
+    "source_path": "research/market/measurements/native-qualification-2026-10-18/init-r2.json",
+    "pointer": "/stdout type=fit_memory_breakdown kind=device free,unaccounted",
+    "reason": "device-wide counters that include other processes; not attributable to this run"
+   },
+   {
+    "source_path": "research/market/measurements/native-qualification-2026-10-18/init-r3.json",
+    "pointer": "/stdout type=fit_memory_breakdown kind=device free,unaccounted",
+    "reason": "device-wide counters that include other processes; not attributable to this run"
+   },
+   {
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r1.json",
+    "pointer": "/stdout type=fit_memory_breakdown kind=device free,unaccounted",
+    "reason": "device-wide counters that include other processes; not attributable to this run"
+   },
+   {
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r1.json",
+    "pointer": "/native_validation",
+    "reason": "derived duplicate of stdout counters (self interval is a rounding interval of the printed MiB value)"
+   },
+   {
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r2.json",
+    "pointer": "/stdout type=fit_memory_breakdown kind=device free,unaccounted",
+    "reason": "device-wide counters that include other processes; not attributable to this run"
+   },
+   {
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r2.json",
+    "pointer": "/native_validation",
+    "reason": "derived duplicate of stdout counters (self interval is a rounding interval of the printed MiB value)"
+   },
+   {
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r3.json",
+    "pointer": "/stdout type=fit_memory_breakdown kind=device free,unaccounted",
+    "reason": "device-wide counters that include other processes; not attributable to this run"
+   },
+   {
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r3.json",
+    "pointer": "/native_validation",
+    "reason": "derived duplicate of stdout counters (self interval is a rounding interval of the printed MiB value)"
+   },
+   {
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/comparison-summary.json",
+    "pointer": "/predicted_managed_device_bytes",
+    "reason": "estimator prediction, not a measurement"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/scenarios/M1_dense_fit/observed/vram_gen_decimal_gb",
+    "reason": "unit conversion, note or restatement of another stored value"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/raw_per_pid_nvidia_smi/M1_dense_fit",
+    "reason": "raw per-PID samples restate observed vram_*; kept in source only"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/scenarios/M2_moe_offload/observed/host_ram_note",
+    "reason": "unit conversion, note or restatement of another stored value"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/scenarios/M2_moe_offload/observed/vram_gen_decimal_gb",
+    "reason": "unit conversion, note or restatement of another stored value"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/raw_per_pid_nvidia_smi/M2_moe_offload",
+    "reason": "raw per-PID samples restate observed vram_*; kept in source only"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/scenarios/M3_multigpu/observed/split_ratio",
+    "reason": "unit conversion, note or restatement of another stored value"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/scenarios/M3_multigpu/observed/vram_peak_per_device_decimal_gb",
+    "reason": "unit conversion, note or restatement of another stored value"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/scenarios/M3_multigpu/observed/vram_peak_per_device_mib",
+    "reason": "unit conversion, note or restatement of another stored value"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/scenarios/M3_multigpu/observed/vram_pool_decimal_gb",
+    "reason": "unit conversion, note or restatement of another stored value"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "pointer": "/raw_per_pid_nvidia_smi/M3_multigpu",
+    "reason": "raw per-PID samples restate observed vram_*; kept in source only"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json",
+    "pointer": "/load/range_of_series_means_w",
+    "reason": "range across series; derived, not pooled"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "pointer": "/resident_memory/readings/0",
+    "reason": "state 'start' has no identifiable model; kept in source only"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "pointer": "/resident_memory/readings/1",
+    "reason": "state 'no model loaded' has no identifiable model; kept in source only"
+   },
+   {
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "pointer": "/resident_memory/readings/8",
+    "reason": "state 'house model back' has no identifiable model; kept in source only"
+   }
+  ]
+ },
+ "unexecuted_plans": [
+  {
+   "source_path": "research/market/measurements/mr09-granite31-preflight-final.json",
+   "status": "unexecuted",
+   "planned_cells": []
+  },
+  {
+   "source_path": "research/market/measurements/mr09-granite31-preflight.json",
+   "status": "unexecuted",
+   "planned_cells": []
+  },
+  {
+   "source_path": "research/market/measurements/mr09-moe-plan.json",
+   "status": "unexecuted",
+   "planned_cells": []
+  },
+  {
+   "source_path": "research/market/measurements/mr09-moe-preflight.json",
+   "status": "unexecuted",
+   "planned_cells": []
+  },
+  {
+   "source_path": "research/market/measurements/mr09-olmoe-artifact-copy-plan-v1.json",
+   "status": "selected_offline_design_not_executed",
+   "planned_cells": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+   ]
+  }
+ ],
+ "catalog_ref_check": [
+  {
+   "ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "status": "present",
+   "catalog_id": "inference-llama-cpp",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1"
+  },
+  {
+   "ref": "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+   "status": "present",
+   "catalog_id": "minisforum-ms-s1-max-128gb-2tb",
+   "commit": "27969803ab491435f59d1fb87a26ff5d9edea21d"
+  },
+  {
+   "ref": "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+   "status": "present",
+   "catalog_id": "minisforum-ms-s1-max-128gb-4tb",
+   "commit": "27969803ab491435f59d1fb87a26ff5d9edea21d"
+  },
+  {
+   "ref": "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json",
+   "status": "present",
+   "catalog_id": "amd-ryzen-ai-max-395",
+   "commit": "27969803ab491435f59d1fb87a26ff5d9edea21d"
+  },
+  {
+   "ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "status": "present",
+   "catalog_id": "nvidia-geforce-rtx-5070-ti",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1"
+  },
+  {
+   "ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json",
+   "status": "present",
+   "catalog_id": "nvidia-rtx-pro-4000-blackwell-sff",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1"
+  }
+ ],
+ "findings": [
+  "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-power-2026-10-19.json: power series have no pinned model, engine or workload (workload_pinned=false); stored as summary_series only, not linked to any run",
+  "research/market/measurements/mr09-bf16-execution-ledger.json does not list D1 repeats [1, 2] although their run files exist (summary hashes match); ledger coverage gap, runs kept"
+ ]
+}
