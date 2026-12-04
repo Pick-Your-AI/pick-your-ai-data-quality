@@ -1,0 +1,1445 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rules.dq.t2-engine-compatibility",
+  "version": "0.1.0",
+  "published_at": "2026-12-03T00:00:00Z",
+  "rules": [
+    {
+      "id": "engine-01.constraint",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "model",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "any",
+                "args": [
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "exists",
+                        "value": {
+                          "ref": {
+                            "scope": "selection",
+                            "kind": "accelerator",
+                            "role": "primary",
+                            "pointer": "/id"
+                          }
+                        }
+                      },
+                      {
+                        "op": "exists",
+                        "value": {
+                          "ref": {
+                            "scope": "selection",
+                            "kind": "compute_profile",
+                            "role": "primary",
+                            "pointer": "/id"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "contains",
+                        "left": {
+                          "ref": {
+                            "scope": "catalog",
+                            "kind": "model",
+                            "role": "primary",
+                            "pointer": "/spec/access_modes"
+                          }
+                        },
+                        "right": {
+                          "literal": "weights"
+                        }
+                      },
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": {
+                            "scope": "build",
+                            "pointer": "/x-dq-needs/deploy.component-operator"
+                          }
+                        },
+                        "right": {
+                          "literal": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "inference_engine",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "intersects",
+                "left": {
+                  "ref": {
+                    "scope": "catalog",
+                    "kind": "model",
+                    "role": "primary",
+                    "pointer": "/spec/model_formats"
+                  }
+                },
+                "right": {
+                  "ref": {
+                    "scope": "catalog",
+                    "kind": "inference_engine",
+                    "role": "primary",
+                    "pointer": "/spec/model_formats"
+                  }
+                }
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "all",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": {
+                          "scope": "catalog",
+                          "kind": "inference_engine",
+                          "role": "primary",
+                          "pointer": "/id"
+                        }
+                      },
+                      "right": {
+                        "literal": "inference-llama-cpp"
+                      }
+                    },
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": {
+                          "scope": "catalog",
+                          "kind": "inference_engine",
+                          "role": "primary",
+                          "pointer": "/version"
+                        }
+                      },
+                      "right": {
+                        "literal": "v0.7.0"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/engine.loader-architecture"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "The engine release has no evidenced loader/architecture path for the selected artifact.",
+      "remediation": "Choose an evidenced loader/plugin, or convert and validate the artifact with immutable lineage.",
+      "affected_kinds": [
+        "model",
+        "inference_engine",
+        "fine_tuned_model"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-01"
+    },
+    {
+      "id": "engine-01.evidence",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "model",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "any",
+                "args": [
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "exists",
+                        "value": {
+                          "ref": {
+                            "scope": "selection",
+                            "kind": "accelerator",
+                            "role": "primary",
+                            "pointer": "/id"
+                          }
+                        }
+                      },
+                      {
+                        "op": "exists",
+                        "value": {
+                          "ref": {
+                            "scope": "selection",
+                            "kind": "compute_profile",
+                            "role": "primary",
+                            "pointer": "/id"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "contains",
+                        "left": {
+                          "ref": {
+                            "scope": "catalog",
+                            "kind": "model",
+                            "role": "primary",
+                            "pointer": "/spec/access_modes"
+                          }
+                        },
+                        "right": {
+                          "literal": "weights"
+                        }
+                      },
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": {
+                            "scope": "build",
+                            "pointer": "/x-dq-needs/deploy.component-operator"
+                          }
+                        },
+                        "right": {
+                          "literal": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "inference_engine",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/engine.loader-architecture"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "No eligible release-scoped loader/architecture evidence.",
+      "remediation": "Record eligible, version-scoped claim-level evidence for the selected tuple.",
+      "affected_kinds": [
+        "model",
+        "inference_engine",
+        "fine_tuned_model"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-01"
+    },
+    {
+      "id": "engine-01.applicability",
+      "severity": "info",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "model",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "any",
+                "args": [
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "exists",
+                        "value": {
+                          "ref": {
+                            "scope": "selection",
+                            "kind": "accelerator",
+                            "role": "primary",
+                            "pointer": "/id"
+                          }
+                        }
+                      },
+                      {
+                        "op": "exists",
+                        "value": {
+                          "ref": {
+                            "scope": "selection",
+                            "kind": "compute_profile",
+                            "role": "primary",
+                            "pointer": "/id"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "contains",
+                        "left": {
+                          "ref": {
+                            "scope": "catalog",
+                            "kind": "model",
+                            "role": "primary",
+                            "pointer": "/spec/access_modes"
+                          }
+                        },
+                        "right": {
+                          "literal": "weights"
+                        }
+                      },
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": {
+                            "scope": "build",
+                            "pointer": "/x-dq-needs/deploy.component-operator"
+                          }
+                        },
+                        "right": {
+                          "literal": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "inference_engine",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "literal": true
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "defer",
+      "message": "ENGINE-01 applicability could not be established for this component.",
+      "remediation": "Record whether the component is customer-operated (in scope) or provider-operated (skipped).",
+      "affected_kinds": [
+        "model",
+        "inference_engine",
+        "fine_tuned_model"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-01"
+    },
+    {
+      "id": "engine-03.constraint",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "exists",
+                    "value": {
+                      "ref": {
+                        "scope": "selection",
+                        "kind": "model",
+                        "role": "primary",
+                        "pointer": "/id"
+                      }
+                    }
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "accelerator",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          },
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "compute_profile",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "all",
+                        "args": [
+                          {
+                            "op": "contains",
+                            "left": {
+                              "ref": {
+                                "scope": "catalog",
+                                "kind": "model",
+                                "role": "primary",
+                                "pointer": "/spec/access_modes"
+                              }
+                            },
+                            "right": {
+                              "literal": "weights"
+                            }
+                          },
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": {
+                                "scope": "build",
+                                "pointer": "/x-dq-needs/deploy.component-operator"
+                              }
+                            },
+                            "right": {
+                              "literal": true
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "inference_engine",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "fine_tuned_model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "fine_tuned_model",
+                "role": "primary",
+                "pointer": "/spec/adapter_only"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "fine_tuned_model",
+                "role": "primary",
+                "pointer": "/spec/base_model_ref"
+              }
+            },
+            "right": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/catalog_item_id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/adapter.lineage-loading"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Unmerged adapter does not bind to the selected base, or engine adapter loading is not evidenced.",
+      "remediation": "Pin the adapter to the selected immutable base/tokenizer and evidence the engine's loading mode.",
+      "affected_kinds": [
+        "fine_tuned_model",
+        "model",
+        "inference_engine"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-03"
+    },
+    {
+      "id": "engine-03.evidence",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "exists",
+                    "value": {
+                      "ref": {
+                        "scope": "selection",
+                        "kind": "model",
+                        "role": "primary",
+                        "pointer": "/id"
+                      }
+                    }
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "accelerator",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          },
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "compute_profile",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "all",
+                        "args": [
+                          {
+                            "op": "contains",
+                            "left": {
+                              "ref": {
+                                "scope": "catalog",
+                                "kind": "model",
+                                "role": "primary",
+                                "pointer": "/spec/access_modes"
+                              }
+                            },
+                            "right": {
+                              "literal": "weights"
+                            }
+                          },
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": {
+                                "scope": "build",
+                                "pointer": "/x-dq-needs/deploy.component-operator"
+                              }
+                            },
+                            "right": {
+                              "literal": true
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "inference_engine",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "fine_tuned_model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "fine_tuned_model",
+                "role": "primary",
+                "pointer": "/spec/adapter_only"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/adapter.lineage-loading"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "No eligible adapter lineage / engine loading evidence.",
+      "remediation": "Record eligible, version-scoped claim-level evidence for the selected tuple.",
+      "affected_kinds": [
+        "fine_tuned_model",
+        "model",
+        "inference_engine"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-03"
+    },
+    {
+      "id": "engine-03.applicability",
+      "severity": "info",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "exists",
+                    "value": {
+                      "ref": {
+                        "scope": "selection",
+                        "kind": "model",
+                        "role": "primary",
+                        "pointer": "/id"
+                      }
+                    }
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "accelerator",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          },
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "compute_profile",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "all",
+                        "args": [
+                          {
+                            "op": "contains",
+                            "left": {
+                              "ref": {
+                                "scope": "catalog",
+                                "kind": "model",
+                                "role": "primary",
+                                "pointer": "/spec/access_modes"
+                              }
+                            },
+                            "right": {
+                              "literal": "weights"
+                            }
+                          },
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": {
+                                "scope": "build",
+                                "pointer": "/x-dq-needs/deploy.component-operator"
+                              }
+                            },
+                            "right": {
+                              "literal": true
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "inference_engine",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "fine_tuned_model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "fine_tuned_model",
+                "role": "primary",
+                "pointer": "/spec/adapter_only"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "literal": true
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "defer",
+      "message": "ENGINE-03 applicability could not be established for this component.",
+      "remediation": "Record whether the component is customer-operated (in scope) or provider-operated (skipped).",
+      "affected_kinds": [
+        "fine_tuned_model",
+        "model",
+        "inference_engine"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-03"
+    },
+    {
+      "id": "engine-04.constraint",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "exists",
+                    "value": {
+                      "ref": {
+                        "scope": "selection",
+                        "kind": "model",
+                        "role": "primary",
+                        "pointer": "/id"
+                      }
+                    }
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "accelerator",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          },
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "compute_profile",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "all",
+                        "args": [
+                          {
+                            "op": "contains",
+                            "left": {
+                              "ref": {
+                                "scope": "catalog",
+                                "kind": "model",
+                                "role": "primary",
+                                "pointer": "/spec/access_modes"
+                              }
+                            },
+                            "right": {
+                              "literal": "weights"
+                            }
+                          },
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": {
+                                "scope": "build",
+                                "pointer": "/x-dq-needs/deploy.component-operator"
+                              }
+                            },
+                            "right": {
+                              "literal": true
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "inference_engine",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "tool",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "mcp_server",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/consumer.request-contract"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "implies",
+            "if": {
+              "op": "any",
+              "args": [
+                {
+                  "op": "exists",
+                  "value": {
+                    "ref": {
+                      "scope": "selection",
+                      "kind": "tool",
+                      "role": "primary",
+                      "pointer": "/id"
+                    }
+                  }
+                },
+                {
+                  "op": "exists",
+                  "value": {
+                    "ref": {
+                      "scope": "selection",
+                      "kind": "mcp_server",
+                      "role": "primary",
+                      "pointer": "/id"
+                    }
+                  }
+                }
+              ]
+            },
+            "then": {
+              "op": "ne",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "inference_engine",
+                  "role": "primary",
+                  "pointer": "/spec/supports_tool_calling"
+                }
+              },
+              "right": {
+                "literal": false
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/consumer.request-contract"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Required API feature/request contract is unsupported or not evidenced for the engine release.",
+      "remediation": "Use a release-supported request contract or obtain consumer acceptance evidence.",
+      "affected_kinds": [
+        "inference_engine",
+        "tool",
+        "mcp_server",
+        "agent_framework",
+        "rag_pipeline"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-04"
+    },
+    {
+      "id": "engine-04.evidence",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "exists",
+                    "value": {
+                      "ref": {
+                        "scope": "selection",
+                        "kind": "model",
+                        "role": "primary",
+                        "pointer": "/id"
+                      }
+                    }
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "accelerator",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          },
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "compute_profile",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "all",
+                        "args": [
+                          {
+                            "op": "contains",
+                            "left": {
+                              "ref": {
+                                "scope": "catalog",
+                                "kind": "model",
+                                "role": "primary",
+                                "pointer": "/spec/access_modes"
+                              }
+                            },
+                            "right": {
+                              "literal": "weights"
+                            }
+                          },
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": {
+                                "scope": "build",
+                                "pointer": "/x-dq-needs/deploy.component-operator"
+                              }
+                            },
+                            "right": {
+                              "literal": true
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "inference_engine",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "tool",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "mcp_server",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/consumer.request-contract"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/consumer.request-contract"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "No eligible request-contract evidence for the selected release.",
+      "remediation": "Record eligible, version-scoped claim-level evidence for the selected tuple.",
+      "affected_kinds": [
+        "inference_engine",
+        "tool",
+        "mcp_server",
+        "agent_framework",
+        "rag_pipeline"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-04"
+    },
+    {
+      "id": "engine-04.applicability",
+      "severity": "info",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "exists",
+                    "value": {
+                      "ref": {
+                        "scope": "selection",
+                        "kind": "model",
+                        "role": "primary",
+                        "pointer": "/id"
+                      }
+                    }
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "accelerator",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          },
+                          {
+                            "op": "exists",
+                            "value": {
+                              "ref": {
+                                "scope": "selection",
+                                "kind": "compute_profile",
+                                "role": "primary",
+                                "pointer": "/id"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "all",
+                        "args": [
+                          {
+                            "op": "contains",
+                            "left": {
+                              "ref": {
+                                "scope": "catalog",
+                                "kind": "model",
+                                "role": "primary",
+                                "pointer": "/spec/access_modes"
+                              }
+                            },
+                            "right": {
+                              "literal": "weights"
+                            }
+                          },
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": {
+                                "scope": "build",
+                                "pointer": "/x-dq-needs/deploy.component-operator"
+                              }
+                            },
+                            "right": {
+                              "literal": true
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "inference_engine",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "tool",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "mcp_server",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/consumer.request-contract"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "literal": true
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "defer",
+      "message": "ENGINE-04 applicability could not be established for this component.",
+      "remediation": "Record whether the component is customer-operated (in scope) or provider-operated (skipped).",
+      "affected_kinds": [
+        "inference_engine",
+        "tool",
+        "mcp_server",
+        "agent_framework",
+        "rag_pipeline"
+      ],
+      "owner": "pick-your-ai-research:ENGINE-04"
+    }
+  ]
+}
