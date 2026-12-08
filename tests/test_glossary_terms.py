@@ -1,0 +1,336 @@
+"""Unit tests for scripts/check_glossary_terms.py."""
+
+from __future__ import annotations
+
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_PATH = REPO_ROOT / "scripts" / "check_glossary_terms.py"
+FIXTURE_PATH = REPO_ROOT / "tests" / "fixtures" / "glossary_checks_sample.json"
+
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import check_glossary_terms as cgt  # noqa: E402
+
+
+class GlossaryChecksTestCase(unittest.TestCase):
+    """Tests for Checks 1-4, edge cases, CLI behavior, and determinism."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.fixture = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+        cls.glossary = cls.fixture["glossary"]
+        cls.cases = cls.fixture["cases"]
+
+    def _run_cli(
+        self,
+        glossary_obj: object,
+        records_obj: object,
+        *,
+        mode: str = "draft",
+        as_json: bool = True,
+        raw_glossary: str | None = None,
+        raw_records: str | None = None,
+    ) -> subprocess.CompletedProcess[str]:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            g_path = tmp / "glossary.json"
+            r_path = tmp / "records.json"
+            g_path.write_text(
+                raw_glossary if raw_glossary is not None else json.dumps(glossary_obj),
+                encoding="utf-8",
+            )
+            r_path.write_text(
+                raw_records if raw_records is not None else json.dumps(records_obj),
+                encoding="utf-8",
+            )
+            cmd = [
+                sys.executable,
+                str(SCRIPT_PATH),
+                "--glossary",
+                str(g_path),
+                "--records",
+                str(r_path),
+                "--mode",
+                mode,
+            ]
+            if as_json:
+                cmd.append("--json")
+            return subprocess.run(cmd, capture_output=True, text=True, check=False)
+
+    def test_pass_case_draft_and_strict(self) -> None:
+        for mode in ("draft", "strict"):
+            report = cgt.check_records(self.glossary, self.cases["pass"], mode=mode)
+            self.assertTrue(report["ok"], msg=report)
+            self.assertEqual(report["status"], "pass")
+            self.assertEqual(report["error_count"], 0)
+            self.assertEqual(report["warning_count"], 0)
+            cov = report["checks"]["field_coverage"]
+            self.assertEqual(cov["mapped"], 6)
+            self.assertEqual(cov["total"], 6)
+
+    def test_unmapped_field_warns_in_draft_and_errors_in_strict(self) -> None:
+        draft_report = cgt.check_records(self.glossary, self.cases["unmapped_field"], mode="draft")
+        self.assertTrue(draft_report["ok"])
+        self.assertEqual(draft_report["status"], "warn")
+        self.assertEqual(draft_report["error_count"], 0)
+        self.assertEqual(draft_report["warning_count"], 2)
+        self.assertEqual(
+            {w["field"] for w in draft_report["warnings"]},
+            {"catalog:model:/spec/unmapped_custom_flag", "metric:unmapped.custom_score"},
+        )
+
+        strict_report = cgt.check_records(self.glossary, self.cases["unmapped_field"], mode="strict")
+        self.assertFalse(strict_report["ok"])
+        self.assertEqual(strict_report["status"], "fail")
+        self.assertEqual(strict_report["error_count"], 2)
+        self.assertEqual(strict_report["warning_count"], 0)
+        self.assertEqual(strict_report["checks"]["field_coverage"]["error_count"], 2)
+
+    def test_ambiguous_label_detection_across_surfaces(self) -> None:
+        report = cgt.check_records(self.glossary, self.cases["ambiguous_label"], mode="draft")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["status"], "fail")
+        amb_errors = [e for e in report["errors"] if e["check"] == "ambiguous_label"]
+        self.assertEqual(len(amb_errors), 4)
+
+        by_label = {(e["surface"], e["label"]): e["candidate_concepts"] for e in amb_errors}
+        self.assertEqual(
+            by_label[("value", "4-bit")],
+            ["term.precision.bits_per_weight", "term.precision.weight"],
+        )
+        self.assertEqual(
+            by_label[("field_name", "vram")],
+            ["term.memory.device_vram_gb", "term.memory.unified_gb"],
+        )
+        self.assertEqual(
+            by_label[("free_text_label", "context")],
+            ["term.context.requested_tokens", "term.context.window_tokens"],
+        )
+        self.assertEqual(
+            by_label[("free_text_label", "model")],
+            ["term.model.artifact", "term.model.release"],
+        )
+
+    def test_explicit_ambiguous_labels_table_is_honored(self) -> None:
+        glossary = copy.deepcopy(self.glossary)
+        glossary["ambiguous_labels"]["custom_ambig"] = [
+            "term.model.release",
+            "term.model.artifact",
+        ]
+        records = {
+            "fields": [
+                {
+                    "field": "catalog:model:/spec/tag",
+                    "concept_id": "term.model.release",
+                    "unit": None,
+                    "label": "custom_ambig",
+                    "value": "ok",
+                }
+            ]
+        }
+        report = cgt.check_records(glossary, records, mode="strict")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["checks"]["ambiguous_labels"]["error_count"], 1)
+        self.assertEqual(
+            report["errors"][0]["candidate_concepts"],
+            ["term.model.artifact", "term.model.release"],
+        )
+
+    def test_unit_mismatch_gb_vs_gib(self) -> None:
+        report = cgt.check_records(self.glossary, self.cases["unit_mismatch"], mode="draft")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["checks"]["unit_compatibility"]["error_count"], 1)
+        err = report["errors"][0]
+        self.assertEqual(err["check"], "unit_mismatch")
+        self.assertEqual(err["expected_unit"], "GB")
+        self.assertEqual(err["actual_unit"], "GiB")
+
+    def test_unit_compatibility_missing_unit_and_unexpected_unit(self) -> None:
+        missing_unit_records = {
+            "fields": [
+                {
+                    "field": "catalog:model:/spec/context_window_tokens",
+                    "concept_id": "term.context.window_tokens",
+                    "value": 8192,
+                }
+            ]
+        }
+        report_missing = cgt.check_records(self.glossary, missing_unit_records, mode="draft")
+        self.assertFalse(report_missing["ok"])
+        self.assertEqual(report_missing["errors"][0]["check"], "unit_mismatch")
+        self.assertEqual(report_missing["errors"][0]["expected_unit"], "tokens")
+        self.assertIsNone(report_missing["errors"][0]["actual_unit"])
+
+        unexpected_unit_records = {
+            "fields": [
+                {
+                    "field": "catalog:model:/id",
+                    "concept_id": "term.model.release",
+                    "unit": "tokens",
+                    "value": "sample-model-32b",
+                }
+            ]
+        }
+        report_unexpected = cgt.check_records(
+            self.glossary, unexpected_unit_records, mode="strict"
+        )
+        self.assertFalse(report_unexpected["ok"])
+        self.assertEqual(report_unexpected["errors"][0]["check"], "unit_mismatch")
+        self.assertIsNone(report_unexpected["errors"][0]["expected_unit"])
+        self.assertEqual(report_unexpected["errors"][0]["actual_unit"], "tokens")
+
+    def test_unit_alias_for_decimal_gb_note_keeps_gib_rejected(self) -> None:
+        glossary = copy.deepcopy(self.glossary)
+        for c in glossary["concepts"]:
+            if c["id"] == "term.memory.device_vram_gb":
+                c["unit"] = "GB (10^9 bytes)"
+        ok_records = {
+            "fields": [
+                {
+                    "field": "catalog:accelerator:/spec/memory_gb",
+                    "concept_id": "term.memory.device_vram_gb",
+                    "unit": "GB",
+                    "value": 24,
+                }
+            ]
+        }
+        self.assertTrue(cgt.check_records(glossary, ok_records, mode="strict")["ok"])
+
+        bad_records = {
+            "fields": [
+                {
+                    "field": "catalog:accelerator:/spec/memory_gb",
+                    "concept_id": "term.memory.device_vram_gb",
+                    "unit": "GiB",
+                    "value": 24,
+                }
+            ]
+        }
+        bad_report = cgt.check_records(glossary, bad_records, mode="strict")
+        self.assertFalse(bad_report["ok"])
+        self.assertEqual(bad_report["errors"][0]["expected_unit"], "GB")
+        self.assertEqual(bad_report["errors"][0]["actual_unit"], "GiB")
+
+    def test_deprecated_term_rejected_with_replacement(self) -> None:
+        report = cgt.check_records(self.glossary, self.cases["deprecated_term"], mode="draft")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["checks"]["deprecated_terms"]["error_count"], 1)
+        err = report["errors"][0]
+        self.assertEqual(err["check"], "deprecated_term")
+        self.assertEqual(err["concept_id"], "term.memory.legacy_vram_mb")
+        self.assertEqual(err["replacement_concept_id"], "term.memory.device_vram_gb")
+        self.assertIn("term.memory.device_vram_gb", err["message"])
+
+    def test_deprecated_status_without_replacement_still_rejected(self) -> None:
+        glossary = copy.deepcopy(self.glossary)
+        glossary["concepts"].append(
+            {
+                "id": "term.memory.obsolete_field",
+                "pref_label": "obsolete field",
+                "alt_labels": [],
+                "unit": None,
+                "contract_refs": [],
+                "status": "deprecated",
+            }
+        )
+        records = {
+            "fields": [
+                {
+                    "field": "catalog:accelerator:/spec/obsolete",
+                    "concept_id": "term.memory.obsolete_field",
+                    "unit": None,
+                }
+            ]
+        }
+        report = cgt.check_records(glossary, records, mode="draft")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["errors"][0]["check"], "deprecated_term")
+        self.assertIsNone(report["errors"][0]["replacement_concept_id"])
+
+    def test_empty_records_pass_and_empty_glossary_fails_closed(self) -> None:
+        for empty_records in ({}, [], {"records": [], "fields": [], "ruleset_pointers": []}):
+            report = cgt.check_records(self.glossary, empty_records, mode="strict")
+            self.assertTrue(report["ok"])
+            self.assertEqual(report["status"], "pass")
+            self.assertEqual(report["checks"]["field_coverage"]["total"], 0)
+
+        with self.assertRaises(cgt.GlossaryValidationError):
+            cgt.check_records({"concepts": []}, {}, mode="draft")
+
+    def test_unknown_concept_id_fails_closed(self) -> None:
+        records = {
+            "fields": [
+                {
+                    "field": "catalog:model:/spec/mystery",
+                    "concept_id": "term.does.not_exist",
+                    "unit": "tokens",
+                }
+            ]
+        }
+        report = cgt.check_records(self.glossary, records, mode="draft")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["errors"][0]["check"], "unknown_concept")
+
+    def test_cli_exit_codes_and_invalid_json_fail_closed(self) -> None:
+        res_pass = self._run_cli(self.glossary, self.cases["pass"], mode="strict")
+        self.assertEqual(res_pass.returncode, 0, msg=res_pass.stderr)
+        self.assertTrue(json.loads(res_pass.stdout)["ok"])
+
+        res_draft = self._run_cli(self.glossary, self.cases["unmapped_field"], mode="draft")
+        self.assertEqual(res_draft.returncode, 0)
+        draft_json = json.loads(res_draft.stdout)
+        self.assertEqual(draft_json["status"], "warn")
+        self.assertEqual(draft_json["warning_count"], 2)
+
+        res_strict = self._run_cli(self.glossary, self.cases["unmapped_field"], mode="strict")
+        self.assertEqual(res_strict.returncode, 1)
+        strict_json = json.loads(res_strict.stdout)
+        self.assertEqual(strict_json["status"], "fail")
+        self.assertEqual(strict_json["error_count"], 2)
+
+        res_bad_json = self._run_cli(self.glossary, {}, raw_records="{not valid json", mode="draft")
+        self.assertEqual(res_bad_json.returncode, 1)
+        bad_payload = json.loads(res_bad_json.stdout)
+        self.assertFalse(bad_payload["ok"])
+        self.assertEqual(bad_payload["errors"][0]["check"], "input_validation")
+
+        res_human = self._run_cli(
+            self.glossary, self.cases["unit_mismatch"], mode="draft", as_json=False
+        )
+        self.assertEqual(res_human.returncode, 1)
+        self.assertIn("unit_mismatch", res_human.stdout)
+
+    def test_deterministic_json_output(self) -> None:
+        glossary_reversed = copy.deepcopy(self.glossary)
+        glossary_reversed["concepts"] = list(reversed(glossary_reversed["concepts"]))
+
+        ambig_reversed = copy.deepcopy(self.cases["ambiguous_label"])
+        ambig_reversed["records"][0]["fields"] = list(
+            reversed(ambig_reversed["records"][0]["fields"])
+        )
+
+        r1 = self._run_cli(self.glossary, self.cases["ambiguous_label"], mode="strict")
+        r2 = self._run_cli(self.glossary, self.cases["ambiguous_label"], mode="strict")
+        self.assertEqual(r1.stdout, r2.stdout)
+
+        # Reordering glossary concepts preserves ambiguous label output identically.
+        r3 = self._run_cli(glossary_reversed, self.cases["ambiguous_label"], mode="strict")
+        self.assertEqual(r1.stdout, r3.stdout)
+
+        # Reordering record fields preserves finding set and summary counts deterministically.
+        j1 = json.loads(r1.stdout)
+        j_rev = json.loads(
+            self._run_cli(glossary_reversed, ambig_reversed, mode="strict").stdout
+        )
+        self.assertEqual(j1["checks"], j_rev["checks"])
+        self.assertEqual(j1["ambiguous_labels"], j_rev["ambiguous_labels"])
+
+
+if __name__ == "__main__":
+    unittest.main()
