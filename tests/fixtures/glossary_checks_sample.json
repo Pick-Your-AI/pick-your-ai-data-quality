@@ -1,0 +1,266 @@
+{
+  "glossary": {
+    "glossary_version": "0.1.0-draft",
+    "status": "draft",
+    "license": "CC0-1.0",
+    "concepts": [
+      {
+        "id": "term.context.window_tokens",
+        "pref_label": "context window",
+        "alt_labels": ["context", "context length"],
+        "definition": "Maximum number of tokens a model release accepts in a single request.",
+        "datatype": "integer",
+        "unit": "tokens",
+        "measured_by": "Provider model configuration.",
+        "example": 131072,
+        "not_to_confuse_with": ["term.context.requested_tokens"],
+        "contract_refs": [
+          "catalog:model:/spec/context_window_tokens",
+          "rule.model.context.fit"
+        ],
+        "status": "draft"
+      },
+      {
+        "id": "term.context.requested_tokens",
+        "pref_label": "requested tokens",
+        "alt_labels": ["context", "prompt size"],
+        "definition": "Total prompt plus reserved output tokens requested for a build.",
+        "datatype": "integer",
+        "unit": "tokens",
+        "measured_by": "Computed metric context.total_requested_tokens.",
+        "example": 32768,
+        "not_to_confuse_with": ["term.context.window_tokens"],
+        "contract_refs": [
+          "metric:context.total_requested_tokens",
+          "rule.model.context.fit"
+        ],
+        "status": "draft"
+      },
+      {
+        "id": "term.precision.weight",
+        "pref_label": "weight precision",
+        "alt_labels": ["precision", "4-bit"],
+        "definition": "Numeric representation scheme used to store model weights.",
+        "datatype": "enum",
+        "unit": null,
+        "measured_by": "Artifact metadata.",
+        "example": "q4_k_m",
+        "not_to_confuse_with": ["term.precision.bits_per_weight"],
+        "contract_refs": [
+          "catalog:inference_engine:/spec/supported_precisions",
+          "selection:/settings/precision"
+        ],
+        "status": "draft"
+      },
+      {
+        "id": "term.precision.bits_per_weight",
+        "pref_label": "bits per weight",
+        "alt_labels": ["bpw", "4-bit"],
+        "definition": "Average stored bits per parameter including quantization scales.",
+        "datatype": "number",
+        "unit": "bits/parameter",
+        "measured_by": "Artifact size in bits divided by parameter count.",
+        "example": 4.85,
+        "not_to_confuse_with": ["term.precision.weight"],
+        "contract_refs": [
+          "catalog:model:/spec/bits_per_weight"
+        ],
+        "status": "draft"
+      },
+      {
+        "id": "term.memory.device_vram_gb",
+        "pref_label": "device VRAM",
+        "alt_labels": ["VRAM", "GPU memory"],
+        "definition": "Dedicated memory capacity on one accelerator device.",
+        "datatype": "number",
+        "unit": "GB",
+        "measured_by": "Accelerator specification.",
+        "example": 24,
+        "not_to_confuse_with": ["term.memory.unified_gb"],
+        "contract_refs": [
+          "metric:compute.min_selected_device_vram_gb",
+          "rule.vram.per.device.fit"
+        ],
+        "status": "draft"
+      },
+      {
+        "id": "term.memory.unified_gb",
+        "pref_label": "unified memory",
+        "alt_labels": ["VRAM", "unified RAM"],
+        "definition": "Shared CPU and GPU memory pool on one package.",
+        "datatype": "number",
+        "unit": "GB",
+        "measured_by": "System specification.",
+        "example": 128,
+        "not_to_confuse_with": ["term.memory.device_vram_gb"],
+        "contract_refs": [],
+        "status": "draft"
+      },
+      {
+        "id": "term.model.release",
+        "pref_label": "model release",
+        "alt_labels": ["model", "model version"],
+        "definition": "Published model release with fixed parameter count and context window.",
+        "datatype": "identifier",
+        "unit": null,
+        "measured_by": "Provider model card.",
+        "example": "sample-model-32b",
+        "not_to_confuse_with": ["term.model.artifact"],
+        "contract_refs": ["catalog:model:/id"],
+        "status": "draft"
+      },
+      {
+        "id": "term.model.artifact",
+        "pref_label": "model artifact",
+        "alt_labels": ["model", "weights"],
+        "definition": "Downloadable artifact file set in one format and precision.",
+        "datatype": "identifier",
+        "unit": null,
+        "measured_by": "Artifact manifest.",
+        "example": "sample-model-32b-q4_k_m.gguf",
+        "broader": "term.model.release",
+        "not_to_confuse_with": ["term.model.release"],
+        "contract_refs": ["catalog:fine_tuned_model:/spec/artifact_format"],
+        "status": "draft"
+      },
+      {
+        "id": "term.memory.legacy_vram_mb",
+        "pref_label": "legacy device VRAM MB",
+        "alt_labels": ["legacy VRAM"],
+        "definition": "Deprecated pre-v1 megabyte VRAM field superseded by term.memory.device_vram_gb.",
+        "datatype": "number",
+        "unit": "MB",
+        "measured_by": "Legacy hardware sheet.",
+        "example": 24576,
+        "not_to_confuse_with": [],
+        "contract_refs": [],
+        "status": "deprecated",
+        "deprecated_by": "term.memory.device_vram_gb"
+      }
+    ],
+    "ambiguous_labels": {
+      "4-bit": ["term.precision.weight", "term.precision.bits_per_weight"]
+    }
+  },
+  "cases": {
+    "pass": {
+      "records": [
+        {
+          "id": "sample-model-1",
+          "kind": "model",
+          "fields": [
+            {
+              "field": "catalog:model:/id",
+              "concept_id": "term.model.release",
+              "unit": null,
+              "value": "sample-model-32b"
+            },
+            {
+              "field": "catalog:model:/spec/context_window_tokens",
+              "concept_id": "term.context.window_tokens",
+              "unit": "tokens",
+              "value": 131072
+            },
+            {
+              "field": "catalog:model:/spec/bits_per_weight",
+              "concept_id": "term.precision.bits_per_weight",
+              "unit": "bits_per_parameter",
+              "value": 4.85
+            },
+            {
+              "field": "catalog:accelerator:/spec/memory_gb",
+              "concept_id": "term.memory.device_vram_gb",
+              "unit": "GB",
+              "value": 24
+            }
+          ]
+        }
+      ],
+      "ruleset_pointers": [
+        "catalog:model:/spec/context_window_tokens",
+        "metric:context.total_requested_tokens"
+      ]
+    },
+    "unmapped_field": {
+      "records": [
+        {
+          "id": "sample-unmapped-1",
+          "kind": "model",
+          "fields": [
+            {
+              "field": "catalog:model:/spec/context_window_tokens",
+              "concept_id": "term.context.window_tokens",
+              "unit": "tokens",
+              "value": 65536
+            },
+            {
+              "field": "catalog:model:/spec/unmapped_custom_flag",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "ruleset_pointers": [
+        "metric:unmapped.custom_score"
+      ]
+    },
+    "ambiguous_label": {
+      "records": [
+        {
+          "id": "sample-ambiguous-1",
+          "kind": "model",
+          "fields": [
+            {
+              "field": "catalog:inference_engine:/spec/supported_precisions",
+              "unit": null,
+              "value": "4-bit"
+            },
+            {
+              "field": "VRAM",
+              "unit": "GB",
+              "value": 24
+            },
+            {
+              "field": "catalog:model:/spec/context_window_tokens",
+              "unit": "tokens",
+              "value": 32768,
+              "free_text": "context for model"
+            }
+          ]
+        }
+      ]
+    },
+    "unit_mismatch": {
+      "records": [
+        {
+          "id": "sample-unit-mismatch-1",
+          "kind": "accelerator",
+          "fields": [
+            {
+              "field": "catalog:accelerator:/spec/memory_gb",
+              "concept_id": "term.memory.device_vram_gb",
+              "unit": "GiB",
+              "value": 24
+            }
+          ]
+        }
+      ]
+    },
+    "deprecated_term": {
+      "records": [
+        {
+          "id": "sample-deprecated-1",
+          "kind": "accelerator",
+          "fields": [
+            {
+              "field": "catalog:accelerator:/spec/legacy_vram_mb",
+              "concept_id": "term.memory.legacy_vram_mb",
+              "unit": "MB",
+              "value": 24576
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
