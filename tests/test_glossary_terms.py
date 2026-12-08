@@ -142,6 +142,50 @@ class GlossaryChecksTestCase(unittest.TestCase):
             ["term.model.artifact", "term.model.release"],
         )
 
+    def test_bound_shared_field_label_passes_and_misbound_fails(self) -> None:
+        bound_ok = {
+            "fields": [
+                {
+                    "field": "VRAM",
+                    "concept_id": "term.memory.device_vram_gb",
+                    "unit": "GB",
+                    "value": 24,
+                }
+            ]
+        }
+        ok_report = cgt.check_records(self.glossary, bound_ok, mode="strict")
+        self.assertTrue(ok_report["ok"], msg=ok_report)
+        self.assertEqual(ok_report["status"], "pass")
+
+        misbound = {
+            "fields": [
+                {
+                    "field": "VRAM",
+                    "concept_id": "term.context.window_tokens",
+                    "unit": "tokens",
+                    "value": 1024,
+                }
+            ]
+        }
+        bad_report = cgt.check_records(self.glossary, misbound, mode="strict")
+        self.assertFalse(bad_report["ok"])
+        self.assertEqual(bad_report["checks"]["ambiguous_labels"]["error_count"], 1)
+        self.assertEqual(bad_report["errors"][0]["surface"], "field_name")
+
+    def test_ambiguous_labels_table_validation_fails_closed(self) -> None:
+        bad_unknown = copy.deepcopy(self.glossary)
+        bad_unknown["ambiguous_labels"]["typo_label"] = [
+            "term.memory.device_vram_gb",
+            "term.memory.does_not_exist",
+        ]
+        with self.assertRaises(cgt.GlossaryValidationError):
+            cgt.check_records(bad_unknown, {}, mode="draft")
+
+        bad_single = copy.deepcopy(self.glossary)
+        bad_single["ambiguous_labels"]["single_label"] = ["term.memory.device_vram_gb"]
+        with self.assertRaises(cgt.GlossaryValidationError):
+            cgt.check_records(bad_single, {}, mode="draft")
+
     def test_unit_mismatch_gb_vs_gib(self) -> None:
         report = cgt.check_records(self.glossary, self.cases["unit_mismatch"], mode="draft")
         self.assertFalse(report["ok"])

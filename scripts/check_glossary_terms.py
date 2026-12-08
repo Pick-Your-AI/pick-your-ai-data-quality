@@ -193,10 +193,23 @@ def build_glossary_index(glossary: Any) -> GlossaryIndex:
             if not isinstance(raw_label, str) or not raw_label.strip():
                 raise GlossaryValidationError("'ambiguous_labels' keys must be non-empty strings")
             cands = _extract_string_list(raw_candidates, f"ambiguous_labels[{raw_label!r}]")
+            cleaned = []
+            for cand in cands:
+                cand_s = cand.strip()
+                if not cand_s:
+                    continue
+                if cand_s not in concepts_by_id:
+                    raise GlossaryValidationError(
+                        f"ambiguous_labels[{raw_label!r}] references unknown concept {cand_s}"
+                    )
+                cleaned.append(cand_s)
             norm = normalize_label(raw_label)
-            merged = set(ambiguous_labels.get(norm, ())) | {c.strip() for c in cands if c.strip()}
-            if merged:
-                ambiguous_labels[norm] = tuple(sorted(merged))
+            merged = set(ambiguous_labels.get(norm, ())) | set(cleaned)
+            if len(merged) < 2:
+                raise GlossaryValidationError(
+                    f"ambiguous_labels[{raw_label!r}] must list at least two distinct candidate concepts"
+                )
+            ambiguous_labels[norm] = tuple(sorted(merged))
 
     version = glossary.get("glossary_version", "unknown")
     status = glossary.get("status", "draft")
@@ -263,6 +276,7 @@ def _check_ambiguous_entry(
     *,
     location: str,
     field_name: str | None,
+    bound_concept_ids: tuple[str, ...],
     index: GlossaryIndex,
     patterns: list[tuple[str, re.Pattern[str], tuple[str, ...]]],
 ) -> list[dict[str, Any]]:
@@ -295,7 +309,12 @@ def _check_ambiguous_entry(
         if isinstance(val, str) and val.strip():
             norm = normalize_label(val)
             if norm in index.ambiguous_labels:
-                add_match("field_name", val, norm, index.ambiguous_labels[norm])
+                candidates = index.ambiguous_labels[norm]
+                # A shared field label is resolved if the entry is explicitly bound
+                # to a single concept within that label's candidate set.
+                if len(bound_concept_ids) == 1 and bound_concept_ids[0] in candidates:
+                    continue
+                add_match("field_name", val, norm, candidates)
 
     value = entry.get("value")
     value_items = value if isinstance(value, list) else [value]
@@ -570,16 +589,21 @@ def check_records(
                 f"{location} is missing a non-empty field identifier ({', '.join(FIELD_NAME_KEYS)})"
             )
 
+        raw_cid = entry.get("concept_id") or entry.get("term_id") or mappings.get(field_name)
+        bound_ids: tuple[str, ...] = ()
+        if isinstance(raw_cid, str) and raw_cid.strip():
+            bound_ids = (raw_cid.strip(),)
+
         for finding in _check_ambiguous_entry(
             entry,
             location=location,
             field_name=field_name,
+            bound_concept_ids=bound_ids,
             index=index,
             patterns=patterns,
         ):
             record_finding(finding)
 
-        raw_cid = entry.get("concept_id") or entry.get("term_id") or mappings.get(field_name)
         if raw_cid is None or (isinstance(raw_cid, str) and not raw_cid.strip()):
             record_finding(
                 _make_finding(
@@ -633,15 +657,6 @@ def check_records(
         else:
             raise GlossaryValidationError(f"{location} must be a string or JSON object")
 
-        for finding in _check_ambiguous_entry(
-            entry_dict,
-            location=location,
-            field_name=pointer,
-            index=index,
-            patterns=patterns,
-        ):
-            record_finding(finding)
-
         resolved_cids: tuple[str, ...] = ()
         if explicit_cid is not None:
             if not isinstance(explicit_cid, str) or not explicit_cid.strip():
@@ -651,6 +666,16 @@ def check_records(
             resolved_cids = (mappings[pointer],)
         elif pointer in index.contract_ref_to_concepts:
             resolved_cids = index.contract_ref_to_concepts[pointer]
+
+        for finding in _check_ambiguous_entry(
+            entry_dict,
+            location=location,
+            field_name=pointer,
+            bound_concept_ids=resolved_cids,
+            index=index,
+            patterns=patterns,
+        ):
+            record_finding(finding)
 
         if not resolved_cids:
             record_finding(

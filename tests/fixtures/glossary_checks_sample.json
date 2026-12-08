@@ -218,7 +218,6 @@
             },
             {
               "field": "VRAM",
-              "concept_id": "term.memory.device_vram_gb",
               "unit": "GB",
               "value": 24
             },
