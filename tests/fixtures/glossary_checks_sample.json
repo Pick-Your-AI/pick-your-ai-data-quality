@@ -212,7 +212,6 @@
           "fields": [
             {
               "field": "catalog:inference_engine:/spec/supported_precisions",
-              "concept_id": "term.precision.weight",
               "unit": null,
               "value": "4-bit"
             },
@@ -223,7 +222,6 @@
             },
             {
               "field": "catalog:model:/spec/context_window_tokens",
-              "concept_id": "term.context.window_tokens",
               "unit": "tokens",
               "value": 32768,
               "free_text": "context for model"

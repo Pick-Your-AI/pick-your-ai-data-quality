@@ -284,6 +284,10 @@ def _check_ambiguous_entry(
     seen: set[tuple[str, str]] = set()
 
     def add_match(surface: str, raw_text: str, matched_label: str, candidates: tuple[str, ...]) -> None:
+        # A shared label is resolved if the entry is explicitly bound to a single
+        # concept within that label's candidate set.
+        if len(bound_concept_ids) == 1 and bound_concept_ids[0] in candidates:
+            return
         key = (surface, matched_label)
         if key in seen:
             return
@@ -309,12 +313,7 @@ def _check_ambiguous_entry(
         if isinstance(val, str) and val.strip():
             norm = normalize_label(val)
             if norm in index.ambiguous_labels:
-                candidates = index.ambiguous_labels[norm]
-                # A shared field label is resolved if the entry is explicitly bound
-                # to a single concept within that label's candidate set.
-                if len(bound_concept_ids) == 1 and bound_concept_ids[0] in candidates:
-                    continue
-                add_match("field_name", val, norm, candidates)
+                add_match("field_name", val, norm, index.ambiguous_labels[norm])
 
     value = entry.get("value")
     value_items = value if isinstance(value, list) else [value]
@@ -340,7 +339,6 @@ def _check_ambiguous_entry(
                 norm = normalize_label(item)
                 if norm in index.ambiguous_labels:
                     add_match("free_text_label", item, norm, index.ambiguous_labels[norm])
-                    continue
                 for matched_label, pattern, candidates in patterns:
                     if pattern.search(item):
                         add_match("free_text_label", item, matched_label, candidates)

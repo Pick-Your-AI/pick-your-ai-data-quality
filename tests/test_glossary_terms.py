@@ -123,7 +123,25 @@ class GlossaryChecksTestCase(unittest.TestCase):
             "term.model.release",
             "term.model.artifact",
         ]
-        records = {
+        unbound_records = {
+            "fields": [
+                {
+                    "field": "catalog:model:/spec/tag",
+                    "unit": None,
+                    "label": "custom_ambig",
+                    "value": "ok",
+                }
+            ]
+        }
+        report = cgt.check_records(glossary, unbound_records, mode="draft")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["checks"]["ambiguous_labels"]["error_count"], 1)
+        self.assertEqual(
+            report["errors"][0]["candidate_concepts"],
+            ["term.model.artifact", "term.model.release"],
+        )
+
+        bound_records = {
             "fields": [
                 {
                     "field": "catalog:model:/spec/tag",
@@ -134,13 +152,9 @@ class GlossaryChecksTestCase(unittest.TestCase):
                 }
             ]
         }
-        report = cgt.check_records(glossary, records, mode="strict")
-        self.assertFalse(report["ok"])
-        self.assertEqual(report["checks"]["ambiguous_labels"]["error_count"], 1)
-        self.assertEqual(
-            report["errors"][0]["candidate_concepts"],
-            ["term.model.artifact", "term.model.release"],
-        )
+        ok_report = cgt.check_records(glossary, bound_records, mode="strict")
+        self.assertTrue(ok_report["ok"], msg=ok_report)
+        self.assertEqual(ok_report["status"], "pass")
 
     def test_bound_shared_field_label_passes_and_misbound_fails(self) -> None:
         bound_ok = {
@@ -171,6 +185,142 @@ class GlossaryChecksTestCase(unittest.TestCase):
         self.assertFalse(bad_report["ok"])
         self.assertEqual(bad_report["checks"]["ambiguous_labels"]["error_count"], 1)
         self.assertEqual(bad_report["errors"][0]["surface"], "field_name")
+
+    def test_bound_ambiguous_value_passes_strict_and_misbound_fails(self) -> None:
+        bound_ok = {
+            "fields": [
+                {
+                    "field": "catalog:inference_engine:/spec/supported_precisions",
+                    "concept_id": "term.precision.weight",
+                    "unit": None,
+                    "value": "4-bit",
+                }
+            ]
+        }
+        ok_report = cgt.check_records(self.glossary, bound_ok, mode="strict")
+        self.assertTrue(ok_report["ok"], msg=ok_report)
+        self.assertEqual(ok_report["status"], "pass")
+
+        misbound = {
+            "fields": [
+                {
+                    "field": "catalog:inference_engine:/spec/supported_precisions",
+                    "concept_id": "term.context.window_tokens",
+                    "unit": "tokens",
+                    "value": "4-bit",
+                }
+            ]
+        }
+        bad_report = cgt.check_records(self.glossary, misbound, mode="strict")
+        self.assertFalse(bad_report["ok"])
+        self.assertEqual(bad_report["checks"]["ambiguous_labels"]["error_count"], 1)
+        self.assertEqual(bad_report["errors"][0]["surface"], "value")
+        self.assertEqual(bad_report["errors"][0]["label"], "4-bit")
+
+    def test_bound_ambiguous_exact_label_passes_strict_and_misbound_fails(self) -> None:
+        bound_ok = {
+            "fields": [
+                {
+                    "field": "catalog:model:/id",
+                    "concept_id": "term.model.release",
+                    "unit": None,
+                    "label": "model",
+                    "value": "sample-model-32b",
+                }
+            ]
+        }
+        ok_report = cgt.check_records(self.glossary, bound_ok, mode="strict")
+        self.assertTrue(ok_report["ok"], msg=ok_report)
+        self.assertEqual(ok_report["status"], "pass")
+
+        misbound = {
+            "fields": [
+                {
+                    "field": "catalog:model:/id",
+                    "concept_id": "term.context.window_tokens",
+                    "unit": "tokens",
+                    "label": "model",
+                    "value": 1024,
+                }
+            ]
+        }
+        bad_report = cgt.check_records(self.glossary, misbound, mode="strict")
+        self.assertFalse(bad_report["ok"])
+        self.assertEqual(bad_report["checks"]["ambiguous_labels"]["error_count"], 1)
+        self.assertEqual(bad_report["errors"][0]["surface"], "free_text_label")
+        self.assertEqual(bad_report["errors"][0]["label"], "model")
+
+    def test_free_text_label_consistency_and_binding(self) -> None:
+        for text in ("4-bit", "4-bit (quant)", "a 4-bit precision"):
+            unbound = {
+                "fields": [
+                    {
+                        "field": "catalog:inference_engine:/spec/supported_precisions",
+                        "unit": None,
+                        "free_text": text,
+                    }
+                ]
+            }
+            report = cgt.check_records(self.glossary, unbound, mode="draft")
+            self.assertFalse(report["ok"], msg=text)
+            self.assertEqual(report["checks"]["ambiguous_labels"]["error_count"], 1, msg=text)
+            self.assertEqual(report["errors"][0]["surface"], "free_text_label", msg=text)
+            self.assertEqual(report["errors"][0]["label"], "4-bit", msg=text)
+
+        # Exact match in free_text must not short-circuit before word-boundary regexes.
+        glossary = copy.deepcopy(self.glossary)
+        glossary["ambiguous_labels"]["4"] = [
+            "term.precision.weight",
+            "term.precision.bits_per_weight",
+        ]
+        for text in ("4-bit", "4-bit (quant)"):
+            unbound_multi = {
+                "fields": [
+                    {
+                        "field": "catalog:inference_engine:/spec/supported_precisions",
+                        "unit": None,
+                        "free_text": text,
+                    }
+                ]
+            }
+            multi_report = cgt.check_records(glossary, unbound_multi, mode="draft")
+            self.assertFalse(multi_report["ok"], msg=text)
+            matched = {(e["surface"], e["label"]) for e in multi_report["errors"]}
+            self.assertEqual(
+                matched,
+                {("free_text_label", "4-bit"), ("free_text_label", "4")},
+                msg=text,
+            )
+
+        bound_ok = {
+            "fields": [
+                {
+                    "field": "catalog:inference_engine:/spec/supported_precisions",
+                    "concept_id": "term.precision.weight",
+                    "unit": None,
+                    "free_text": "4-bit (quant)",
+                }
+            ]
+        }
+        ok_report = cgt.check_records(self.glossary, bound_ok, mode="strict")
+        self.assertTrue(ok_report["ok"], msg=ok_report)
+        self.assertEqual(ok_report["status"], "pass")
+
+        misbound = {
+            "fields": [
+                {
+                    "field": "catalog:inference_engine:/spec/supported_precisions",
+                    "concept_id": "term.context.window_tokens",
+                    "unit": "tokens",
+                    "free_text": "4-bit (quant)",
+                }
+            ]
+        }
+        bad_report = cgt.check_records(self.glossary, misbound, mode="strict")
+        self.assertFalse(bad_report["ok"])
+        self.assertEqual(bad_report["checks"]["ambiguous_labels"]["error_count"], 1)
+        self.assertEqual(bad_report["errors"][0]["surface"], "free_text_label")
+        self.assertEqual(bad_report["errors"][0]["label"], "4-bit")
 
     def test_ambiguous_labels_table_validation_fails_closed(self) -> None:
         bad_unknown = copy.deepcopy(self.glossary)
