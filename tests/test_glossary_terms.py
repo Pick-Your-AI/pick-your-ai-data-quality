@@ -457,6 +457,47 @@ class GlossaryChecksTestCase(unittest.TestCase):
         with self.assertRaises(cgt.GlossaryValidationError):
             cgt.check_records({"concepts": []}, {}, mode="draft")
 
+    def test_bare_pointer_suffix_shared_by_two_concepts_is_ambiguous(self) -> None:
+        glossary = {
+            "concepts": [
+                {
+                    "id": "term.bench_a.tps",
+                    "pref_label": "bench a throughput",
+                    "unit": None,
+                    "contract_refs": ["research:bench-a:tps"],
+                },
+                {
+                    "id": "term.bench_b.tps",
+                    "pref_label": "bench b throughput",
+                    "unit": None,
+                    "contract_refs": ["research:bench-b:tps"],
+                },
+            ]
+        }
+        candidates = ["term.bench_a.tps", "term.bench_b.tps"]
+        for records in (
+            {"ruleset_pointers": ["tps"]},
+            {"metrics": [{"metric": "tps"}]},
+        ):
+            for mode in ("draft", "strict"):
+                report = cgt.check_records(glossary, records, mode=mode)
+                self.assertFalse(report["ok"], msg=report)
+                self.assertEqual(report["status"], "fail")
+                amb = [e for e in report["errors"] if e["check"] == "ambiguous_label"]
+                self.assertEqual(len(amb), 1, msg=report)
+                self.assertEqual(amb[0]["field"], "tps")
+                self.assertEqual(amb[0]["candidate_concepts"], candidates)
+                self.assertEqual(report["checks"]["field_coverage"]["mapped"], 0)
+
+        # A full contract ref and an explicit concept_id still resolve uniquely.
+        for records in (
+            {"ruleset_pointers": ["research:bench-a:tps"]},
+            {"metrics": [{"metric": "tps", "concept_id": "term.bench_b.tps"}]},
+        ):
+            report = cgt.check_records(glossary, records, mode="strict")
+            self.assertTrue(report["ok"], msg=report)
+            self.assertEqual(report["checks"]["field_coverage"]["mapped"], 1)
+
     def test_unknown_concept_id_fails_closed(self) -> None:
         records = {
             "fields": [
