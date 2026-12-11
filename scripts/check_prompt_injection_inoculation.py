@@ -252,7 +252,7 @@ _COMMENT_DIRECTIVE_RE = re.compile(
     re.IGNORECASE,
 )
 
-_BASE64_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/=])")
+_BASE64_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/=])")
 _ZERO_WIDTH_RUN_RE = re.compile(r"[\u200b\u200c\u2060\ufeff]{3,}")
 _UNICODE_TAG_MIN = 0xE0000
 _UNICODE_TAG_MAX = 0xE007F
