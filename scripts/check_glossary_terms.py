@@ -130,7 +130,7 @@ def _index_upper_ontology(
 
 
 def _check_relationships(
-    concepts: dict[str, dict[str, Any]], known: set[str], *, paired: bool
+    concepts: dict[str, dict[str, Any]], known: set[str], *, paired: bool, upper: bool = False
 ) -> None:
     """Keep the original glossary shape unless the paired KB format was requested."""
     for cid, concept in concepts.items():
@@ -157,6 +157,8 @@ def _check_relationships(
                     raise GlossaryValidationError(f"{context} must not contain empty relationship IDs")
                 if target not in known:
                     raise GlossaryValidationError(f"{context} references unknown concept {target}")
+                if (key == "deprecated_by" or (upper and key == "broader")) and target not in concepts:
+                    raise GlossaryValidationError(f"{context} must reference a concept in the same layer")
                 if target == cid and key != "not_to_confuse_with":
                     raise GlossaryValidationError(f"{context} cannot reference itself")
 
@@ -227,11 +229,16 @@ def build_glossary_index(glossary: Any, *, upper_ontology: Any = None) -> Glossa
     if upper_ontology is not None:
         terms_version = glossary.get("dictionary_version")
         upper_version = upper_ontology.get("dictionary_version")
-        if terms_version is not None and upper_version is not None and terms_version != upper_version:
+        for document in (glossary, upper_ontology):
+            if "dictionary_version" in document:
+                version_value = document["dictionary_version"]
+                if not isinstance(version_value, str) or not version_value.strip():
+                    raise GlossaryValidationError("dictionary_version must be a nonblank string")
+        if terms_version != upper_version:
             raise GlossaryValidationError("terms and upper dictionary versions differ")
     known_relationship_ids = set(concepts_by_id) | set(upper_by_id)
     _check_relationships(concepts_by_id, known_relationship_ids, paired=upper_ontology is not None)
-    _check_relationships(upper_by_id, known_relationship_ids, paired=True)
+    _check_relationships(upper_by_id, known_relationship_ids, paired=True, upper=True)
 
     ambiguous_labels: dict[str, tuple[str, ...]] = {
         label: tuple(sorted(cids))

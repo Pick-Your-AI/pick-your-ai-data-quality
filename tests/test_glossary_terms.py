@@ -642,6 +642,43 @@ class GlossaryChecksTestCase(unittest.TestCase):
             with self.subTest(change=change), self.assertRaisesRegex(cgt.GlossaryValidationError, message):
                 cgt.build_glossary_index(terms, upper_ontology={**upper, **change})
 
+    def test_pair_versions_are_both_omitted_or_matching_nonblank_strings(self) -> None:
+        terms = {"concepts": [{"id": "term.test.quantity"}]}
+        upper = {"concepts": [{"id": "upper.Measurement"}]}
+        cgt.build_glossary_index(terms, upper_ontology=upper)
+        for left, right in [
+            ({"dictionary_version": "1"}, {}),
+            ({"glossary_version": "1"}, {"dictionary_version": "1"}),
+            ({}, {"dictionary_version": 2}),
+            ({"dictionary_version": None}, {"dictionary_version": None}),
+            ({"dictionary_version": " "}, {"dictionary_version": " "}),
+        ]:
+            with self.subTest(left=left, right=right), self.assertRaises(cgt.GlossaryValidationError):
+                cgt.build_glossary_index({**terms, **left}, upper_ontology={**upper, **right})
+
+    def test_paired_replacements_and_upper_parents_stay_in_layer(self) -> None:
+        term = {"id": "term.test.quantity", "broader": "upper.Measurement"}
+        category = {"id": "upper.Measurement"}
+        for lower_fields, upper_fields in [
+            ({"deprecated_by": "upper.Measurement"}, {}),
+            ({}, {"deprecated_by": "term.test.quantity"}),
+            ({}, {"broader": ["term.test.quantity"]}),
+        ]:
+            with self.subTest(lower=lower_fields, upper=upper_fields), self.assertRaisesRegex(
+                cgt.GlossaryValidationError, "same layer"
+            ):
+                cgt.build_glossary_index(
+                    {"concepts": [{**term, **lower_fields}]},
+                    upper_ontology={"concepts": [{**category, **upper_fields}]},
+                )
+        cgt.build_glossary_index(
+            {"concepts": [term]},
+            upper_ontology={"concepts": [
+                category,
+                {"id": "upper.Other", "broader": "upper.Measurement", "deprecated_by": "upper.Measurement"},
+            ]},
+        )
+
     def test_single_glossary_preserves_legacy_relationship_shape(self) -> None:
         concepts = [{"id": "a", "not_to_confuse_with": ["b", "b"]}, {"id": "b"}]
         self.assertEqual(set(cgt.build_glossary_index({"concepts": concepts}).concepts_by_id), {"a", "b"})
