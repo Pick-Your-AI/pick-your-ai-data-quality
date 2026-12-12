@@ -20,3 +20,7 @@ Tracked in internal-discussion:
 - #52 Verify the 124 catalog records
 
 Starting points in research: `catalog/proposals/` (124 unverified records), `research/T1|T2|T3-*/rules/` (prose rules), `research/market/measurements/` and `research/T2-infrastructure/measurements/` (about 140 measurement files).
+
+## Vocabulary foundation
+
+See [INDEX.md](INDEX.md), [GLOSSARY.md](GLOSSARY.md), [ROADMAP.md](ROADMAP.md) and [AGENTS.md](AGENTS.md). The paired Knowledge-Base handback remains a draft pending concept, owner and receiving review.
