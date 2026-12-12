@@ -226,6 +226,21 @@ class PinnedInputTests(unittest.TestCase):
             self.build(research=Patched(self.research, {path: data}))
         self.assertIn("sha256", str(ctx.exception))
 
+    def test_duplicate_repeat_identity_is_rejected(self):
+        path = im.MARKET + "mr09-D1-r2.json"
+        doc = json.loads(self.research.read(path))
+        doc["repetition"] = 1
+        data = json.dumps(doc, indent=2).encode("utf-8")
+        summary_path = im.MARKET + "mr09-results-summary.json"
+        summary = json.loads(self.research.read(summary_path))
+        for item in summary["input_checksums"]:
+            if item["file"] == "mr09-D1-r2.json":
+                item["sha256"] = hashlib.sha256(data).hexdigest()
+        patched = Patched(self.research, {path: data, summary_path: json.dumps(summary).encode("utf-8")})
+        with self.assertRaises(im.ImportErrorStrict) as ctx:
+            self.build(research=patched)
+        self.assertIn("duplicate repeat", str(ctx.exception))
+
     def test_repeat_configuration_drift_is_rejected(self):
         path = im.MARKET + "mr09-D3-r3.json"
         doc = json.loads(self.research.read(path))

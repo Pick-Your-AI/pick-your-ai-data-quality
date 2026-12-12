@@ -195,6 +195,10 @@ class Builder:
         return [name for name, val in checks if val in (None, [], "")]
 
     def finish_run(self, run):
+        repeat_numbers = [repeat["repeat"] for repeat in run["repeats"]]
+        if len(repeat_numbers) != len(set(repeat_numbers)):
+            duplicates = sorted({number for number in repeat_numbers if repeat_numbers.count(number) > 1})
+            raise ImportErrorStrict("duplicate repeat %s in %s" % (duplicates, run["run_id"]))
         run["gaps"] = self.gaps(run)
         pinned = (run["model"]["artifacts"] and all(a.get("sha256") for a in run["model"]["artifacts"])
                   and (run["engine"]["commit"] or run["engine"]["version"]) and run["hardware"]["observed_name"])
