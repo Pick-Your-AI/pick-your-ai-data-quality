@@ -1,2 +1,6 @@
-# Documented README lead; required review enforcement is configured separately.
-* @zwright8
+# Scoped repository ownership; required-review enforcement is configured separately.
+* @Pick-Your-AI/lead-maintainers-data-quality
+
+# Brand-check exceptions also require review from the brand kit owners
+# (pick-your-ai-brand-kit decision 0005).
+/.brand-check.yml @Pick-Your-AI/lead-maintainers-data-quality @zabyxc01 @3x3xX3N0N

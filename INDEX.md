@@ -1,13 +1,17 @@
 # Data Quality vocabulary index
 
-Source map for [#10](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/10), checked against main `00b6250` on 2026-12-08. Main has no local catalog, schema, domain enum, validator or test suite. [README.md](README.md) is its domain-scope source; the [glossary](GLOSSARY.md) proposes meanings and the [roadmap](ROADMAP.md) records remaining acceptance gates.
+Source map for [#10](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/10), checked against main `a795427` on 2026-12-12. Main has no local catalog, source-of-truth glossary or complete domain status enum. It does contain glossary and prompt-injection validators with tests and illustrative fixtures. [README.md](README.md) defines repository scope; the [glossary](GLOSSARY.md) proposes local term mappings and the [roadmap](ROADMAP.md) records remaining acceptance gates.
 
 | Local source | What it establishes |
 | --- | --- |
 | [README.md](README.md) | Second-person catalog verification, review records, compatibility rules as data, component coverage and measurement-to-catalog links; ownership boundaries and historical work counts. |
 | [AGENTS.md](AGENTS.md) | Contributor instructions, evidence distinctions and treatment of external text. |
-| [.github/CODEOWNERS](.github/CODEOWNERS) | Proposed mapping to the README's documented lead; it does not itself enable code-owner enforcement. |
+| [.github/CODEOWNERS](.github/CODEOWNERS) | Routes repository review to the Data Quality maintainer team requested on #16, with brand-check exceptions routed to its maintainers and the brand-kit owners; it does not itself enable code-owner enforcement. |
 | [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manual caller-prompt agent entry point, not a domain-vocabulary source or demonstrated catalog consumer. |
+| [docs/glossary-checks.md](docs/glossary-checks.md) / [scripts/check_glossary_terms.py](scripts/check_glossary_terms.py) | Describes and implements draft/strict checks for explicit concept coverage, ambiguity, units and deprecated IDs. It does not publish a glossary or run as downstream pipeline integration. |
+| [tests/fixtures/glossary_checks_sample.json](tests/fixtures/glossary_checks_sample.json) / [tests/test_glossary_terms.py](tests/test_glossary_terms.py) | Illustrative glossary and record cases plus checker tests; not production catalog data or an adopted complete dictionary. |
+| [docs/prompt-injection-inoculation.md](docs/prompt-injection-inoculation.md) / [scripts/check_prompt_injection_inoculation.py](scripts/check_prompt_injection_inoculation.py) | Documents the shared text boundary and a heuristic inoculation/doc checker and advisory record scanner; not proof of consumer adoption or a complete security boundary. |
+| [tests/fixtures/prompt_injection_cases.json](tests/fixtures/prompt_injection_cases.json) / [tests/test_prompt_injection_inoculation.py](tests/test_prompt_injection_inoculation.py) | Synthetic prompt-injection cases and scanner tests; these are not a production data feed. |
 | [GLOSSARY.md](GLOSSARY.md) / [ROADMAP.md](ROADMAP.md) | Draft concept mappings and milestones for the paired Knowledge-Base handback. |
 
 ## External owners and canonical paths

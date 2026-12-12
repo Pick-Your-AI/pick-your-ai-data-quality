@@ -1,13 +1,13 @@
 # Data Quality glossary
 
-Draft for [#11](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/11), based on [README.md](README.md) at main `00b6250`. This is a proposed vocabulary mapping, not a new schema, published status enum or proof of implementation. Shared IDs use [KB terms at 2927363](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json); class candidates use its [upper ontology](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/upper.json).
+Draft for [#11](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/11), based on [README.md](README.md) at Data Quality main `a795427`. This is a proposed vocabulary mapping, not a new schema, published status enum or proof of implementation. Shared IDs use [KB terms at 2927363](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json); class candidates use its [upper ontology](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/upper.json).
 
 ## Four distinct questions
 
 | Concept | What it answers here | What it cannot establish |
 | --- | --- | --- |
 | Catalog verification | Has a second person reviewed the record's claims and recorded the review? This is README's verification scope; the complete status scheme and review criteria are not defined locally. | A schema pass or a self-attestation is not a second-person review. No global “verified” enum is created here. |
-| Structural validation | Does data satisfy an adopted contract and its machine-checkable constraints? README assigns automated pipeline validation outside this repo. | Passing structure does not corroborate facts, complete human review or authorize publication. #7 proposes additional consumer checks; this document does not implement them. |
+| Structural validation | Does data satisfy an adopted contract and its machine-checkable constraints? README assigns automated pipeline validation outside this repo. The local #7 glossary checker evaluates supplied glossary and record inputs, but is not integrated with the production pipeline. | Passing structure does not corroborate facts, complete human review or authorize publication. The local checker does not supply the adopted glossary or implement #7's interactive check 5. |
 | Evidence provenance | Which source/run/revision supports a claim, and which hardware, model and engine does a measurement concern? README owns measurement-to-catalog links. | A link, digest or reproducible import establishes traceability at most, not independent truth or fitness for publication. |
 | Publication qualification | Has the receiving publication process accepted a record/release for its intended surface? No local publication gate is specified in main. | Neither local review nor structural validation alone supplies that decision. Keep the receiving owner, release evidence and unresolved conditions explicit; do not invent eligibility status values. |
 
@@ -40,7 +40,7 @@ Definitions are reused verbatim. Existing frozen meta entries remain frozen, but
 
 - A **catalog record** describes an item; a **review record** documents review; a **measurement file** may contain run observations or aggregates. Do not collapse them into one record identity.
 - **Model** could mean a family, release or artifact; **engine** and **hardware** also need exact upstream identities. Existing `term.model.*`, `term.engine.inference_engine` and `term.compute.*` IDs are candidates only when the actual field meaning matches, not because a label appears in README.
-- **Component type/kind** equivalence and the category list belong to the adopted contract; README does not define them. Historical counts are not a current coverage result.
+- **Component type/kind** equivalence and the category list belong to the research-owned contract, specifically [`contracts/v1/schemas/component-registry.json`](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/713d22060594552e6d541aa086af9079e22427d0/contracts/v1/schemas/component-registry.json) at `713d220`. README does not define them. Historical counts are not a current coverage result.
 - **Compatibility rule** can be represented as research prose or proposed machine-readable data. README does not define evaluator semantics, severity or unknown handling; those pending choices in PR #3 remain separate from vocabulary review.
 - **Unverified** is the only local status word in README's starting points, not a complete enum. No `verified`, `eligible` or `published` transition is invented here. **Contract** means the research-owned data specification, not a legal agreement.
 
