@@ -1,0 +1,17 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/measurements/schema/inventory-entry.schema.json",
+ "title": "measurement inventory entry",
+ "description": "One row per in-scope file: the denominator. Files no rule recognises are `unknown`, never dropped.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["source_path", "origin", "bytes", "sha256", "record_class", "role", "consumed_by", "integrity"],
+ "properties": {
+  "source_path": {"type": "string"}, "origin": {"type": "object"},
+  "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "record_class": {"enum": ["individual_run", "summary_series", "source_document", "unknown"]},
+  "role": {"type": ["string", "null"]},
+  "consumed_by": {"type": "array", "items": {"type": "string"}},
+  "integrity": {"type": ["object", "null"]}
+ }
+}

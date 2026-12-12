@@ -1,0 +1,2858 @@
+[
+ {
+  "run_id": "mr09-llamacpp-H1",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "verified_individual_run",
+  "review_disposition": "prospective H1 initialization measurement; pending evidence review",
+  "hardware": {
+   "observed_name": "NVIDIA GeForce RTX 5070 Ti",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": 17094475776,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "bartowski/SmolLM2-135M-Instruct-GGUF",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record at the pinned commit; artifact pinned by evidence/mr09-smollm2-f16-gguf.json",
+   "candidates": [],
+   "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+   "format": "gguf",
+   "weight_dtype": "f16",
+   "quantization": "none (F16 GGUF)",
+   "artifacts": [
+    {
+     "file": "SmolLM2-135M-Instruct-f16.gguf",
+     "bytes": null,
+     "sha256": "f535f83ec568d040f88ddc04a199fa6da90923bbb41d4dcaed02caa924d6ef57"
+    }
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "b11669",
+   "commit": "620d2225cc436ab0b001e3200e590e3b286ef9ab",
+   "binary_sha256": null,
+   "artifacts": [
+    {
+     "file": "llama-b11669-bin-win-cuda-13.4-x64.zip",
+     "sha256": "3b92d5c064f5032e603e531d3ec8961f3bd6613e5dfad047399a92dec8e95dbc"
+    },
+    {
+     "file": "cudart-llama-bin-win-cuda-13.4-x64.zip",
+     "sha256": "738f8c251ac22b70c3ae6f83a10cf222725df0395246a2cf58f32bdb85fbe668"
+    }
+   ],
+   "backend": "cuda",
+   "command": "$NATIVE_INIT $RUNTIME_DIR 2136809472 $GGUF_FILE",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "exact_commit",
+   "link_basis": "build receipt runtime_commit equals the source commit in the provenance URLs of inference-llama-cpp v0.7.0",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 256,
+   "parallel_sequences": 1,
+   "batch": 128,
+   "ubatch": 128,
+   "kv_cache_type": "f16/f16",
+   "flash_attention": false,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "harness 'effective' event in each repeat's stdout; KV types and flash attention from the reviewed declared profile in semantic-review.json"
+  },
+  "workload": {
+   "harness": "native-init (research/market/measurements/local-comparison-2026-10-19/build.json)",
+   "harness_sha256": "19bc3077df2137bddd30b7fff3189a4d6e2a462faab9f1f83d0e0cfed1188083",
+   "protocol_sha256": null,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "warmup": false,
+   "cache_state": "initialization only; no graph dispatch",
+   "seed": null
+  },
+  "system": {
+   "os": "Windows (inferred from .dll runtime paths)",
+   "kernel": null,
+   "driver": "NVIDIA 610.88",
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r1.json",
+    "source_sha256": "b91b890b93e001f84ca9fb0607bc3413fbf6697cf8f2a413793b3d4c378c17ea",
+    "started_utc": "2026-10-19T07:12:16.249619+00:00",
+    "finished_utc": "2026-10-19T07:12:17.522868+00:00",
+    "status": "native_initialization_completed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/local-comparison-2026-10-19/comparison-summary.json"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r2.json",
+    "source_sha256": "0ab44cdcc2ba46596fc00af602f894736eb37fcaa8b9c53f0a71b49ee3a0ce47",
+    "started_utc": "2026-10-19T07:12:43.887261+00:00",
+    "finished_utc": "2026-10-19T07:12:44.575248+00:00",
+    "status": "native_initialization_completed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/local-comparison-2026-10-19/comparison-summary.json"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/market/measurements/local-comparison-2026-10-19/H1-r3.json",
+    "source_sha256": "5d15507a1e35ca2a74767958bc582ab6a6d42ca41aa8f67d9dd044671d7fceba",
+    "started_utc": "2026-10-19T07:12:47.723649+00:00",
+    "finished_utc": "2026-10-19T07:12:48.426404+00:00",
+    "status": "native_initialization_completed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/local-comparison-2026-10-19/comparison-summary.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "Initialization-only managed CUDA buffers; no inference, so no speed values exist."
+  ],
+  "gaps": [
+   "model.catalog_ref",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "mr09-llamacpp-native-init",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "verified_individual_run",
+  "review_disposition": "real native initialization qualification, not accepted estimator calibration or process-wide peak",
+  "hardware": {
+   "observed_name": "NVIDIA GeForce RTX 5070 Ti",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": 17094475776,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "bartowski/SmolLM2-135M-Instruct-GGUF",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record at the pinned commit; artifact pinned by evidence/mr09-smollm2-f16-gguf.json",
+   "candidates": [],
+   "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+   "format": "gguf",
+   "weight_dtype": "f16",
+   "quantization": "none (F16 GGUF)",
+   "artifacts": [
+    {
+     "file": "SmolLM2-135M-Instruct-f16.gguf",
+     "bytes": null,
+     "sha256": "f535f83ec568d040f88ddc04a199fa6da90923bbb41d4dcaed02caa924d6ef57"
+    }
+   ]
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "b11669",
+   "commit": "620d2225cc436ab0b001e3200e590e3b286ef9ab",
+   "binary_sha256": null,
+   "artifacts": [
+    {
+     "file": "llama-b11669-bin-win-cuda-13.4-x64.zip",
+     "sha256": "3b92d5c064f5032e603e531d3ec8961f3bd6613e5dfad047399a92dec8e95dbc"
+    },
+    {
+     "file": "cudart-llama-bin-win-cuda-13.4-x64.zip",
+     "sha256": "738f8c251ac22b70c3ae6f83a10cf222725df0395246a2cf58f32bdb85fbe668"
+    }
+   ],
+   "backend": "cuda",
+   "command": "$NATIVE_INIT $RUNTIME_DIR 2136809472 $GGUF_FILE",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "exact_commit",
+   "link_basis": "build receipt runtime_commit equals the source commit in the provenance URLs of inference-llama-cpp v0.7.0",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 512,
+   "parallel_sequences": 1,
+   "batch": 256,
+   "ubatch": 256,
+   "kv_cache_type": null,
+   "flash_attention": null,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "harness 'effective' event in each repeat's stdout"
+  },
+  "workload": {
+   "harness": "native-init (research/market/measurements/native-qualification-2026-10-18/build-loader-v2.json)",
+   "harness_sha256": "07c2f8587b58a6dbe557d7e7f395f765ec03c18122386f6456333338f832f09e",
+   "protocol_sha256": null,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "warmup": false,
+   "cache_state": "initialization only; no graph dispatch",
+   "seed": null
+  },
+  "system": {
+   "os": "Windows (inferred from .dll runtime paths)",
+   "kernel": null,
+   "driver": "NVIDIA 610.88",
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/market/measurements/native-qualification-2026-10-18/init-r1.json",
+    "source_sha256": "0da6cbbcbdb46f90eb8684aa174de10ce06c9f5b7e76e60588be4fdce1cc17a1",
+    "started_utc": "2026-10-18T06:45:43.513194+00:00",
+    "finished_utc": "2026-10-18T06:45:44.196325+00:00",
+    "status": "native_initialization_completed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/native-qualification-2026-10-18/qualification-summary.json"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/market/measurements/native-qualification-2026-10-18/init-r2.json",
+    "source_sha256": "b24f78b0aefa564228453b2b115354f7c338e7739ffd790a452d837ea44d22e3",
+    "started_utc": "2026-10-18T06:46:16.979036+00:00",
+    "finished_utc": "2026-10-18T06:46:17.950533+00:00",
+    "status": "native_initialization_completed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/native-qualification-2026-10-18/qualification-summary.json"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/market/measurements/native-qualification-2026-10-18/init-r3.json",
+    "source_sha256": "d6f822f92c21d03d841c30de335f6db46ecff13364f713deab272c753e00cf2d",
+    "started_utc": "2026-10-18T06:46:22.145438+00:00",
+    "finished_utc": "2026-10-18T06:46:23.215856+00:00",
+    "status": "native_initialization_completed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/native-qualification-2026-10-18/qualification-summary.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "Initialization-only managed CUDA buffers; no inference, so no speed values exist."
+  ],
+  "gaps": [
+   "model.catalog_ref",
+   "settings.kv_cache_type",
+   "settings.flash_attention",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "mr09-transformers-D1",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "verified_individual_run",
+  "review_disposition": "independent project measurement; bounded configuration",
+  "hardware": {
+   "observed_name": "NVIDIA GeForce RTX 5070 Ti",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": 17094475776,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record at the pinned commit; the run pins revision and file hashes",
+   "candidates": [],
+   "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+   "format": "safetensors",
+   "weight_dtype": "bfloat16",
+   "quantization": "none",
+   "artifacts": [
+    {
+     "file": "config.json",
+     "bytes": 861,
+     "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a"
+    },
+    {
+     "file": "generation_config.json",
+     "bytes": 132,
+     "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013"
+    },
+    {
+     "file": "tokenizer.json",
+     "bytes": 2104556,
+     "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 3764,
+     "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 655,
+     "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 269060552,
+     "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+    }
+   ]
+  },
+  "engine": {
+   "name": "transformers",
+   "version": "5.0.0",
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "scripts/mr09_measure.py --model-dir $MODEL_DIR --output research/market/measurements/mr09-D1-r1.json --cell D1 --repetition 1 --prompt-tokens 256 --active-sequences 1 --cache bf16",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no inference_engine record for Hugging Face Transformers in catalog/proposals at the pinned commit",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": 1,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "bf16",
+   "flash_attention": null,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "configuration object of each repeat; attention_backend=sdpa, graph_capture=False, compile=False, tensor/pipeline parallel=1/1"
+  },
+  "workload": {
+   "harness": "scripts/mr09_measure.py",
+   "harness_sha256": "d33c45c5d13a93816cb71175b73ec35938805c99b3e3969fe73eae86c83ccfe8",
+   "protocol_sha256": "d0e64816de896d19d764ff5a1302e8ee7b9678e098f8929886fa6c239a4c0735",
+   "prompt_tokens": 256,
+   "output_tokens": 33,
+   "warmup": true,
+   "cache_state": "released own outputs/cache, synchronize then empty_cache before prefill; weights preserved",
+   "seed": 6109
+  },
+  "system": {
+   "os": "Windows (inferred from MSC Python build string)",
+   "kernel": null,
+   "driver": "NVIDIA 595.97",
+   "runtime_versions": {
+    "python": "3.12.11",
+    "torch": "2.10.0+cu130",
+    "cuda_build": "13.0",
+    "accelerate": "1.13.0",
+    "huggingface-hub": "1.3.5",
+    "numpy": "2.4.1",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "transformers": "5.0.0"
+   }
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/market/measurements/mr09-D1-r1.json",
+    "source_sha256": "468dd086831b4dcedd6657c11c64d7fd4a5ec840455ac75c2d4600edf5166ed5",
+    "started_utc": "2026-10-16T13:50:28.061441+00:00",
+    "finished_utc": "2026-10-16T13:51:06.811035+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/market/measurements/mr09-D1-r2.json",
+    "source_sha256": "99b5ba2874baa98699be2ce08baf924a0886a636528d95666ca22fee8e3d4585",
+    "started_utc": "2026-10-16T13:52:04.578563+00:00",
+    "finished_utc": "2026-10-16T13:52:21.196466+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/market/measurements/mr09-D1-r3.json",
+    "source_sha256": "c3ed189fd2f664fb44df9d853a7f97be01b7e617558704ed7c1b7ab26726150f",
+    "started_utc": "2026-10-16T13:53:04.734681+00:00",
+    "finished_utc": "2026-10-16T13:53:22.681446+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "context_tokens is null: the harness does not set a context limit; cache tokens per sequence = 288"
+  ],
+  "gaps": [
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "engine.catalog_ref",
+   "settings.context_tokens",
+   "settings.flash_attention",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "mr09-transformers-D2",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "verified_individual_run",
+  "review_disposition": "independent project measurement; bounded configuration",
+  "hardware": {
+   "observed_name": "NVIDIA GeForce RTX 5070 Ti",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": 17094475776,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record at the pinned commit; the run pins revision and file hashes",
+   "candidates": [],
+   "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+   "format": "safetensors",
+   "weight_dtype": "bfloat16",
+   "quantization": "none",
+   "artifacts": [
+    {
+     "file": "config.json",
+     "bytes": 861,
+     "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a"
+    },
+    {
+     "file": "generation_config.json",
+     "bytes": 132,
+     "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013"
+    },
+    {
+     "file": "tokenizer.json",
+     "bytes": 2104556,
+     "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 3764,
+     "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 655,
+     "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 269060552,
+     "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+    }
+   ]
+  },
+  "engine": {
+   "name": "transformers",
+   "version": "5.0.0",
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "scripts/mr09_measure.py --model-dir $MODEL_DIR --output research\\market\\measurements\\mr09-D2-r1.json --cell D2 --repetition 1 --prompt-tokens 2048 --active-sequences 1 --cache bf16",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no inference_engine record for Hugging Face Transformers in catalog/proposals at the pinned commit",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": 1,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "bf16",
+   "flash_attention": null,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "configuration object of each repeat; attention_backend=sdpa, graph_capture=False, compile=False, tensor/pipeline parallel=1/1"
+  },
+  "workload": {
+   "harness": "scripts/mr09_measure.py",
+   "harness_sha256": "d33c45c5d13a93816cb71175b73ec35938805c99b3e3969fe73eae86c83ccfe8",
+   "protocol_sha256": "d0e64816de896d19d764ff5a1302e8ee7b9678e098f8929886fa6c239a4c0735",
+   "prompt_tokens": 2048,
+   "output_tokens": 33,
+   "warmup": true,
+   "cache_state": "released own outputs/cache, synchronize then empty_cache before prefill; weights preserved",
+   "seed": 6109
+  },
+  "system": {
+   "os": "Windows (inferred from MSC Python build string)",
+   "kernel": null,
+   "driver": "NVIDIA 595.97",
+   "runtime_versions": {
+    "python": "3.12.11",
+    "torch": "2.10.0+cu130",
+    "cuda_build": "13.0",
+    "accelerate": "1.13.0",
+    "huggingface-hub": "1.3.5",
+    "numpy": "2.4.1",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "transformers": "5.0.0"
+   }
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/market/measurements/mr09-D2-r1.json",
+    "source_sha256": "741695e94eec7005955bc2d4693e46a8ba1269a0b0f7613d8432c12d84807c41",
+    "started_utc": "2026-10-16T13:53:24.492240+00:00",
+    "finished_utc": "2026-10-16T13:53:42.405233+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/market/measurements/mr09-D2-r2.json",
+    "source_sha256": "37703acee09e718c4643a92381f71cd077b19884496876369fd348896eac005c",
+    "started_utc": "2026-10-16T13:53:44.274189+00:00",
+    "finished_utc": "2026-10-16T13:54:04.467816+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/market/measurements/mr09-D2-r3.json",
+    "source_sha256": "315f85d93818022a1e9690233b041924cda0369639e934cb753245c83c1d5476",
+    "started_utc": "2026-10-16T13:54:06.838618+00:00",
+    "finished_utc": "2026-10-16T13:54:25.910933+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "context_tokens is null: the harness does not set a context limit; cache tokens per sequence = 2080"
+  ],
+  "gaps": [
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "engine.catalog_ref",
+   "settings.context_tokens",
+   "settings.flash_attention",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "mr09-transformers-D3",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "verified_individual_run",
+  "review_disposition": "independent project measurement; bounded configuration",
+  "hardware": {
+   "observed_name": "NVIDIA GeForce RTX 5070 Ti",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": 17094475776,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record at the pinned commit; the run pins revision and file hashes",
+   "candidates": [],
+   "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+   "format": "safetensors",
+   "weight_dtype": "bfloat16",
+   "quantization": "none",
+   "artifacts": [
+    {
+     "file": "config.json",
+     "bytes": 861,
+     "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a"
+    },
+    {
+     "file": "generation_config.json",
+     "bytes": 132,
+     "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013"
+    },
+    {
+     "file": "tokenizer.json",
+     "bytes": 2104556,
+     "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 3764,
+     "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 655,
+     "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 269060552,
+     "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+    }
+   ]
+  },
+  "engine": {
+   "name": "transformers",
+   "version": "5.0.0",
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "scripts/mr09_measure.py --model-dir $MODEL_DIR --output research\\market\\measurements\\mr09-D3-r1.json --cell D3 --repetition 1 --prompt-tokens 2048 --active-sequences 2 --cache bf16",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no inference_engine record for Hugging Face Transformers in catalog/proposals at the pinned commit",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": 2,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "bf16",
+   "flash_attention": null,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "configuration object of each repeat; attention_backend=sdpa, graph_capture=False, compile=False, tensor/pipeline parallel=1/1"
+  },
+  "workload": {
+   "harness": "scripts/mr09_measure.py",
+   "harness_sha256": "d33c45c5d13a93816cb71175b73ec35938805c99b3e3969fe73eae86c83ccfe8",
+   "protocol_sha256": "d0e64816de896d19d764ff5a1302e8ee7b9678e098f8929886fa6c239a4c0735",
+   "prompt_tokens": 2048,
+   "output_tokens": 33,
+   "warmup": true,
+   "cache_state": "released own outputs/cache, synchronize then empty_cache before prefill; weights preserved",
+   "seed": 6109
+  },
+  "system": {
+   "os": "Windows (inferred from MSC Python build string)",
+   "kernel": null,
+   "driver": "NVIDIA 595.97",
+   "runtime_versions": {
+    "python": "3.12.11",
+    "torch": "2.10.0+cu130",
+    "cuda_build": "13.0",
+    "accelerate": "1.13.0",
+    "huggingface-hub": "1.3.5",
+    "numpy": "2.4.1",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "transformers": "5.0.0"
+   }
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/market/measurements/mr09-D3-r1.json",
+    "source_sha256": "0fc3df921b17eef1cd9ce0d34aa9c471b5750e2c4692f86d7e8bc5ad780c5cdd",
+    "started_utc": "2026-10-16T13:54:27.856043+00:00",
+    "finished_utc": "2026-10-16T13:54:49.965241+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/market/measurements/mr09-D3-r2.json",
+    "source_sha256": "faabc0b9ff1f489b56ec58fafa5d410d16948b2ab07daa0b302aaaf0b8ccf54b",
+    "started_utc": "2026-10-16T13:54:52.057201+00:00",
+    "finished_utc": "2026-10-16T13:55:10.917764+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/market/measurements/mr09-D3-r3.json",
+    "source_sha256": "1b140e47112cab9a3907a3779b0eae1109ac79628ef32a3e70fc491a58156152",
+    "started_utc": "2026-10-16T13:55:13.433509+00:00",
+    "finished_utc": "2026-10-16T13:55:32.321344+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "context_tokens is null: the harness does not set a context limit; cache tokens per sequence = 2080"
+  ],
+  "gaps": [
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "engine.catalog_ref",
+   "settings.context_tokens",
+   "settings.flash_attention",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "mr09-transformers-D4",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "verified_individual_run",
+  "review_disposition": "independent project measurement; bounded configuration",
+  "hardware": {
+   "observed_name": "NVIDIA GeForce RTX 5070 Ti",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": 17094475776,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record at the pinned commit; the run pins revision and file hashes",
+   "candidates": [],
+   "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+   "format": "safetensors",
+   "weight_dtype": "bfloat16",
+   "quantization": "none",
+   "artifacts": [
+    {
+     "file": "config.json",
+     "bytes": 861,
+     "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a"
+    },
+    {
+     "file": "generation_config.json",
+     "bytes": 132,
+     "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013"
+    },
+    {
+     "file": "tokenizer.json",
+     "bytes": 2104556,
+     "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 3764,
+     "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 655,
+     "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 269060552,
+     "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+    }
+   ]
+  },
+  "engine": {
+   "name": "transformers",
+   "version": "5.0.0",
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "scripts/mr09_measure.py --model-dir $MODEL_DIR --output research\\market\\measurements\\mr09-D4-r1.json --cell D4 --repetition 1 --prompt-tokens 2048 --active-sequences 1 --cache int4",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no inference_engine record for Hugging Face Transformers in catalog/proposals at the pinned commit",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": 1,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "int4",
+   "flash_attention": null,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "configuration object of each repeat; attention_backend=sdpa, graph_capture=False, compile=False, tensor/pipeline parallel=1/1"
+  },
+  "workload": {
+   "harness": "scripts/mr09_measure.py",
+   "harness_sha256": "d33c45c5d13a93816cb71175b73ec35938805c99b3e3969fe73eae86c83ccfe8",
+   "protocol_sha256": "d0e64816de896d19d764ff5a1302e8ee7b9678e098f8929886fa6c239a4c0735",
+   "prompt_tokens": 2048,
+   "output_tokens": 33,
+   "warmup": true,
+   "cache_state": "released own outputs/cache, synchronize then empty_cache before prefill; weights preserved",
+   "seed": 6109
+  },
+  "system": {
+   "os": "Windows (inferred from MSC Python build string)",
+   "kernel": null,
+   "driver": "NVIDIA 595.97",
+   "runtime_versions": {
+    "python": "3.12.11",
+    "torch": "2.10.0+cu130",
+    "cuda_build": "13.0",
+    "accelerate": "1.13.0",
+    "huggingface-hub": "1.3.5",
+    "numpy": "2.4.1",
+    "optimum-quanto": "0.2.7",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "transformers": "5.0.0"
+   }
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/market/measurements/mr09-D4-r1.json",
+    "source_sha256": "27761b1af929609530cddc6963285381b5d06ac28842c2f3556b214491be086b",
+    "started_utc": "2026-10-16T13:56:24.582755+00:00",
+    "finished_utc": "2026-10-16T13:56:51.255804+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/market/measurements/mr09-D4-r2.json",
+    "source_sha256": "e6026e045d6cfbd98eb4eb5da80945e0849f03201e25f58085ef26db7c151c18",
+    "started_utc": "2026-10-16T13:58:30.900233+00:00",
+    "finished_utc": "2026-10-16T13:59:04.775816+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/market/measurements/mr09-D4-r3.json",
+    "source_sha256": "95a1aee504d4d9930e150706b173ca2e741e0faf21cd812e42317dbd48e1e53f",
+    "started_utc": "2026-10-16T13:59:08.122833+00:00",
+    "finished_utc": "2026-10-16T13:59:42.401476+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "context_tokens is null: the harness does not set a context limit; cache tokens per sequence = 2080"
+  ],
+  "gaps": [
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "engine.catalog_ref",
+   "settings.context_tokens",
+   "settings.flash_attention",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "mr09-transformers-D5",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "verified_individual_run",
+  "review_disposition": "independent project measurement; bounded configuration",
+  "hardware": {
+   "observed_name": "NVIDIA GeForce RTX 5070 Ti",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": 17094475776,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record at the pinned commit; the run pins revision and file hashes",
+   "candidates": [],
+   "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+   "format": "safetensors",
+   "weight_dtype": "bfloat16",
+   "quantization": "none",
+   "artifacts": [
+    {
+     "file": "config.json",
+     "bytes": 861,
+     "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a"
+    },
+    {
+     "file": "generation_config.json",
+     "bytes": 132,
+     "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013"
+    },
+    {
+     "file": "tokenizer.json",
+     "bytes": 2104556,
+     "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 3764,
+     "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 655,
+     "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 269060552,
+     "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+    }
+   ]
+  },
+  "engine": {
+   "name": "transformers",
+   "version": "5.0.0",
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "scripts/mr09_measure.py --model-dir $MODEL_DIR --output research\\market\\measurements\\mr09-D5-r1.json --cell D5 --repetition 1 --prompt-tokens 2048 --active-sequences 2 --cache int4",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no inference_engine record for Hugging Face Transformers in catalog/proposals at the pinned commit",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": 2,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "int4",
+   "flash_attention": null,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "configuration object of each repeat; attention_backend=sdpa, graph_capture=False, compile=False, tensor/pipeline parallel=1/1"
+  },
+  "workload": {
+   "harness": "scripts/mr09_measure.py",
+   "harness_sha256": "d33c45c5d13a93816cb71175b73ec35938805c99b3e3969fe73eae86c83ccfe8",
+   "protocol_sha256": "d0e64816de896d19d764ff5a1302e8ee7b9678e098f8929886fa6c239a4c0735",
+   "prompt_tokens": 2048,
+   "output_tokens": 33,
+   "warmup": true,
+   "cache_state": "released own outputs/cache, synchronize then empty_cache before prefill; weights preserved",
+   "seed": 6109
+  },
+  "system": {
+   "os": "Windows (inferred from MSC Python build string)",
+   "kernel": null,
+   "driver": "NVIDIA 595.97",
+   "runtime_versions": {
+    "python": "3.12.11",
+    "torch": "2.10.0+cu130",
+    "cuda_build": "13.0",
+    "accelerate": "1.13.0",
+    "huggingface-hub": "1.3.5",
+    "numpy": "2.4.1",
+    "optimum-quanto": "0.2.7",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "transformers": "5.0.0"
+   }
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/market/measurements/mr09-D5-r1.json",
+    "source_sha256": "0ec07a31c5c2e2c04ea3105c06f5288bb89f2c05e2436e4058c59a30363e34aa",
+    "started_utc": "2026-10-16T13:59:45.865194+00:00",
+    "finished_utc": "2026-10-16T14:00:12.960055+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/market/measurements/mr09-D5-r2.json",
+    "source_sha256": "21a22b6f2145e02bbc366d8b95ed620770c55a3526eb0dfad512271cd1bc0d13",
+    "started_utc": "2026-10-16T14:00:15.705472+00:00",
+    "finished_utc": "2026-10-16T14:00:40.343127+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/market/measurements/mr09-D5-r3.json",
+    "source_sha256": "0c443e57a5c85500d572d416b21302d1dfd5c9302270da7fb478518cd2bf9fef",
+    "started_utc": "2026-10-16T14:00:43.751627+00:00",
+    "finished_utc": "2026-10-16T14:01:09.676133+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/mr09-results-summary.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "context_tokens is null: the harness does not set a context limit; cache tokens per sequence = 2080"
+  ],
+  "gaps": [
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "engine.catalog_ref",
+   "settings.context_tokens",
+   "settings.flash_attention",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "mr09-transformers-GM1",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "verified_individual_run",
+  "review_disposition": "independent project measurement; bounded configuration",
+  "hardware": {
+   "observed_name": "NVIDIA GeForce RTX 5070 Ti",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-geforce-rtx-5070-ti-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed device name equals spec.model_name of nvidia-geforce-rtx-5070-ti; that record is the reference design, and the board vendor of the measured card is not recorded",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": 17094475776,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "ibm-granite/granite-3.1-1b-a400m-instruct",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record at the pinned commit; the run pins revision and file hashes",
+   "candidates": [],
+   "revision": "0da7a48b0276d500ce5922fd2b33944091fc6c09",
+   "format": "safetensors",
+   "weight_dtype": "bfloat16",
+   "quantization": "none",
+   "artifacts": [
+    {
+     "file": "config.json",
+     "bytes": 889,
+     "sha256": "f1b64813debfabeb9cc20f1a13ed8248da6774fe54e532d19912d4b3f2ab335d"
+    },
+    {
+     "file": "generation_config.json",
+     "bytes": 132,
+     "sha256": "df006c64ad35b18712527cb5130a7a13a4d8a7c5c23653feea59be88e2e2a4ca"
+    },
+    {
+     "file": "tokenizer.json",
+     "bytes": 3475806,
+     "sha256": "ed944c0b3d71e2d651a5ba0f8e7b350faff30031c8e3353de70b12b9c1bf5654"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 8072,
+     "sha256": "ab17e0d532ecf47e9d8451939dd81f25dd98c5fba4b6742584549bbf9c1f06b9"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 701,
+     "sha256": "596d752bf46f5cace1f6826b52ed7d913347a4eea0ecce8ab2f869471ca40369"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 2669283096,
+     "sha256": "ac02591061f1344027a7e7b11dbb4143f75f166c47dc09b742f5de3ab1dde1d1"
+    }
+   ]
+  },
+  "engine": {
+   "name": "transformers",
+   "version": "5.0.0",
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "scripts/mr09_granite31_measure.py --model-dir $MODEL_DIR --output research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json --repetition 1",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no inference_engine record for Hugging Face Transformers in catalog/proposals at the pinned commit",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": 1,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "bf16",
+   "flash_attention": null,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "configuration object of each repeat; attention_backend=sdpa, graph_capture=False, compile=False, tensor/pipeline parallel=1/1"
+  },
+  "workload": {
+   "harness": "scripts/mr09_granite31_measure.py",
+   "harness_sha256": "338ebb6a197712b655c5c2f69d6b1dbc0a51265455773b58c32ea2bc87c13974",
+   "protocol_sha256": "c053ef264bf9064854a4abdcc626ea749eb12dd2bcca00219b4a087a8174f904",
+   "prompt_tokens": 256,
+   "output_tokens": 33,
+   "warmup": true,
+   "cache_state": "released own outputs/cache, synchronize then empty_cache before prefill; weights preserved",
+   "seed": 6109
+  },
+  "system": {
+   "os": "Windows (inferred from MSC Python build string)",
+   "kernel": null,
+   "driver": "NVIDIA 610.88",
+   "runtime_versions": {
+    "python": "3.12.11",
+    "torch": "2.10.0+cu130",
+    "cuda_build": "13.0",
+    "accelerate": "1.13.0",
+    "huggingface-hub": "1.3.5",
+    "numpy": "2.4.1",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "transformers": "5.0.0"
+   }
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r1.json",
+    "source_sha256": "39032779029e7ec171ef47750168dc7caf8da054d2c88216d42b81ee4d0e0134",
+    "started_utc": "2026-10-18T05:45:47.496739+00:00",
+    "finished_utc": "2026-10-18T05:46:24.155132+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r2.json",
+    "source_sha256": "4938ce9c0198fe3c1095b025db860f10ee06a95daff51fa9278b564b2610ba8f",
+    "started_utc": "2026-10-18T05:46:52.231545+00:00",
+    "finished_utc": "2026-10-18T05:47:16.829217+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/market/measurements/granite31-2026-10-18/mr09-GM1-r3.json",
+    "source_sha256": "f5d81beb57710c31959309e025b2dff015150039e01fb8e42045f42789603ca0",
+    "started_utc": "2026-10-18T05:47:18.886793+00:00",
+    "finished_utc": "2026-10-18T05:47:45.559196+00:00",
+    "status": "success",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/market/measurements/granite31-2026-10-18/mr09-results-summary.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "context_tokens is null: the harness does not set a context limit; cache tokens per sequence = 288"
+  ],
+  "gaps": [
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "engine.catalog_ref",
+   "settings.context_tokens",
+   "settings.flash_attention",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-bb-npl1",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (GGUF, two shards)",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record; repository and revision are pinned in the record",
+   "candidates": [],
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "IQ3_S",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 11427",
+   "commit": "c06f84160",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": "llama-batched-bench -c 16384 -npp 512 -ntg 128 -npl 1,4,8,9,12,16 -kvu -fa on -ngl 999",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, different commit from the catalog record (620d222); the catalog record also lists no vulkan backend",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 16384,
+   "parallel_sequences": 1,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": true,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "flags string; -kvu (unified KV buffer) set, KV types not stated"
+  },
+  "workload": {
+   "harness": "llama-batched-bench",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": 512,
+   "output_tokens": 128,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-10-06T02:00:15Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "shard hashes exist only in external evidence read after the run (Binary and shard hashes were read on 2026-12-03, after the run; none was recorded at run time.)"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.kv_cache_type",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-bb-npl12",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (GGUF, two shards)",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record; repository and revision are pinned in the record",
+   "candidates": [],
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "IQ3_S",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 11427",
+   "commit": "c06f84160",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": "llama-batched-bench -c 16384 -npp 512 -ntg 128 -npl 1,4,8,9,12,16 -kvu -fa on -ngl 999",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, different commit from the catalog record (620d222); the catalog record also lists no vulkan backend",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 16384,
+   "parallel_sequences": 12,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": true,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "flags string; -kvu (unified KV buffer) set, KV types not stated"
+  },
+  "workload": {
+   "harness": "llama-batched-bench",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": 512,
+   "output_tokens": 128,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-10-06T02:00:15Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "shard hashes exist only in external evidence read after the run (Binary and shard hashes were read on 2026-12-03, after the run; none was recorded at run time.)"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.kv_cache_type",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-bb-npl16",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (GGUF, two shards)",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record; repository and revision are pinned in the record",
+   "candidates": [],
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "IQ3_S",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 11427",
+   "commit": "c06f84160",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": "llama-batched-bench -c 16384 -npp 512 -ntg 128 -npl 1,4,8,9,12,16 -kvu -fa on -ngl 999",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, different commit from the catalog record (620d222); the catalog record also lists no vulkan backend",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 16384,
+   "parallel_sequences": 16,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": true,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "flags string; -kvu (unified KV buffer) set, KV types not stated"
+  },
+  "workload": {
+   "harness": "llama-batched-bench",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": 512,
+   "output_tokens": 128,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-10-06T02:00:15Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "shard hashes exist only in external evidence read after the run (Binary and shard hashes were read on 2026-12-03, after the run; none was recorded at run time.)"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.kv_cache_type",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-bb-npl4",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (GGUF, two shards)",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record; repository and revision are pinned in the record",
+   "candidates": [],
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "IQ3_S",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 11427",
+   "commit": "c06f84160",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": "llama-batched-bench -c 16384 -npp 512 -ntg 128 -npl 1,4,8,9,12,16 -kvu -fa on -ngl 999",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, different commit from the catalog record (620d222); the catalog record also lists no vulkan backend",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 16384,
+   "parallel_sequences": 4,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": true,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "flags string; -kvu (unified KV buffer) set, KV types not stated"
+  },
+  "workload": {
+   "harness": "llama-batched-bench",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": 512,
+   "output_tokens": 128,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-10-06T02:00:15Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "shard hashes exist only in external evidence read after the run (Binary and shard hashes were read on 2026-12-03, after the run; none was recorded at run time.)"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.kv_cache_type",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-bb-npl8",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (GGUF, two shards)",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record; repository and revision are pinned in the record",
+   "candidates": [],
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "IQ3_S",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 11427",
+   "commit": "c06f84160",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": "llama-batched-bench -c 16384 -npp 512 -ntg 128 -npl 1,4,8,9,12,16 -kvu -fa on -ngl 999",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, different commit from the catalog record (620d222); the catalog record also lists no vulkan backend",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 16384,
+   "parallel_sequences": 8,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": true,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "flags string; -kvu (unified KV buffer) set, KV types not stated"
+  },
+  "workload": {
+   "harness": "llama-batched-bench",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": 512,
+   "output_tokens": 128,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-10-06T02:00:15Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "shard hashes exist only in external evidence read after the run (Binary and shard hashes were read on 2026-12-03, after the run; none was recorded at run time.)"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.kv_cache_type",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-bb-npl9",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (GGUF, two shards)",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record; repository and revision are pinned in the record",
+   "candidates": [],
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "IQ3_S",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 11427",
+   "commit": "c06f84160",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": "llama-batched-bench -c 16384 -npp 512 -ntg 128 -npl 1,4,8,9,12,16 -kvu -fa on -ngl 999",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, different commit from the catalog record (620d222); the catalog record also lists no vulkan backend",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 16384,
+   "parallel_sequences": 9,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": true,
+   "speculative_decoding": false,
+   "offload": false,
+   "basis": "flags string; -kvu (unified KV buffer) set, KV types not stated"
+  },
+  "workload": {
+   "harness": "llama-batched-bench",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": 512,
+   "output_tokens": 128,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-10-06T02:00:15Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "shard hashes exist only in external evidence read after the run (Binary and shard hashes were read on 2026-12-03, after the run; none was recorded at run time.)"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.kv_cache_type",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-bb-sweep",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S (GGUF, two shards)",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "no model record; repository and revision are pinned in the record",
+   "candidates": [],
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "IQ3_S",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 11427",
+   "commit": "c06f84160",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": "llama-batched-bench -c 16384 -npp 512 -ntg 128 -npl 1,4,8,9,12,16 -kvu -fa on -ngl 999",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, different commit from the catalog record (620d222); the catalog record also lists no vulkan backend",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 16384,
+   "parallel_sequences": null,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": true,
+   "speculative_decoding": null,
+   "offload": null,
+   "basis": "whole -npl sweep 1,4,8,9,12,16 in one invocation"
+  },
+  "workload": {
+   "harness": "llama-batched-bench",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": 512,
+   "output_tokens": 128,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-10-06T02:00:15Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 2,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   },
+   {
+    "repeat": 3,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": null,
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.kv_cache_type",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-mem-qwen3-8-27b-ud-iq4-xs",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3.8-27B-UD-IQ4_XS",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "file label only; no repository, revision or hash",
+   "candidates": [],
+   "revision": null,
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": null,
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 12156",
+   "commit": "45b6604b2",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": null,
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, contributor-stated commit differs from the catalog record; no vulkan backend in the record",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": null,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": null,
+   "speculative_decoding": null,
+   "offload": null,
+   "basis": "context, slot and KV settings not recorded"
+  },
+  "workload": {
+   "harness": "system counters after load",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-11-26T22:42:36Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "engine build is a contributor statement, not in the capture"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.revision",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.context_tokens",
+   "settings.kv_cache_type",
+   "settings.flash_attention",
+   "workload.prompt_tokens",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-mem-qwen3-coder-30b-a3b-instruct-q6-k",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3-Coder-30B-A3B-Instruct-Q6_K",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "file label only; no repository, revision or hash",
+   "candidates": [],
+   "revision": null,
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": null,
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 12156",
+   "commit": "45b6604b2",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": null,
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, contributor-stated commit differs from the catalog record; no vulkan backend in the record",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": null,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": null,
+   "speculative_decoding": null,
+   "offload": null,
+   "basis": "context, slot and KV settings not recorded"
+  },
+  "workload": {
+   "harness": "system counters after load",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-11-26T22:41:56Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "engine build is a contributor statement, not in the capture"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.revision",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.context_tokens",
+   "settings.kv_cache_type",
+   "settings.flash_attention",
+   "workload.prompt_tokens",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "pr533-strix-mem-qwen3-coder-next-ud-q4-k-xl",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+   "pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533"
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "Minisforum MS-S1 MAX (AMD Ryzen AI Max+ 395)",
+   "catalog_ref": null,
+   "link_status": "ambiguous",
+   "link_basis": "no contract-v1 record: an accelerator needs vram_gb and v1 has no vulkan backend. Hardware PR #2 proposes two 128 GB system SKUs that differ only by storage, which the record does not state, plus the CPU record",
+   "candidates": [
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-2tb.json",
+    "hardware:catalog/proposed/system/minisforum-ms-s1-max-128gb-4tb.json",
+    "hardware:catalog/proposed/cpu/amd-ryzen-ai-max-395.json"
+   ],
+   "device_count": 1,
+   "memory_kind": "unified",
+   "installed_memory_bytes": 128000000000,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": null
+  },
+  "model": {
+   "observed_id": "Qwen3-Coder-Next-UD-Q4_K_XL",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "file label only; no repository, revision or hash",
+   "candidates": [],
+   "revision": null,
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": null,
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": "build 12156",
+   "commit": "45b6604b2",
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "vulkan",
+   "command": null,
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "same engine, contributor-stated commit differs from the catalog record; no vulkan backend in the record",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": null,
+   "parallel_sequences": null,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": null,
+   "flash_attention": null,
+   "speculative_decoding": null,
+   "offload": null,
+   "basis": "context, slot and KV settings not recorded"
+  },
+  "workload": {
+   "harness": "system counters after load",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": null,
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json",
+    "source_sha256": "63c9beebfdbdd51a841b8877912deceeb5fd4cf1f33c9dcff4df3d579715f634",
+    "started_utc": "2026-11-26T22:44:12Z",
+    "finished_utc": null,
+    "status": "contributor_reported_execution",
+    "integrity": {
+     "status": "external_evidence_unfetched",
+     "reference_path": "evidence/ (PR #533 manifests)"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown",
+   "engine build is a contributor statement, not in the capture"
+  ],
+  "gaps": [
+   "hardware.catalog_ref",
+   "model.revision",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.binary_or_distribution_sha256",
+   "settings.context_tokens",
+   "settings.kv_cache_type",
+   "settings.flash_attention",
+   "workload.prompt_tokens",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel",
+   "system.driver"
+  ]
+ },
+ {
+  "run_id": "t2-sff-M1_dense_fit",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "NVIDIA RTX PRO 4000 Blackwell SFF Edition",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed card name equals spec.model_name of nvidia-rtx-pro-4000-blackwell-sff",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": 70
+  },
+  "model": {
+   "observed_id": "Qwen3 4B Instruct Awq",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "contributor label only; no repository, revision or hash",
+   "candidates": [],
+   "revision": null,
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "Q4_K_M (file_type 15)",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": null,
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "llama.cpp llama-server --flash-attn off (sm_120 flash-attn segfault), default f16 KV, --jinja -ngl 999 --ctx-size 2048, GPU 0",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "llama-server named without commit or build",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 2048,
+   "parallel_sequences": 1,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "f16",
+   "flash_attention": false,
+   "speculative_decoding": null,
+   "offload": false,
+   "basis": "engine.flags and scenario knobs strings; parallel_sequences=1 assumes one request (fixed completion prompt)"
+  },
+  "workload": {
+   "harness": "contributor script (unpublished)",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": "NVIDIA 580.126.09",
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "source_sha256": "ced1b304b69773b781190036d153ba3e96daf3f13f3638b7e820fb58dc4b5689",
+    "started_utc": "2026-10-18T07:20:00Z",
+    "finished_utc": null,
+    "status": "executed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/T2-infrastructure/measurements/blackwell-intake-review-2026-10-18.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "card.vram_mib=24467 per device is a reported total, not converted here",
+   "workload as reported: fixed 129-token completion, temperature 0.0"
+  ],
+  "gaps": [
+   "model.revision",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.version_or_commit",
+   "engine.binary_or_distribution_sha256",
+   "workload.prompt_tokens",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "t2-sff-M2_moe_offload",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "NVIDIA RTX PRO 4000 Blackwell SFF Edition",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed card name equals spec.model_name of nvidia-rtx-pro-4000-blackwell-sff",
+   "candidates": [],
+   "device_count": 1,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": 70
+  },
+  "model": {
+   "observed_id": "Qwen-Agentworld-35B-A3B",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "contributor label only; no repository, revision or hash",
+   "candidates": [],
+   "revision": null,
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "Q4_K_M (file_type 15)",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": null,
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "llama.cpp llama-server --flash-attn off (sm_120 flash-attn segfault), default f16 KV, --jinja -ngl 999 --cpu-moe --ctx-size 1024, GPU 0",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "llama-server named without commit or build",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 1024,
+   "parallel_sequences": 1,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "f16",
+   "flash_attention": false,
+   "speculative_decoding": null,
+   "offload": true,
+   "basis": "engine.flags and scenario knobs strings; parallel_sequences=1 assumes one request (fixed completion prompt)"
+  },
+  "workload": {
+   "harness": "contributor script (unpublished)",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": "NVIDIA 580.126.09",
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "source_sha256": "ced1b304b69773b781190036d153ba3e96daf3f13f3638b7e820fb58dc4b5689",
+    "started_utc": "2026-10-18T07:20:00Z",
+    "finished_utc": null,
+    "status": "executed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/T2-infrastructure/measurements/blackwell-intake-review-2026-10-18.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "card.vram_mib=24467 per device is a reported total, not converted here",
+   "workload as reported: fixed 129-token completion, temperature 0.0"
+  ],
+  "gaps": [
+   "model.revision",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.version_or_commit",
+   "engine.binary_or_distribution_sha256",
+   "workload.prompt_tokens",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel"
+  ]
+ },
+ {
+  "run_id": "t2-sff-M3_multigpu",
+  "origin": {
+   "repository": "Pick-Your-AI/pick-your-ai-research",
+   "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+   "pull_request": null
+  },
+  "record_class": "individual_run",
+  "verification": "unverified_contributor_report",
+  "review_disposition": "unverified_contributor_report",
+  "hardware": {
+   "observed_name": "NVIDIA RTX PRO 4000 Blackwell SFF Edition",
+   "catalog_ref": "research:catalog/proposals/t2-compute-nvidia-rtx-pro-4000-blackwell-sff-2026-10-18.json",
+   "link_status": "name_match",
+   "link_basis": "observed card name equals spec.model_name of nvidia-rtx-pro-4000-blackwell-sff",
+   "candidates": [],
+   "device_count": 2,
+   "memory_kind": "dedicated",
+   "installed_memory_bytes": null,
+   "gpu_addressable_memory_bytes": null,
+   "power_limit_w": 70
+  },
+  "model": {
+   "observed_id": "Qwen3 4B Instruct Awq",
+   "catalog_ref": null,
+   "link_status": "no_catalog_record",
+   "link_basis": "contributor label only; no repository, revision or hash",
+   "candidates": [],
+   "revision": null,
+   "format": "gguf",
+   "weight_dtype": null,
+   "quantization": "Q4_K_M (file_type 15)",
+   "artifacts": []
+  },
+  "engine": {
+   "name": "llama.cpp",
+   "version": null,
+   "commit": null,
+   "binary_sha256": null,
+   "artifacts": [],
+   "backend": "cuda",
+   "command": "llama.cpp llama-server --flash-attn off (sm_120 flash-attn segfault), default f16 KV, --jinja -ngl 999 --ctx-size 2048 --dev 0,1 --split-mode layer",
+   "catalog_ref": "research:catalog/proposals/t2-engine-llama-cpp-v0.7.0.json",
+   "link_status": "family_only",
+   "link_basis": "llama-server named without commit or build",
+   "candidates": []
+  },
+  "settings": {
+   "context_tokens": 2048,
+   "parallel_sequences": 1,
+   "batch": null,
+   "ubatch": null,
+   "kv_cache_type": "f16",
+   "flash_attention": false,
+   "speculative_decoding": null,
+   "offload": false,
+   "basis": "engine.flags and scenario knobs strings; parallel_sequences=1 assumes one request (fixed completion prompt)"
+  },
+  "workload": {
+   "harness": "contributor script (unpublished)",
+   "harness_sha256": null,
+   "protocol_sha256": null,
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "warmup": null,
+   "cache_state": null,
+   "seed": null
+  },
+  "system": {
+   "os": null,
+   "kernel": null,
+   "driver": "NVIDIA 580.126.09",
+   "runtime_versions": {}
+  },
+  "repeats": [
+   {
+    "repeat": 1,
+    "source_path": "research/T2-infrastructure/measurements/rtx-pro-4000-blackwell-sff-measurements-2026-10-18.json",
+    "source_sha256": "ced1b304b69773b781190036d153ba3e96daf3f13f3638b7e820fb58dc4b5689",
+    "started_utc": "2026-10-18T07:20:00Z",
+    "finished_utc": null,
+    "status": "executed",
+    "integrity": {
+     "status": "matched_in_tree_reference",
+     "reference_path": "research/T2-infrastructure/measurements/blackwell-intake-review-2026-10-18.json"
+    }
+   }
+  ],
+  "supersedes": null,
+  "notes": [
+   "card.vram_mib=24467 per device is a reported total, not converted here",
+   "workload as reported: fixed 129-token completion, temperature 0.0"
+  ],
+  "gaps": [
+   "model.revision",
+   "model.artifacts[].sha256",
+   "model.catalog_ref",
+   "engine.version_or_commit",
+   "engine.binary_or_distribution_sha256",
+   "workload.prompt_tokens",
+   "workload.cache_state",
+   "system.os",
+   "system.kernel"
+  ]
+ }
+]
