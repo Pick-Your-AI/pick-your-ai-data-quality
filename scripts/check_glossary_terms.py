@@ -144,8 +144,9 @@ def build_glossary_index(glossary: Any) -> GlossaryIndex:
             ref_s = ref.strip()
             if ref_s:
                 ref_candidates[ref_s].add(cid)
-                # Also index bare metric/pointer suffixes when unambiguous, mirroring
-                # check_glossary.py in pick-your-ai-research#544.
+                # Also index bare metric/pointer suffixes, mirroring
+                # check_glossary.py in pick-your-ai-research#544. A suffix shared by
+                # several concepts is reported as ambiguous at resolution time.
                 if ":" in ref_s:
                     suffix = ref_s.split(":")[-1]
                     if suffix:
@@ -674,6 +675,26 @@ def check_records(
             patterns=patterns,
         ):
             record_finding(finding)
+
+        if len(resolved_cids) > 1:
+            # A pointer (typically a bare suffix) whose contract_refs match more than
+            # one concept is ambiguous; it must not count as mapped.
+            record_finding(
+                _make_finding(
+                    check="ambiguous_label",
+                    severity="error",
+                    location=location,
+                    field=pointer,
+                    message=(
+                        f"ambiguous ruleset pointer {pointer!r} matches contract_refs of "
+                        f"multiple concepts; disambiguate to one of: {', '.join(resolved_cids)}"
+                    ),
+                    candidate_concepts=list(resolved_cids),
+                    label=pointer,
+                    surface="ruleset_pointer",
+                )
+            )
+            continue
 
         if not resolved_cids:
             record_finding(
