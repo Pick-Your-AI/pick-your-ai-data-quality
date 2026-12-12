@@ -6,7 +6,7 @@ Draft for [#10–14](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/i
 | --- | --- | --- |
 | Review and publish the local vocabulary foundation | in_progress | Independent review/merge of INDEX, GLOSSARY, ROADMAP and agent instructions; reconcile the paired KB draft (#10, #11, #13). |
 | Confirm domain concepts and owning contracts | planned | Review proposed term.data_quality meanings, resolve type/kind and record/model senses against owners' definitions, and keep #7's consumer checks separate. |
-| Confirm review ownership and effective gate | planned | Review the README-lead CODEOWNERS mapping, reconcile individual/team ownership with KB, and verify required code-owner settings in both repositories (#12). |
+| Confirm review ownership and effective gate | planned | Confirm the scoped Data Quality team has write access and verify required code-owner settings in both repositories (#12). |
 | Converge handback and choose any freezes | planned | Receiving review, resolved concepts and owner/gate evidence before handback ready; no new freeze requested (#13). |
 | Verify publication and actual consumer adoption | planned | Website/pipeline owners establish eligible release inputs and canonical endpoints; actual consumers adopt/test the rule before #9/#14 can claim hosted behavior. |
 
