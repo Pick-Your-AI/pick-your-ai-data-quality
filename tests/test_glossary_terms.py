@@ -32,6 +32,7 @@ class GlossaryChecksTestCase(unittest.TestCase):
         glossary_obj: object,
         records_obj: object,
         *,
+        upper_ontology_obj: object | None = None,
         mode: str = "draft",
         as_json: bool = True,
         raw_glossary: str | None = None,
@@ -59,6 +60,10 @@ class GlossaryChecksTestCase(unittest.TestCase):
                 "--mode",
                 mode,
             ]
+            if upper_ontology_obj is not None:
+                upper_path = tmp / "upper.json"
+                upper_path.write_text(json.dumps(upper_ontology_obj), encoding="utf-8")
+                cmd.extend(["--upper-ontology", str(upper_path)])
             if as_json:
                 cmd.append("--json")
             return subprocess.run(cmd, capture_output=True, text=True, check=False)
@@ -470,6 +475,180 @@ class GlossaryChecksTestCase(unittest.TestCase):
         report = cgt.check_records(self.glossary, records, mode="draft")
         self.assertFalse(report["ok"])
         self.assertEqual(report["errors"][0]["check"], "unknown_concept")
+
+    def test_opt_in_upper_ontology_accepts_kb_term_broader_links(self) -> None:
+        terms = {
+            "dictionary_version": "0.1.0-draft",
+            "status": "draft",
+            "concepts": [
+                {
+                    "id": "term.test.quantity",
+                    "pref_label": "quantity",
+                    "definition": "A measured quantity.",
+                    "unit": "tokens",
+                    "contract_refs": ["catalog:test:/quantity"],
+                    "broader": "upper.Measurement",
+                    "not_to_confuse_with": ["term.test.old_quantity"],
+                    "status": "draft",
+                },
+                {
+                    "id": "term.test.old_quantity",
+                    "pref_label": "old quantity",
+                    "definition": "A superseded quantity.",
+                    "unit": "tokens",
+                    "contract_refs": [],
+                    "deprecated_by": "term.test.quantity",
+                    "status": "deprecated",
+                },
+            ],
+        }
+        upper = {
+            "dictionary_version": "0.1.0-draft",
+            "concepts": [
+                {
+                    "id": "upper.Measurement",
+                    "pref_label": "Measurement",
+                    "definition": "An observed quantity or event.",
+                    "status": "draft",
+                }
+            ],
+        }
+        records = {
+            "fields": [
+                {
+                    "field": "catalog:test:/quantity",
+                    "concept_id": "term.test.quantity",
+                    "unit": "tokens",
+                    "value": 128,
+                }
+            ]
+        }
+
+        report = cgt.check_records(terms, records, mode="strict", upper_ontology=upper)
+        self.assertTrue(report["ok"], msg=report)
+        self.assertEqual(report["glossary_version"], "0.1.0-draft")
+        self.assertEqual(report["glossary_status"], "draft")
+        self.assertEqual(report["checks"]["field_coverage"]["mapped"], 1)
+
+        # Without the explicit matching upper ontology, external broader links fail closed.
+        with self.assertRaisesRegex(cgt.GlossaryValidationError, "unknown concept upper.Measurement"):
+            cgt.check_records(terms, records, mode="strict")
+
+        cli = self._run_cli(
+            terms,
+            records,
+            upper_ontology_obj=upper,
+            mode="strict",
+        )
+        self.assertEqual(cli.returncode, 0, msg=cli.stderr)
+        self.assertTrue(json.loads(cli.stdout)["ok"])
+        self.assertEqual(json.loads(cli.stdout)["glossary_status"], "draft")
+
+    def test_opt_in_upper_ontology_fails_closed_for_bad_relationships(self) -> None:
+        terms = {
+            "concepts": [
+                {
+                    "id": "term.test.quantity",
+                    "pref_label": "quantity",
+                    "unit": None,
+                    "contract_refs": [],
+                    "broader": "upper.Measurement",
+                    "status": "draft",
+                },
+                {
+                    "id": "term.test.old_quantity",
+                    "pref_label": "old quantity",
+                    "unit": None,
+                    "contract_refs": [],
+                    "status": "deprecated",
+                    "deprecated_by": "term.test.quantity",
+                },
+            ]
+        }
+        upper = {
+            "concepts": [
+                {"id": "upper.Measurement", "pref_label": "Measurement"}
+            ]
+        }
+        records = {"ruleset_pointers": []}
+        bad_cases = (
+            ("unknown upper target", {"broader": "upper.Missing"}, upper, "unknown concept upper.Missing"),
+            ("empty broader target", {"broader": " "}, upper, "must not contain empty relationship IDs"),
+            ("unknown replacement", {"deprecated_by": "term.missing"}, upper, "unknown concept term.missing"),
+            (
+                "duplicate broader relationship",
+                {"broader": ["upper.Measurement", "upper.Measurement"]},
+                upper,
+                "duplicate relationship IDs",
+            ),
+            (
+                "duplicate upper id",
+                {},
+                {"concepts": upper["concepts"] * 2},
+                "duplicate upper concept id",
+            ),
+            (
+                "duplicate term id",
+                {},
+                upper,
+                "duplicate concept id: term.test.quantity",
+            ),
+            (
+                "cross-layer duplicate id",
+                {},
+                {"concepts": [{"id": "term.test.quantity"}]},
+                "duplicate concept id across terms and upper ontology",
+            ),
+            (
+                "missing upper concept list",
+                {},
+                {"concepts": []},
+                "upper ontology must contain a non-empty 'concepts' list",
+            ),
+            (
+                "missing upper concept id",
+                {},
+                {"concepts": [{"pref_label": "Measurement"}]},
+                "missing a non-empty string 'id'",
+            ),
+        )
+        for name, mutation, upper_payload, message in bad_cases:
+            with self.subTest(name=name):
+                bad_terms = copy.deepcopy(terms)
+                if mutation:
+                    if "deprecated_by" in mutation:
+                        bad_terms["concepts"][1].update(mutation)
+                    else:
+                        bad_terms["concepts"][0].update(mutation)
+                if name == "duplicate term id":
+                    bad_terms["concepts"].append(copy.deepcopy(bad_terms["concepts"][0]))
+                with self.assertRaisesRegex(cgt.GlossaryValidationError, message):
+                    cgt.check_records(
+                        bad_terms,
+                        records,
+                        mode="strict",
+                        upper_ontology=upper_payload,
+                    )
+
+    def test_paired_ontology_checks_versions_and_upper_references(self) -> None:
+        terms = {"dictionary_version": "1.0", "concepts": [{"id": "term.test.quantity"}]}
+        upper = {"dictionary_version": "1.0", "concepts": [{"id": "upper.Measurement"}]}
+        for change, message in [
+            ({"dictionary_version": "0.9"}, "dictionary versions differ"),
+            ({"concepts": [{"id": "term.test.other"}]}, "invalid upper concept id"),
+            ({"concepts": [{"id": "upper.Measurement", "broader": "upper.Missing"}]}, "unknown concept"),
+            ({"concepts": [{"id": "upper.Measurement", "broader": "upper.Measurement"}]}, "cannot reference itself"),
+        ]:
+            with self.subTest(change=change), self.assertRaisesRegex(cgt.GlossaryValidationError, message):
+                cgt.build_glossary_index(terms, upper_ontology={**upper, **change})
+
+    def test_single_glossary_preserves_legacy_relationship_shape(self) -> None:
+        concepts = [{"id": "a", "not_to_confuse_with": ["b", "b"]}, {"id": "b"}]
+        self.assertEqual(set(cgt.build_glossary_index({"concepts": concepts}).concepts_by_id), {"a", "b"})
+        for invalid in (None, "b"):
+            concepts[0]["not_to_confuse_with"] = invalid
+            with self.assertRaises(cgt.GlossaryValidationError):
+                cgt.build_glossary_index({"concepts": concepts})
 
     def test_cli_exit_codes_and_invalid_json_fail_closed(self) -> None:
         res_pass = self._run_cli(self.glossary, self.cases["pass"], mode="strict")

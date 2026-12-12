@@ -6,6 +6,12 @@
 
 `scripts/check_glossary_terms.py` validates catalog field observations and ruleset pointers/metrics against a concept glossary following the `contracts/v1/glossary/terms.json` structure proposed in `pick-your-ai-research#544` and `Knowledge-Base#12`.
 
+For direct checks against the Knowledge-Base dictionary, pass its unmodified `dictionary/terms.json` as `--glossary` and its matching `dictionary/upper.json` as `--upper-ontology`. This opt-in mode resolves `broader` links across both files and validates IDs and relationship targets across the two ID sets. Term and upper-ontology IDs must remain unique. Paired dictionaries with conflicting versions, duplicate IDs, repeated relationship IDs or unknown targets fail validation. Ambiguity matching and field coverage use term concepts only, not upper-ontology class labels. Without `--upper-ontology`, the existing single-glossary relationship rules apply.
+
+This option supplies input compatibility for the glossary checks; it does not replace Knowledge-Base's dictionary gate or validate a freeze request. It accepts draft and frozen terms as represented in the files and does not infer owner approval, adoption, or publication status. Issue #7's owner comment says checks 1–4 run against the dictionary once repo handbacks are complete and concepts are frozen; the opt-in does not change that timing or decision.
+
+The JSON report carries source `glossary_version` and `glossary_status` separately from the result `status` (`pass`, `warn`, or `fail`) so a passing check on a draft dictionary remains visibly a draft.
+
 It implements Checks 1–4 from `#7`:
 
 1. **Field coverage (`field_coverage`)**: Every declared catalog field and ruleset pointer/metric must map to a valid `concept_id` (explicitly on the entry, via `mappings`, or for ruleset pointers/metrics via `contract_refs`).
@@ -25,14 +31,18 @@ Check 5 from `#7` (resolving or asking the user about ambiguous terms in convers
 ```bash
 python3 scripts/check_glossary_terms.py \
   --glossary path/to/terms.json \
+  --upper-ontology path/to/upper.json \
   --records path/to/records.json \
-  --mode draft \
+  --mode strict \
   --json
 ```
+
+`--upper-ontology` is optional and is intended for a paired Knowledge-Base dictionary input. For example, from this repository, supply explicit paths to `Knowledge-Base/dictionary/terms.json` and `Knowledge-Base/dictionary/upper.json`; do not edit or flatten either file to make its relationships resolve.
 
 ### Flags
 
 - `--glossary PATH`: Path to the glossary JSON file (`{"concepts": [...]}`).
+- `--upper-ontology PATH`: Optional matching upper ontology JSON (`{"concepts": [...]}`) for an unmodified Knowledge-Base terms dictionary.
 - `--records PATH`: Path to the catalog/ruleset JSON file (`{"records": [...], "fields": [...], "ruleset_pointers": [...], "mappings": {...}}` or a list of record/field objects).
 - `--mode {draft,strict}`: Validation strictness for unmapped fields/pointers (`draft` warns; `strict` errors). Default: `draft`.
 - `--json`: Emit deterministic, sorted JSON output to stdout.
