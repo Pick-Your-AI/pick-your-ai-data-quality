@@ -164,6 +164,7 @@ def analyse(tree, targets, schema=False):
             for err in validator.iter_errors(item):
                 errors.append(f"{path}: /{'/'.join(map(str, err.absolute_path))}: {err.message}")
 
+    synthetic_ids = {s['id'] for s in synthetic}
     unresolved = []
     for path, item in proposals:
         spec = item.get('spec') or {}
@@ -171,12 +172,11 @@ def analyse(tree, targets, schema=False):
             if item['kind'] != kind:
                 continue
             for ref in ref_values(spec, field):
-                hit = by_id.get(ref)
+                hit = None if ref in synthetic_ids else by_id.get(ref)
                 if hit is None or hit['kind'] != target:
                     unresolved.append({'path': path, 'field': field, 'ref': ref, 'expected_kind': target,
                                        'found_kind': hit['kind'] if hit else None})
 
-    synthetic_ids = {s['id'] for s in synthetic}
     rows = []
     for kind, meta in kinds.items():
         real = sorted(i['id'] for _, i in proposals if i['kind'] == kind and i['id'] not in synthetic_ids)
