@@ -63,24 +63,38 @@ class Lint:
         if term_id.startswith("term.meta.") and term_id not in self.terms:
             self.report("error", where, f"unknown process ID {term_id}")
 
-    def prose(self, text, where):
+    def prose(self, text, where, *, review_words=True):
         for n, line in enumerate(text.splitlines(), 1):
             location = f"{where}:{n}"
             ids = META_ID.findall(line)
             for term_id in sorted(set(ids)):
                 self.reference(term_id, location)
-            if ids or self.words.search(line):
+            if review_words and (ids or self.words.search(line)):
                 self.report("review", location, "review process-word meaning in context")
 
     def entry(self, row, where):
         term_id = row["id"]
-        if term_id not in self.terms:
-            if term_id.startswith("term.meta.") and row.get("status") == "draft":
-                self.report("review", where, f"review proposed process ID {term_id}")
-            else:
-                self.reference(term_id, where)
+        if not term_id.startswith("term.meta."):
+            self.prose(row["definition"], f"{where}.definition")
             return
-        concept = self.terms[term_id]
+        concept = self.terms.get(term_id)
+        if concept is None and row.get("status") != "draft":
+            self.reference(term_id, where)
+            return
+        text = row.get("definition")
+        definition = normalized(text) if text is not None else ""
+        if not definition:
+            self.report("error", where, f"{term_id} requires a nonempty definition")
+        else:
+            self.prose(text, f"{where}.definition", review_words=False)
+            if any(definition == normalized(other["definition"])
+                   for other_id, other in self.terms.items() if other_id != term_id):
+                self.report("error", where, f"{term_id} copies another process definition")
+            elif concept and definition != normalized(concept["definition"]):
+                self.report("review", where, f"{term_id} definition differs; compare with the supplied dictionary")
+        if concept is None:
+            self.report("review", where, f"review proposed process ID {term_id}")
+            return
         label = normalized(row["label"]).casefold()
         accepted = [concept["pref_label"], *concept.get("alt_labels", [])]
         if label not in {normalized(v).casefold() for v in accepted}:
@@ -88,14 +102,6 @@ class Lint:
         for field, canonical in (("status", "status"), ("upper", "broader")):
             if field in row and row[field] != concept[canonical]:
                 self.report("error", where, f"{term_id} expected {field} {concept[canonical]}")
-        definition = normalized(row["definition"])
-        if not definition:
-            self.report("error", where, f"{term_id} has an empty definition")
-        elif definition != normalized(concept["definition"]):
-            swapped = any(definition == normalized(other["definition"])
-                          for other in self.terms.values())
-            self.report("error" if swapped else "review", where,
-                        f"{term_id} definition differs; compare with the supplied dictionary")
 
     def vocab(self, document, source):
         rows = document["terms"]
@@ -104,20 +110,25 @@ class Lint:
         for n, row in enumerate(rows):
             where = f"{source}:terms[{n}]"
             self.entry(row, where)
-            if not row["id"].startswith("term.meta."):
-                self.prose(row["definition"], f"{where}.definition")
             for ref in references(row, "not_to_confuse_with"):
                 self.reference(ref, where)
         for ref in references(document, "freeze_request"):
             self.reference(ref, f"{source}:freeze_request")
         for section, field in (("index", "what"), ("roadmap", "milestone")):
-            for n, row in enumerate(document.get(section, [])):
+            entries = document.get(section)
+            if entries is None:
+                continue
+            if not isinstance(entries, list):
+                raise ValueError(f"{section} must be a list")
+            for n, row in enumerate(entries):
                 self.prose(row[field], f"{source}:{section}[{n}].{field}")
-        self.prose(document.get("notes", ""), f"{source}:notes")
+        if document.get("notes") is not None:
+            self.prose(document["notes"], f"{source}:notes")
 
     def issue(self, issue, source):
         self.prose(issue.get("title", ""), f"{source}:title")
-        self.prose(issue["body"], f"{source}:body")
+        if issue["body"] is not None:
+            self.prose(issue["body"], f"{source}:body")
         for n, comment in enumerate(issue.get("comments", [])):
             self.prose(comment["body"], f"{source}:comments[{n}]")
 
@@ -125,8 +136,8 @@ class Lint:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dictionary", type=Path, required=True)
-    parser.add_argument("--vocab", type=Path, nargs="+", default=[])
-    parser.add_argument("--issue", type=Path, nargs="+", default=[])
+    parser.add_argument("--vocab", type=Path, nargs="+", action="extend", default=[])
+    parser.add_argument("--issue", type=Path, nargs="+", action="extend", default=[])
     args = parser.parse_args()
     if not args.vocab and not args.issue:
         parser.error("supply at least one vocabulary file or exported issue")

@@ -1,6 +1,12 @@
+import io
+import json
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
 
-from scripts.check_process_vocabulary import Lint, process_dictionary
+from scripts.check_process_vocabulary import Lint, main, process_dictionary
 
 
 class ProcessVocabularyTests(unittest.TestCase):
@@ -59,7 +65,51 @@ class ProcessVocabularyTests(unittest.TestCase):
                     self.lint.vocab({"terms": [dict(self.row, not_to_confuse_with=bad)]}, "v")
 
     def test_explicit_draft_can_propose_new_process_id(self):
-        self.check(dict(self.row, id="term.meta.visibility", status="draft"), "review")
+        self.check(dict(self.row, id="term.meta.visibility", status="draft",
+                        label="visibility", definition="Classifies a page's readership."), "review")
+
+    def test_draft_requires_its_own_definition(self):
+        proposal = {"id": "term.meta.visibility", "status": "draft", "label": "visibility"}
+        for fields in ({}, {"definition": None}, {"definition": "  "},
+                       {"definition": "Lists sources."}, {"definition": " Versioned  concepts. "}):
+            with self.subTest(fields=fields):
+                self.lint.findings.clear()
+                self.lint.vocab({"terms": [{**proposal, **fields}]}, "v")
+                self.assertTrue(any(item["level"] == "error" for item in self.lint.findings))
+
+    def test_process_definitions_check_references_including_drafts(self):
+        for term_id in ("term.meta.index", "term.meta.visibility"):
+            with self.subTest(term_id=term_id):
+                self.lint.findings.clear()
+                row = dict(self.row, id=term_id, status="draft", definition="First line.\nSee term.meta.absent.")
+                self.lint.vocab({"terms": [row]}, "v")
+                self.assertEqual([f["location"] for f in self.lint.findings if f["level"] == "error"],
+                                 ["v:terms[0].definition:2"])
+
+    def test_null_body_and_blank_optional_sections_do_not_hide_later_findings(self):
+        self.lint.vocab({"terms": [], "notes": None, "index": None, "roadmap": None}, "v")
+        self.lint.issue({"body": None, "comments": [{"body": "See term.meta.absent."}]}, "i")
+        self.assertEqual(self.lint.findings[0]["location"], "i:comments[0]:1")
+        self.assertEqual(self.lint.findings[0]["level"], "error")
+
+    def test_repeated_flags_keep_all_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            dictionary = base / "dictionary.json"
+            dictionary.write_text(json.dumps({"concepts": list(self.lint.terms.values())}))
+            bad, good = base / "bad.json", base / "good.json"
+            bad.write_text(json.dumps({"body": "term.meta.absent", "terms": [dict(self.row, status="frozen")]}))
+            good.write_text(json.dumps({"body": "", "terms": []}))
+            for flag in ("--issue", "--vocab"):
+                argv = ["lint", "--dictionary", str(dictionary), flag, str(bad), str(good), flag, str(good)]
+                output = io.StringIO()
+                with self.subTest(flag=flag), patch("sys.argv", argv), redirect_stdout(output), patch(
+                    "scripts.check_process_vocabulary.load_vocab", side_effect=lambda p: json.loads(p.read_text())
+                ):
+                    self.assertEqual(main(), 1)
+                    errors = [f for f in json.loads(output.getvalue()) if f["level"] == "error"]
+                    self.assertEqual(len(errors), 1)
+                    self.assertTrue(errors[0]["location"].startswith(str(bad) + ":"))
 
     def test_unknown_reference_from_domain_entry(self):
         self.check(dict(self.row, id="term.database.index", not_to_confuse_with=["term.meta.ix"]), "error")

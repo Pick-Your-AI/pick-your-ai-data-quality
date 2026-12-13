@@ -7,6 +7,8 @@ python3 scripts/check_process_vocabulary.py --dictionary ../Knowledge-Base/dicti
   --vocab ../Knowledge-Base/vocab/example.yaml --issue issue.json
 ```
 
-The JSON findings identify the input file and field. Structured process-term entries are checked against the supplied concept's label or aliases, definition, and any explicit status or upper class. An explicitly draft declaration of a new process ID requests review. An unknown process reference, inconsistent structured metadata, or another concept's exact definition exits 1. An invalid input exits 2. Domain term definitions remain local to their repositories.
+Each flag accepts multiple files and may be repeated. All supplied files are checked. A null issue body or blank optional index, roadmap or notes section contributes no text. Explicit reference lists must still be lists of strings.
+
+The JSON findings identify the input file and field. Structured process-term entries are checked against the supplied concept's label or aliases, definition, and any explicit status or upper class. A proposed draft process ID requires its own nonempty definition and requests review. Every definition is checked for unknown process references. An unknown process reference, inconsistent structured metadata, or a process definition copied from another process concept exits 1. An invalid input exits 2. Domain term definitions remain local to their repositories.
 
 Review findings flag alternative wording and lines of issue text, hand-back notes, index descriptions, milestones or domain definitions that use process terms. Compare the passage with the dictionary, including distinctions such as a draft glossary versus a frozen dictionary. These findings leave the exit code at zero when no errors exist. The checker reads local files; freeze enforcement and agent-surface publication have separate owners.
