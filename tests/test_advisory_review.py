@@ -51,6 +51,24 @@ class AdvisoryReviewTests(unittest.TestCase):
         self.vote("one")
         self.check(1)
 
+    def test_deleted_comment_cannot_change_or_be_recreated(self):
+        self.events.append({"type": "deleted", "id": "1"})
+        self.check(2)
+        for event in ({"type": "edited", "id": "1"},
+                      {"type": "deleted", "id": "1"}, self.events[1]):
+            with self.subTest(kind=event["type"]), self.assertRaises(ValueError):
+                tally({**self.sample, "events": [*self.events, event]})
+        self.events.extend([{"type": "head", "sha": "b" * 40},
+                            {"type": "edited", "id": "1"}])
+        with self.assertRaises(ValueError):
+            tally(self.sample)
+
+    def test_repeated_edits_then_deletion_leave_replacement_vote_intact(self):
+        self.vote("one", "ai=no read=yes")
+        for kind in ("edited", "edited", "deleted"):
+            self.events.append({"type": kind, "id": "1"})
+            self.check(3, "human-authored")
+
     def test_logins_are_canonical_across_author_acl_and_ballots(self):
         self.sample["author"] = " ONE "
         self.sample["eligible_humans"] += ["two "]

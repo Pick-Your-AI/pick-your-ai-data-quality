@@ -29,7 +29,7 @@ def tally(transcript):
 
     head = None
     ballots = {}
-    seen = set()
+    comment_state = {}
     for event in events:
         kind = required_text(event, "type")
         if kind == "head":
@@ -42,13 +42,16 @@ def tally(transcript):
             raise ValueError("first event must establish the head")
         cid = required_text(event, "id")
         if kind in {"edited", "deleted"}:
-            if cid not in seen:
+            if cid not in comment_state:
                 raise ValueError("missing original comment")
+            if comment_state[cid] == "deleted":
+                raise ValueError("comment already deleted")
+            comment_state[cid] = kind
             ballots = {login: ballot for login, ballot in ballots.items() if ballot[0] != cid}
             continue
-        if kind != "created" or cid in seen:
+        if kind != "created" or cid in comment_state:
             raise ValueError("unexpected event or duplicate comment")
-        seen.add(cid)
+        comment_state[cid] = kind
         login = required_text(event, "login").strip().casefold()
         body = event["body"]
         if not isinstance(body, str):
