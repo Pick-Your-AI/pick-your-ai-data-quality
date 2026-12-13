@@ -78,9 +78,6 @@ class Lint:
             self.prose(row["definition"], f"{where}.definition")
             return
         concept = self.terms.get(term_id)
-        if concept is None and row.get("status") != "draft":
-            self.reference(term_id, where)
-            return
         text = row.get("definition")
         definition = normalized(text) if text is not None else ""
         if not definition:
@@ -93,7 +90,10 @@ class Lint:
             elif concept and definition != normalized(concept["definition"]):
                 self.report("review", where, f"{term_id} definition differs; compare with the supplied dictionary")
         if concept is None:
-            self.report("review", where, f"review proposed process ID {term_id}")
+            if row.get("status") == "draft":
+                self.report("review", where, f"review proposed process ID {term_id}")
+            else:
+                self.reference(term_id, where)
             return
         label = normalized(row["label"]).casefold()
         accepted = [concept["pref_label"], *concept.get("alt_labels", [])]

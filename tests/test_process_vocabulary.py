@@ -86,6 +86,11 @@ class ProcessVocabularyTests(unittest.TestCase):
                 self.assertEqual([f["location"] for f in self.lint.findings if f["level"] == "error"],
                                  ["v:terms[0].definition:2"])
 
+    def test_unknown_declaration_and_embedded_reference_are_both_reported(self):
+        self.lint.vocab({"terms": [{"id": "term.meta.typo", "definition": "See term.meta.absent."}]}, "v")
+        self.assertCountEqual([f["location"] for f in self.lint.findings if f["level"] == "error"],
+                              ["v:terms[0]", "v:terms[0].definition:1"])
+
     def test_null_body_and_blank_optional_sections_do_not_hide_later_findings(self):
         self.lint.vocab({"terms": [], "notes": None, "index": None, "roadmap": None}, "v")
         self.lint.issue({"body": None, "comments": [{"body": "See term.meta.absent."}]}, "i")
