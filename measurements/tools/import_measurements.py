@@ -195,6 +195,10 @@ class Builder:
         return [name for name, val in checks if val in (None, [], "")]
 
     def finish_run(self, run):
+        repeat_numbers = [repeat["repeat"] for repeat in run["repeats"]]
+        if len(repeat_numbers) != len(set(repeat_numbers)):
+            duplicates = sorted({number for number in repeat_numbers if repeat_numbers.count(number) > 1})
+            raise ImportErrorStrict("duplicate repeat %s in %s" % (duplicates, run["run_id"]))
         run["gaps"] = self.gaps(run)
         pinned = (run["model"]["artifacts"] and all(a.get("sha256") for a in run["model"]["artifacts"])
                   and (run["engine"]["commit"] or run["engine"]["version"]) and run["hardware"]["observed_name"])
@@ -627,9 +631,8 @@ class Builder:
                                     "output_tokens": int(flag("-ntg")), "cache_state": None})
             for rep_name, series in sorted(bb["repeats"].items()):
                 rep = int(rep_name.split("-")[1])
-                if not run["repeats"] or run["repeats"][-1]["repeat"] != rep:
-                    entry = self.repeat_entry_ext(path, rep, bb["started_utc"] if rep == 1 else None, src)
-                    run["repeats"].append(entry)
+                entry = self.repeat_entry_ext(path, rep, bb["started_utc"] if rep == 1 else None, src)
+                run["repeats"].append(entry)
                 self.add_value(run_id, rep, "decode_tokens_per_second", series[str(npl)], "tokens/s",
                                "aggregate over %d sequences" % npl, "contributor-parsed llama-batched-bench output",
                                path, "/batched_decode/repeats/%s/%d" % (rep_name, npl), phase="generation")
