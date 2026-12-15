@@ -20,7 +20,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dataclass_field
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +52,12 @@ class GlossaryIndex:
     concepts_by_id: dict[str, dict[str, Any]]
     ambiguous_labels: dict[str, tuple[str, ...]]
     contract_ref_to_concepts: dict[str, tuple[str, ...]]
+    # Bare suffixes of namespaced contract refs (``research:bench-a:tps`` -> ``tps``).
+    # Kept apart from exact refs so an exact ref always wins and a shared exact ref
+    # is never mistaken for an ambiguous suffix.
+    contract_ref_suffix_to_concepts: dict[str, tuple[str, ...]] = dataclass_field(
+        default_factory=dict
+    )
 
 
 def load_json_file(path: Path) -> Any:
@@ -175,6 +181,7 @@ def build_glossary_index(glossary: Any, *, upper_ontology: Any = None) -> Glossa
     concepts_by_id: dict[str, dict[str, Any]] = {}
     label_candidates: dict[str, set[str]] = defaultdict(set)
     ref_candidates: dict[str, set[str]] = defaultdict(set)
+    suffix_candidates: dict[str, set[str]] = defaultdict(set)
 
     for idx, concept in enumerate(concepts):
         if not isinstance(concept, dict):
@@ -214,12 +221,15 @@ def build_glossary_index(glossary: Any, *, upper_ontology: Any = None) -> Glossa
             ref_s = ref.strip()
             if ref_s:
                 ref_candidates[ref_s].add(cid)
-                # Also index bare metric/pointer suffixes when unambiguous, mirroring
-                # check_glossary.py in pick-your-ai-research#544.
+                # Also index bare metric/pointer suffixes, mirroring
+                # check_glossary.py in pick-your-ai-research#544. Suffixes live in
+                # their own index: they are only used when no exact ref matches, and
+                # a suffix shared by several concepts is reported as ambiguous at
+                # resolution time.
                 if ":" in ref_s:
                     suffix = ref_s.split(":")[-1]
                     if suffix:
-                        ref_candidates[suffix].add(cid)
+                        suffix_candidates[suffix].add(cid)
 
     upper_by_id = (
         _index_upper_ontology(upper_ontology, concepts_by_id)
@@ -285,6 +295,9 @@ def build_glossary_index(glossary: Any, *, upper_ontology: Any = None) -> Glossa
         concepts_by_id=concepts_by_id,
         ambiguous_labels=dict(sorted(ambiguous_labels.items())),
         contract_ref_to_concepts={k: tuple(sorted(v)) for k, v in ref_candidates.items()},
+        contract_ref_suffix_to_concepts={
+            k: tuple(sorted(v)) for k, v in suffix_candidates.items()
+        },
     )
 
 
@@ -718,6 +731,7 @@ def check_records(
             raise GlossaryValidationError(f"{location} must be a string or JSON object")
 
         resolved_cids: tuple[str, ...] = ()
+        ambiguous_suffix_cids: tuple[str, ...] = ()
         if explicit_cid is not None:
             if not isinstance(explicit_cid, str) or not explicit_cid.strip():
                 raise GlossaryValidationError(f"{location}.concept_id must be a non-empty string")
@@ -725,7 +739,15 @@ def check_records(
         elif pointer in mappings:
             resolved_cids = (mappings[pointer],)
         elif pointer in index.contract_ref_to_concepts:
+            # An exact contract ref may deliberately cover several concepts; the
+            # pointer is then checked against each of them below.
             resolved_cids = index.contract_ref_to_concepts[pointer]
+        elif pointer in index.contract_ref_suffix_to_concepts:
+            suffix_cids = index.contract_ref_suffix_to_concepts[pointer]
+            if len(suffix_cids) == 1:
+                resolved_cids = suffix_cids
+            else:
+                ambiguous_suffix_cids = suffix_cids
 
         for finding in _check_ambiguous_entry(
             entry_dict,
@@ -736,6 +758,27 @@ def check_records(
             patterns=patterns,
         ):
             record_finding(finding)
+
+        if ambiguous_suffix_cids:
+            # A bare suffix shared by the contract_refs of several concepts is
+            # ambiguous; it must not count as mapped.
+            record_finding(
+                _make_finding(
+                    check="ambiguous_label",
+                    severity="error",
+                    location=location,
+                    field=pointer,
+                    message=(
+                        f"ambiguous ruleset pointer {pointer!r} matches contract_refs of "
+                        f"multiple concepts; disambiguate to one of: "
+                        f"{', '.join(ambiguous_suffix_cids)}"
+                    ),
+                    candidate_concepts=list(ambiguous_suffix_cids),
+                    label=pointer,
+                    surface="ruleset_pointer",
+                )
+            )
+            continue
 
         if not resolved_cids:
             record_finding(
