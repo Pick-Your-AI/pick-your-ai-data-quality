@@ -33,7 +33,7 @@ python3 scripts/check_prompt_injection_inoculation.py --docs docs/prompt-injecti
 
 ### 2. Scan catalog/research JSON records (`--records`)
 
-Recursively inspects JSON files or directories without mutating raw input strings, emitting deterministic `suspected_injection` findings with `source`, `record_id`, `field_path`, `category`, `pattern_name`, and `matched_excerpt`:
+Recursively inspects JSON files or directories without mutating raw input strings, emitting deterministic `suspected_injection` findings with `source`, `record_id`, `field_path`, `category`, `pattern_name`, and `matched_excerpt`. Object keys are scanned too; a finding in a key has `#key` after its `field_path` (for example `meta["..."]#key`):
 
 ```bash
 python3 scripts/check_prompt_injection_inoculation.py --records tests/fixtures/prompt_injection_cases.json --format json

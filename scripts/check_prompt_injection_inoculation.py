@@ -489,6 +489,14 @@ def scan_json_value(
         for key in sorted(value.keys(), key=str):
             child_path = _join_field_path(field_path, str(key))
             findings.extend(
+                scan_text(
+                    str(key),
+                    source=source,
+                    field_path=f"{child_path}#key",
+                    record_id=next_record_id,
+                )
+            )
+            findings.extend(
                 scan_json_value(
                     value[key],
                     source=source,
