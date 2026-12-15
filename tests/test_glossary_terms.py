@@ -503,6 +503,52 @@ class GlossaryChecksTestCase(unittest.TestCase):
             self.assertTrue(report["ok"], msg=report)
             self.assertEqual(report["checks"]["field_coverage"]["mapped"], 1)
 
+        # A mappings entry also resolves the ambiguous suffix.
+        report = cgt.check_records(
+            glossary,
+            {"ruleset_pointers": ["tps"], "mappings": {"tps": "term.bench_a.tps"}},
+            mode="strict",
+        )
+        self.assertTrue(report["ok"], msg=report)
+        self.assertEqual(report["checks"]["field_coverage"]["mapped"], 1)
+
+    def test_exact_contract_ref_shared_by_two_concepts_is_not_ambiguous(self) -> None:
+        # The sample glossary deliberately gives rule.model.context.fit to two
+        # concepts; an exact ref is checked against each concept, not flagged.
+        glossary = self.fixture["glossary"]
+        for records in (
+            {"ruleset_pointers": ["rule.model.context.fit"]},
+            {"metrics": [{"metric": "rule.model.context.fit"}]},
+        ):
+            for mode in ("draft", "strict"):
+                report = cgt.check_records(glossary, records, mode=mode)
+                self.assertTrue(report["ok"], msg=report)
+                self.assertEqual(report["checks"]["field_coverage"]["mapped"], 1)
+                self.assertEqual(
+                    [e for e in report["errors"] if e["check"] == "ambiguous_label"], []
+                )
+
+    def test_exact_contract_ref_wins_over_bare_suffix(self) -> None:
+        glossary = {
+            "concepts": [
+                {
+                    "id": "term.plain.tps",
+                    "pref_label": "plain throughput",
+                    "unit": None,
+                    "contract_refs": ["tps"],
+                },
+                {
+                    "id": "term.bench.tps",
+                    "pref_label": "bench throughput",
+                    "unit": None,
+                    "contract_refs": ["research:bench:tps"],
+                },
+            ]
+        }
+        report = cgt.check_records(glossary, {"ruleset_pointers": ["tps"]}, mode="strict")
+        self.assertTrue(report["ok"], msg=report)
+        self.assertEqual(report["checks"]["field_coverage"]["mapped"], 1)
+
     def test_unknown_concept_id_fails_closed(self) -> None:
         records = {
             "fields": [
