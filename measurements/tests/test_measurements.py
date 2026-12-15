@@ -226,6 +226,30 @@ class PinnedInputTests(unittest.TestCase):
             self.build(research=Patched(self.research, {path: data}))
         self.assertIn("sha256", str(ctx.exception))
 
+    def test_duplicate_repeat_identity_is_rejected(self):
+        path = im.MARKET + "mr09-D1-r2.json"
+        doc = json.loads(self.research.read(path))
+        doc["repetition"] = 1
+        data = json.dumps(doc, indent=2).encode("utf-8")
+        summary_path = im.MARKET + "mr09-results-summary.json"
+        summary = json.loads(self.research.read(summary_path))
+        for item in summary["input_checksums"]:
+            if item["file"] == "mr09-D1-r2.json":
+                item["sha256"] = hashlib.sha256(data).hexdigest()
+        patched = Patched(self.research, {path: data, summary_path: json.dumps(summary).encode("utf-8")})
+        with self.assertRaises(im.ImportErrorStrict) as ctx:
+            self.build(research=patched)
+        self.assertIn("duplicate repeat", str(ctx.exception))
+
+    def test_pr533_adjacent_duplicate_repeat_identity_is_rejected(self):
+        path = PINS["research_pr_533"]["measurement_records"][0]
+        doc = json.loads(self.pr533.read(path))
+        doc["batched_decode"]["repeats"]["bb-01"] = copy.deepcopy(doc["batched_decode"]["repeats"]["bb-1"])
+        patched = Patched(self.pr533, {path: json.dumps(doc).encode("utf-8")})
+        with self.assertRaises(im.ImportErrorStrict) as ctx:
+            self.build(pr533=patched)
+        self.assertIn("duplicate repeat [1] in pr533-strix-bb-npl1", str(ctx.exception))
+
     def test_repeat_configuration_drift_is_rejected(self):
         path = im.MARKET + "mr09-D3-r3.json"
         doc = json.loads(self.research.read(path))
@@ -272,6 +296,29 @@ class PinnedInputTests(unittest.TestCase):
 
 
 class UnitTests(unittest.TestCase):
+    @staticmethod
+    def run_with_repeats(run_id, repeat_numbers):
+        origin = {"repository": "r", "commit": "0" * 40, "pull_request": None}
+        run = im.Builder.empty_run(run_id, origin, "")
+        run["repeats"] = [
+            {"repeat": number, "integrity": {"status": "no_in_tree_reference"}}
+            for number in repeat_numbers
+        ]
+        return run
+
+    def test_finish_run_rejects_duplicate_repeat_numbers_without_pinned_sources(self):
+        builder = im.Builder(None, None, {})
+        run = self.run_with_repeats("duplicate", [1, 1])
+        with self.assertRaisesRegex(im.ImportErrorStrict, r"duplicate repeat \[1\] in duplicate"):
+            builder.finish_run(run)
+        self.assertEqual(builder.runs, [])
+
+    def test_finish_run_allows_same_repeat_number_in_different_runs(self):
+        builder = im.Builder(None, None, {})
+        builder.finish_run(self.run_with_repeats("first", [1]))
+        builder.finish_run(self.run_with_repeats("second", [1]))
+        self.assertEqual([run["run_id"] for run in builder.runs], ["first", "second"])
+
     def test_unrecognised_file_is_unknown(self):
         self.assertEqual(im.classify(im.MARKET + "new-thing-2026-12-01/whatever.json"), ("unknown", None))
         self.assertEqual(im.classify(im.MARKET + "mr09-D9-r4.json"), ("individual_run", "transformers_repeat"))
