@@ -93,7 +93,77 @@ def _extract_string_list(value: Any, context: str) -> list[str]:
     raise GlossaryValidationError(f"{context} must be a string or list of strings")
 
 
-def build_glossary_index(glossary: Any) -> GlossaryIndex:
+def _index_upper_ontology(
+    upper_ontology: Any,
+    concepts_by_id: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Validate the optional Knowledge-Base upper ontology and return its IDs."""
+    if not isinstance(upper_ontology, dict):
+        raise GlossaryValidationError("upper ontology payload must be a JSON object")
+    upper_concepts = upper_ontology.get("concepts")
+    if not isinstance(upper_concepts, list) or not upper_concepts:
+        raise GlossaryValidationError(
+            "upper ontology must contain a non-empty 'concepts' list"
+        )
+
+    upper_by_id: dict[str, dict[str, Any]] = {}
+    for idx, concept in enumerate(upper_concepts):
+        if not isinstance(concept, dict):
+            raise GlossaryValidationError(f"upper concepts[{idx}] must be a JSON object")
+        cid = concept.get("id")
+        if not isinstance(cid, str) or not cid.strip():
+            raise GlossaryValidationError(
+                f"upper concepts[{idx}] is missing a non-empty string 'id'"
+            )
+        cid = cid.strip()
+        if cid in upper_by_id:
+            raise GlossaryValidationError(f"duplicate upper concept id: {cid}")
+        if cid in concepts_by_id:
+            raise GlossaryValidationError(
+                f"duplicate concept id across terms and upper ontology: {cid}"
+            )
+        if not re.fullmatch(r"upper\.[A-Z][A-Za-z]+", cid):
+            raise GlossaryValidationError(f"invalid upper concept id: {cid}")
+        upper_by_id[cid] = concept
+
+    return upper_by_id
+
+
+def _check_relationships(
+    concepts: dict[str, dict[str, Any]], known: set[str], *, paired: bool, upper: bool = False
+) -> None:
+    """Keep the original glossary shape unless the paired KB format was requested."""
+    for cid, concept in concepts.items():
+        for key in ("broader", "deprecated_by", "not_to_confuse_with"):
+            raw = concept.get(key)
+            if raw is None and (key not in concept or paired or key != "not_to_confuse_with"):
+                continue
+            allow_list = key == "not_to_confuse_with" or (paired and key == "broader")
+            allow_scalar = paired or key != "not_to_confuse_with"
+            context = f"concept {cid}: '{key}'"
+            if allow_scalar and isinstance(raw, str):
+                targets = [raw]
+            elif allow_list and isinstance(raw, list) and all(isinstance(t, str) for t in raw):
+                targets = raw
+            else:
+                expected = "a string or list of strings" if allow_scalar and allow_list else (
+                    "a string" if allow_scalar else "a list of strings"
+                )
+                raise GlossaryValidationError(f"{context} must be {expected}")
+            if paired and len(targets) != len(set(targets)):
+                raise GlossaryValidationError(f"{context} contains duplicate relationship IDs")
+            for target in targets:
+                if not target.strip():
+                    raise GlossaryValidationError(f"{context} must not contain empty relationship IDs")
+                if target not in known:
+                    raise GlossaryValidationError(f"{context} references unknown concept {target}")
+                if (key == "deprecated_by" or (upper and key == "broader")) and target not in concepts:
+                    raise GlossaryValidationError(f"{context} must reference a concept in the same layer")
+                if target == cid and key != "not_to_confuse_with":
+                    raise GlossaryValidationError(f"{context} cannot reference itself")
+
+
+def build_glossary_index(glossary: Any, *, upper_ontology: Any = None) -> GlossaryIndex:
     """Validate and index concepts, contract_refs, and ambiguous labels."""
     if not isinstance(glossary, dict):
         raise GlossaryValidationError("glossary payload must be a JSON object")
@@ -152,33 +222,24 @@ def build_glossary_index(glossary: Any) -> GlossaryIndex:
                     if suffix:
                         ref_candidates[suffix].add(cid)
 
-    # Validate internal concept cross-references.
-    for cid, concept in concepts_by_id.items():
-        for ref_key in ("broader", "deprecated_by"):
-            target = concept.get(ref_key)
-            if target is not None:
-                if not isinstance(target, str) or not target.strip():
-                    raise GlossaryValidationError(f"concept {cid}: '{ref_key}' must be non-empty")
-                if target not in concepts_by_id:
-                    raise GlossaryValidationError(
-                        f"concept {cid}: '{ref_key}' references unknown concept {target}"
-                    )
-                if target == cid:
-                    raise GlossaryValidationError(
-                        f"concept {cid}: '{ref_key}' cannot reference itself"
-                    )
-        not_confused = concept.get("not_to_confuse_with", [])
-        if not isinstance(not_confused, list) or not all(
-            isinstance(item, str) for item in not_confused
-        ):
-            raise GlossaryValidationError(
-                f"concept {cid}: 'not_to_confuse_with' must be a list of strings"
-            )
-        for target in not_confused:
-            if target not in concepts_by_id:
-                raise GlossaryValidationError(
-                    f"concept {cid}: 'not_to_confuse_with' references unknown concept {target}"
-                )
+    upper_by_id = (
+        _index_upper_ontology(upper_ontology, concepts_by_id)
+        if upper_ontology is not None
+        else {}
+    )
+    if upper_ontology is not None:
+        terms_version = glossary.get("dictionary_version")
+        upper_version = upper_ontology.get("dictionary_version")
+        for document in (glossary, upper_ontology):
+            if "dictionary_version" in document:
+                version_value = document["dictionary_version"]
+                if not isinstance(version_value, str) or not version_value.strip():
+                    raise GlossaryValidationError("dictionary_version must be a nonblank string")
+        if terms_version != upper_version:
+            raise GlossaryValidationError("terms and upper dictionary versions differ")
+    known_relationship_ids = set(concepts_by_id) | set(upper_by_id)
+    _check_relationships(concepts_by_id, known_relationship_ids, paired=upper_ontology is not None)
+    _check_relationships(upper_by_id, known_relationship_ids, paired=True, upper=True)
 
     ambiguous_labels: dict[str, tuple[str, ...]] = {
         label: tuple(sorted(cids))
@@ -212,7 +273,7 @@ def build_glossary_index(glossary: Any) -> GlossaryIndex:
                 )
             ambiguous_labels[norm] = tuple(sorted(merged))
 
-    version = glossary.get("glossary_version", "unknown")
+    version = glossary.get("glossary_version", glossary.get("dictionary_version", "unknown"))
     status = glossary.get("status", "draft")
     if not isinstance(version, str):
         raise GlossaryValidationError("'glossary_version' must be a string")
@@ -553,12 +614,13 @@ def check_records(
     records_payload: Any,
     *,
     mode: str = "draft",
+    upper_ontology: Any = None,
 ) -> dict[str, Any]:
-    """Run Checks 1-4 against ``records_payload`` using ``glossary``."""
+    """Run Checks 1-4 against records using a glossary and optional upper ontology."""
     if mode not in VALID_MODES:
         raise GlossaryValidationError(f"mode must be one of {VALID_MODES}, got {mode!r}")
 
-    index = build_glossary_index(glossary)
+    index = build_glossary_index(glossary, upper_ontology=upper_ontology)
     patterns = _compile_ambiguous_patterns(index.ambiguous_labels)
     field_entries, ruleset_entries, mappings = _normalize_records_payload(records_payload)
 
@@ -757,6 +819,7 @@ def check_records(
         "error_count": len(errors),
         "errors": errors,
         "glossary_version": index.glossary_version,
+        "glossary_status": index.status,
         "mode": mode,
         "ok": len(errors) == 0,
         "status": status,
@@ -803,6 +866,7 @@ def _fail_closed_report(message: str, mode: str) -> dict[str, Any]:
             )
         ],
         "glossary_version": None,
+        "glossary_status": None,
         "mode": mode,
         "ok": False,
         "status": "fail",
@@ -820,6 +884,14 @@ def main(argv: list[str] | None = None) -> int:
         )
     )
     parser.add_argument("--glossary", required=True, type=Path, help="Path to glossary JSON file")
+    parser.add_argument(
+        "--upper-ontology",
+        type=Path,
+        help=(
+            "Optional matching Knowledge-Base dictionary/upper.json; enables cross-file "
+            "ID and relationship validation for raw dictionary/terms.json"
+        ),
+    )
     parser.add_argument("--records", required=True, type=Path, help="Path to records/ruleset JSON file")
     parser.add_argument(
         "--mode",
@@ -838,7 +910,17 @@ def main(argv: list[str] | None = None) -> int:
     try:
         glossary = load_json_file(args.glossary)
         records = load_json_file(args.records)
-        report = check_records(glossary, records, mode=args.mode)
+        upper_ontology = (
+            load_json_file(args.upper_ontology) if args.upper_ontology is not None else None
+        )
+        if args.upper_ontology is not None and not isinstance(upper_ontology, dict):
+            raise GlossaryValidationError("upper ontology payload must be a JSON object")
+        report = check_records(
+            glossary,
+            records,
+            mode=args.mode,
+            upper_ontology=upper_ontology,
+        )
     except GlossaryValidationError as exc:
         report = _fail_closed_report(str(exc), args.mode)
         if args.as_json:

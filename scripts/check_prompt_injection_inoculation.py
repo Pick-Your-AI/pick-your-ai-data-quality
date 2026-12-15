@@ -252,7 +252,7 @@ _COMMENT_DIRECTIVE_RE = re.compile(
     re.IGNORECASE,
 )
 
-_BASE64_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/=])")
+_BASE64_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/=])")
 _ZERO_WIDTH_RUN_RE = re.compile(r"[\u200b\u200c\u2060\ufeff]{3,}")
 _UNICODE_TAG_MIN = 0xE0000
 _UNICODE_TAG_MAX = 0xE007F
@@ -511,10 +511,26 @@ def scan_json_value(
     return findings
 
 
+class DuplicateKeyError(ValueError):
+    """A JSON object repeats a key, so a parsed value would hide another."""
+
+
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateKeyError(f"Duplicate JSON key: {key!r}")
+        result[key] = value
+    return result
+
+
 def scan_records_file(path: Path) -> list[InjectionFinding]:
     """Load and scan a JSON records file for suspected prompt injections."""
     raw_text = path.read_text(encoding="utf-8")
-    parsed = json.loads(raw_text)
+    try:
+        parsed = json.loads(raw_text, object_pairs_hook=_reject_duplicate_keys)
+    except DuplicateKeyError as exc:
+        raise DuplicateKeyError(f"{path}: {exc}") from exc
     return scan_json_value(parsed, source=str(path))
 
 
@@ -632,7 +648,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             doc_paths=args.docs,
             record_paths=args.records,
         )
-    except (FileNotFoundError, json.JSONDecodeError, OSError) as exc:
+    except (FileNotFoundError, json.JSONDecodeError, DuplicateKeyError, OSError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 2
 
