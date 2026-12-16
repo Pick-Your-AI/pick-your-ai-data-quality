@@ -25,7 +25,7 @@
     "samples_excluded": {"type": "integer", "minimum": 0}, "exclusion_rule": {"type": "string"}}},
   "reconciliation": {"type": "object", "additionalProperties": false, "required": ["status", "detail"],
    "properties": {"status": {"enum": ["matches_member_values", "mismatch", "no_member_values_in_tree"]}, "detail": {"type": ["object", "null"]}}},
-  "verification": {"enum": ["verified_summary", "unreconciled_summary", "unverified_contributor_report"]},
+  "verification": {"enum": ["integrity_checked", "unreconciled_summary", "unverified_contributor_report"]},
   "review_disposition": {"type": "string"},
   "hardware_catalog_ref": {"type": ["string", "null"]}
  }

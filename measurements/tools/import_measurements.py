@@ -59,6 +59,12 @@ class GitSource:
     def json(self, path):
         return json.loads(self.read(path).decode("utf-8"))
 
+    def exists(self, path):
+        """Whether path is in the pinned commit. Raises if the commit itself is not available."""
+        self._git("cat-file", "-e", self.commit + "^{commit}")
+        return subprocess.run(["git", "-C", self.root, "cat-file", "-e", "%s:%s" % (self.commit, path)],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+
     def ls(self, prefix):
         out = self._git("ls-tree", "-r", "--name-only", self.commit, "--", prefix)
         return sorted(p for p in out.decode("utf-8").splitlines() if p)
@@ -204,7 +210,7 @@ class Builder:
                   and (run["engine"]["commit"] or run["engine"]["version"]) and run["hardware"]["observed_name"])
         all_matched = all(r["integrity"]["status"] == "matched_in_tree_reference" for r in run["repeats"])
         if run["verification"] is None:
-            run["verification"] = "verified_individual_run" if (pinned and all_matched) else "unverified_individual_run"
+            run["verification"] = "integrity_checked" if (pinned and all_matched) else "unverified_individual_run"
         self.runs.append(run)
 
     @staticmethod
@@ -376,7 +382,7 @@ class Builder:
             "metric": metric, "phase": phase, "scope": scope, "unit": unit,
             "statistic": {k: stat.get(k) for k in ("n", "min", "median", "mean", "max")},
             "denominator": denominator, "reconciliation": recon,
-            "verification": verification or ("verified_summary" if recon["status"] == "matches_member_values"
+            "verification": verification or ("integrity_checked" if recon["status"] == "matches_member_values"
                                              else "unreconciled_summary"),
             "review_disposition": review or self.doc(src, path).get("classification", ""),
             "hardware_catalog_ref": hardware_ref,
@@ -605,8 +611,9 @@ class Builder:
             run = self.empty_run(run_id, src.origin(), d["evidence_disposition"])
             run["verification"] = "unverified_contributor_report"
             run["hardware"].update({"observed_name": hw_key, "device_count": 1, "memory_kind": "unified",
-                                    "installed_memory_bytes": 128 * 10 ** 9})
-            run["notes"].append("installed memory '128 GB' is a contributor statement; GPU-addressable memory unknown")
+                                    "installed_memory_bytes": None})
+            run["notes"].append("installed memory '128 GB' is a contributor statement with no stated unit basis "
+                                "(GB or GiB), so installed_memory_bytes is left null; GPU-addressable memory unknown")
             self.set_link(run["hardware"], "hardware", hw_key)
             return run
 
@@ -829,11 +836,17 @@ def check_catalog_refs(research, hardware, links):
                 if src is None:
                     out.append({"ref": ref, "status": "not_checked_root_missing"})
                     continue
-                try:
-                    rec = src.json(path)
-                    status = "present" if path.endswith(".json") and rec.get("id") else "missing_id"
-                except subprocess.CalledProcessError:
+                rec = None
+                if not src.exists(path):
                     status = "missing"
+                else:
+                    try:
+                        rec = src.json(path)
+                    except (UnicodeDecodeError, json.JSONDecodeError):
+                        status = "malformed_json"
+                    else:
+                        ok = path.endswith(".json") and isinstance(rec, dict) and rec.get("id")
+                        status = "present" if ok else "missing_id"
                 out.append({"ref": ref, "status": status, "catalog_id": rec.get("id") if status == "present" else None,
                             "commit": src.commit})
     return out

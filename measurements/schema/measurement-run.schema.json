@@ -10,7 +10,7 @@
   "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
   "origin": {"$ref": "#/$defs/origin"},
   "record_class": {"const": "individual_run"},
-  "verification": {"enum": ["verified_individual_run", "unverified_individual_run", "unverified_contributor_report"]},
+  "verification": {"enum": ["integrity_checked", "unverified_individual_run", "unverified_contributor_report"]},
   "review_disposition": {"type": "string", "description": "Source label copied verbatim; never upgraded by import."},
   "hardware": {
    "type": "object", "additionalProperties": false,
