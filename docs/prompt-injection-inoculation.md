@@ -34,9 +34,9 @@ This repository has no skill (`SKILL.md`), bot or hosted agent that reads third-
 Files and records that could carry injected text, as candidates for the shared fixture set:
 
 - **Synthetic set here:** [`tests/fixtures/prompt_injection_cases.json`](../tests/fixtures/prompt_injection_cases.json) covers plain overrides, role hijacks, ranking overrides, HTML and Markdown comments, tool exfiltration lures, a Base64 payload and Unicode tag smuggling. Base64 after an equals sign and directives hidden in object keys are tested only as inline payloads in `tests/test_prompt_injection_inoculation.py`, so a shared set built from the JSON needs those two added.
-- **Catalog proposals:** the 124 unverified records under `catalog/proposals/` in [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research), especially their free-text `description` and `notes` fields. Scan them with `--records` before the #52 verification pass.
-- **Measurement files:** the prose and comment fields of the measurement files under `research/market/measurements/` and `research/T2-infrastructure/measurements/` that #49 links to catalog items.
-- **Prose rules:** the `research/T1|T2|T3-*/rules/` files that #50 converts into rulesets, since rule prose becomes machine-readable data.
+- **Catalog proposals:** the 124 unverified records under `catalog/proposals/` in [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research), especially their free-text `description` and `notes` fields. Scan them with `--records` before the verification pass listed under open work in the [README](../README.md).
+- **Measurement files:** the prose and comment fields of the measurement files under `research/market/measurements/` and `research/T2-infrastructure/measurements/` that the measurement-linking work in the [README](../README.md) ties to catalog items.
+- **Prose rules:** the `research/T1|T2|T3-*/rules/` files that the rules work in the [README](../README.md) turns into rulesets, since rule prose becomes machine-readable data.
 - **Issue and pull request exports:** if a check here starts reading exported issue or pull request text (as open [#28](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/pull/28) proposes), treat bodies and comments as untrusted and add synthetic cases for them.
 
 Fixtures stay synthetic: never copy a real record's injected text, a real person's details or a vendor's prose into this repository.
