@@ -38,8 +38,8 @@
  "runs": {
   "count": 21,
   "by_verification": {
-   "unverified_contributor_report": 13,
-   "verified_individual_run": 8
+   "integrity_checked": 8,
+   "unverified_contributor_report": 13
   },
   "repeats": 51,
   "runs_with_speed_values": [
@@ -88,8 +88,8 @@
    "no_member_values_in_tree": 4
   },
   "by_verification": {
-   "unverified_contributor_report": 4,
-   "verified_summary": 162
+   "integrity_checked": 162,
+   "unverified_contributor_report": 4
   }
  },
  "exclusions": {

@@ -42,9 +42,11 @@ Why two flat tables instead of one nested record like the MR-09 files: the run �
 
 The `verification` of a run is a **mechanical** check by this importer. It is never a review acceptance:
 
-- `verified_individual_run`: every repeat file's SHA-256 equals a hash recorded by a separate file in the same tree (the summary's `input_checksums`, the summary's `observations[].sha256`, or the intake review), **and** hardware, model artifact hashes and engine version or commit are pinned. Repeats must agree on configuration, model, script and environment, or the import fails.
+- `integrity_checked`: every repeat file's SHA-256 equals a hash recorded by a separate file in the same tree (the summary's `input_checksums`, the summary's `observations[].sha256`, or the intake review), **and** hardware, model artifact hashes and engine version or commit are pinned. Repeats must agree on configuration, model, script and environment, or the import fails.
 - `unverified_individual_run`: a project run missing one of those checks (none at present).
 - `unverified_contributor_report`: the source declares a contributor report. It stays this way however complete it looks.
+
+A summary series is `integrity_checked` when it matches recomputation from its member runs exactly. `integrity_checked` means hashes and statistics agree mechanically. It is not independent empirical verification.
 
 `review_disposition` copies the source's own label verbatim (for example `prospective H1 initialization measurement; pending evidence review`). The importer never upgrades it.
 
@@ -76,7 +78,7 @@ Research `main` @ `0160812`, PR #533 @ `9e5f8c1`, hardware PR #2 @ `2796980`:
 
 - **144 files**: 143 on `main` plus 1 record added by #533. Of these, 26 are individual-run files, 5 are summary files and 113 are source documents, with **0 unknown**.
 - **21 runs, 51 repeats, 824 values.**
-  - 8 runs are `verified_individual_run`: MR-09 Transformers D1–D5 and GM1 on an RTX 5070 Ti, plus native llama.cpp initialization (`init`) and H1.
+  - 8 runs are `integrity_checked`: MR-09 Transformers D1–D5 and GM1 on an RTX 5070 Ti, plus native llama.cpp initialization (`init`) and H1.
   - 13 are `unverified_contributor_report`: 3 RTX PRO 4000 SFF scenarios, and 10 Strix Halo runs (6 batched-decode widths, 1 sweep-level MemAvailable reading, 3 resident-memory loads).
 - **Speed** values exist for MR-09 (phase times), the SFF scenarios (TTFT, ITL, tok/s, load time) and Strix Halo (aggregate decode tok/s).
   - The native init and H1 runs measure initialization only, so they have no speed values.
@@ -138,6 +140,5 @@ The roots must contain the pinned commits, including the PR heads (`git fetch or
 ## Decisions still needed
 
 1. **Contract route:** whether to keep this in data-quality as the working shape, or propose it to research #40 now.
-2. **Verification wording:** whether the mechanical `verified_individual_run` (hash cross-check plus pinned identity) is an acceptable name, or should be called something like `integrity_checked`, to avoid being read as review acceptance.
-3. **Link policy:** whether `name_match` against a reference-design record is acceptable for joins, and how to resolve the `ambiguous` Strix Halo system (storage SKU unknown).
-4. **Missing catalog records:** model records for the local artifacts (SmolLM2, Granite 3.1, the GGUFs), and an engine record for Transformers.
+2. **Link policy:** whether `name_match` against a reference-design record is acceptable for joins, and how to resolve the `ambiguous` Strix Halo system (storage SKU unknown).
+3. **Missing catalog records:** model records for the local artifacts (SmolLM2, Granite 3.1, the GGUFs), and an engine record for Transformers.

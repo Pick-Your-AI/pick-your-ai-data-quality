@@ -16,6 +16,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -150,18 +151,18 @@ class CommittedDataInvariants(unittest.TestCase):
     def test_verification_never_exceeds_evidence(self):
         for run in DATA["runs"]:
             matched = all(r["integrity"]["status"] == "matched_in_tree_reference" for r in run["repeats"])
-            if run["verification"] == "verified_individual_run":
+            if run["verification"] == "integrity_checked":
                 self.assertTrue(matched, run["run_id"])
                 self.assertTrue(run["model"]["artifacts"] and all(a["sha256"] for a in run["model"]["artifacts"]))
             if "contributor" in run["review_disposition"]:
                 self.assertEqual(run["verification"], "unverified_contributor_report", run["run_id"])
         for s in DATA["summary_series"]:
-            if s["verification"] == "verified_summary":
+            if s["verification"] == "integrity_checked":
                 self.assertEqual(s["reconciliation"]["status"], "matches_member_values")
 
     def test_expected_runs_and_links(self):
         runs = {r["run_id"]: r for r in DATA["runs"]}
-        self.assertEqual(sorted(k for k, r in runs.items() if r["verification"] == "verified_individual_run"),
+        self.assertEqual(sorted(k for k, r in runs.items() if r["verification"] == "integrity_checked"),
                          ["mr09-llamacpp-H1", "mr09-llamacpp-native-init"] +
                          ["mr09-transformers-%s" % c for c in ("D1", "D2", "D3", "D4", "D5", "GM1")])
         self.assertEqual(runs["mr09-llamacpp-H1"]["engine"]["link_status"], "exact_commit")
@@ -209,9 +210,16 @@ class PinnedInputTests(unittest.TestCase):
         for name, obj in out.items():
             path = os.path.join(MEAS, "data", name)
             with open(path, encoding="utf-8") as fh:
-                if self.hardware is None and name == "report.json":
-                    continue  # catalog_ref_check differs without the hardware root
-                self.assertEqual(fh.read(), im.dump(obj), name)
+                committed = fh.read()
+            if self.hardware is None and name == "report.json":
+                # catalog_ref_check needs the hardware root; compare everything else
+                committed_obj = json.loads(committed)
+                committed_obj.pop("catalog_ref_check")
+                fresh = dict(obj)
+                fresh.pop("catalog_ref_check")
+                self.assertEqual(committed_obj, fresh, name)
+                continue
+            self.assertEqual(committed, im.dump(obj), name)
 
     def test_tree_listing_matches_inventory(self):
         listed = self.research.ls(im.MARKET) + self.research.ls(im.T2)
@@ -279,7 +287,7 @@ class PinnedInputTests(unittest.TestCase):
         manifest = "evidence/strix-halo-batched-bench-stdout-2.json"
         doc = json.loads(self.pr533.read(manifest))
         doc["sha256"] = "0" * 64
-        with self.assertRaises(im.ImportErrorStrict):
+        with self.assertRaisesRegex(im.ImportErrorStrict, "differs from evidence manifest"):
             self.build(pr533=Patched(self.pr533, {manifest: json.dumps(doc).encode("utf-8")}))
 
     def test_pr533_values_match_its_markdown_table(self):
@@ -318,6 +326,41 @@ class UnitTests(unittest.TestCase):
         builder.finish_run(self.run_with_repeats("first", [1]))
         builder.finish_run(self.run_with_repeats("second", [1]))
         self.assertEqual([run["run_id"] for run in builder.runs], ["first", "second"])
+
+    def test_catalog_ref_check_distinguishes_missing_malformed_and_present(self):
+        class FakeSource:
+            commit = "0" * 40
+
+            def __init__(self, files):
+                self.files = files
+
+            def exists(self, path):
+                return path in self.files
+
+            def json(self, path):
+                return json.loads(self.files[path])
+
+        links = {"hardware": {"a": {"catalog_ref": "hardware:ok.json", "candidates": [
+            "hardware:gone.json", "hardware:bad.json", "hardware:list.json", "hardware:noid.json"]}}}
+        hardware = FakeSource({"ok.json": '{"id": "x"}', "bad.json": "{not json",
+                               "list.json": "[1, 2]", "noid.json": "{}"})
+        got = {r["ref"]: r["status"] for r in im.check_catalog_refs(None, hardware, links)}
+        self.assertEqual(got, {"hardware:ok.json": "present", "hardware:gone.json": "missing",
+                               "hardware:bad.json": "malformed_json", "hardware:list.json": "missing_id",
+                               "hardware:noid.json": "missing_id"})
+
+    def test_catalog_ref_check_raises_when_the_pinned_commit_is_unavailable(self):
+        with tempfile.TemporaryDirectory() as root:
+            subprocess.run(["git", "init", "-q", root], check=True)
+            src = im.GitSource(root, "0" * 40, "r")
+            links = {"hardware": {"a": {"catalog_ref": "hardware:x.json"}}}
+            with self.assertRaises(subprocess.CalledProcessError):
+                im.check_catalog_refs(None, src, links)
+
+    def test_strix_halo_installed_memory_is_not_guessed(self):
+        for run in DATA["runs"]:
+            if run["run_id"].startswith("pr533-strix-"):
+                self.assertIsNone(run["hardware"]["installed_memory_bytes"], run["run_id"])
 
     def test_unrecognised_file_is_unknown(self):
         self.assertEqual(im.classify(im.MARKET + "new-thing-2026-12-01/whatever.json"), ("unknown", None))

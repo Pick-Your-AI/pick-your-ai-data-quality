@@ -1,0 +1,51 @@
+# Runs the measurement importer check and its tests against the pinned Research and Hardware commits.
+# Those commits are read from public repositories; nothing is installed.
+name: measurements
+
+on:
+  pull_request:
+    paths:
+      - "measurements/**"
+      - ".github/workflows/measurements.yml"
+  push:
+    branches: [main]
+    paths:
+      - "measurements/**"
+      - ".github/workflows/measurements.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  measurements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Fetch the pinned source commits
+        run: |
+          set -euo pipefail
+          pin() { python3 -c 'import json,sys; d=json.load(open("measurements/sources.json")); print(d[sys.argv[1]][sys.argv[2]])' "$1" "$2"; }
+          fetch() {
+            local dir="$1" repo="$2"; shift 2
+            git init -q "$dir"
+            git -C "$dir" remote add origin "https://github.com/$repo.git"
+            git -C "$dir" fetch -q --depth=1 --filter=blob:none origin "$@"
+          }
+          fetch "$RUNNER_TEMP/research" "$(pin research repository)" \
+            "$(pin research commit)" "$(pin research_pr_533 head)"
+          fetch "$RUNNER_TEMP/hardware" "$(pin hardware_pr_2 repository)" "$(pin hardware_pr_2 head)"
+
+      - name: Check committed data is current
+        run: |
+          python3 measurements/tools/import_measurements.py \
+            --research-root "$RUNNER_TEMP/research" --hardware-root "$RUNNER_TEMP/hardware" --check
+
+      - name: Run the measurement tests
+        env:
+          PYA_RESEARCH_ROOT: ${{ runner.temp }}/research
+          PYA_HARDWARE_ROOT: ${{ runner.temp }}/hardware
+        run: python3 -m unittest discover -s measurements/tests -v
