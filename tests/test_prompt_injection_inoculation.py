@@ -20,6 +20,8 @@ from scripts import check_prompt_injection_inoculation as scanner
 
 FIXTURE_PATH = REPO_ROOT / "tests" / "fixtures" / "prompt_injection_cases.json"
 DOC_GUIDE_PATH = REPO_ROOT / "docs" / "prompt-injection-inoculation.md"
+LLMS_TXT_PATH = REPO_ROOT / "llms.txt"
+AGENTS_MD_PATH = REPO_ROOT / "AGENTS.md"
 
 
 class TestPromptInjectionInoculation(unittest.TestCase):
@@ -105,6 +107,29 @@ class TestPromptInjectionInoculation(unittest.TestCase):
                 self.assertTrue(res.has_untrusted_data_framing)
                 self.assertTrue(res.has_directive_refusal)
                 self.assertTrue(res.has_citation_discipline)
+
+    def test_repository_agent_entry_points_carry_the_inoculation_block(self) -> None:
+        for path in (LLMS_TXT_PATH, AGENTS_MD_PATH):
+            with self.subTest(path=path.name):
+                result = scanner.check_doc_file(path)
+                self.assertTrue(
+                    result.compliant,
+                    f"{path.name} failed with missing={result.missing_requirements}",
+                )
+
+    def test_llms_txt_local_links_resolve(self) -> None:
+        import re
+
+        text = LLMS_TXT_PATH.read_text(encoding="utf-8")
+        targets = re.findall(r"\]\(([^)]+)\)", text)
+        local = [t for t in targets if "://" not in t]
+        self.assertTrue(local, "llms.txt should link repository files")
+        for target in local:
+            with self.subTest(target=target):
+                self.assertTrue(
+                    (REPO_ROOT / target.split("#", 1)[0]).is_file(),
+                    f"llms.txt links missing file {target}",
+                )
 
     def test_non_compliant_doc_snippets_fail_with_expected_reasons(self) -> None:
         for snippet in self.fixture_data["doc_snippets"]["non_compliant"]:

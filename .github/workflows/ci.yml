@@ -29,7 +29,7 @@ jobs:
       - name: Run tests
         run: python -m pytest tests
       - name: Check inoculation docs (strict)
-        run: python scripts/check_prompt_injection_inoculation.py --docs docs/prompt-injection-inoculation.md AGENTS.md --strict --format text
+        run: python scripts/check_prompt_injection_inoculation.py --docs docs/prompt-injection-inoculation.md AGENTS.md llms.txt --strict --format text
       - name: Check glossary terms on the passing fixture (strict)
         run: |
           python - <<'PY'
