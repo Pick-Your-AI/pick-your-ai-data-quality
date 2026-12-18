@@ -1,8 +1,9 @@
 {
+ "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
  "evidence": {
   "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
   "inputs": {
-   "description": "Data quality for the Pick Your AI catalog: record verification, machine-readable compatibility rules, coverage of every component type, and measurements linked to catalog items.",
+   "description": "Validate Pick Your AI catalog records against concept glossaries, unit rules, and prompt-injection checks.",
    "icon_sha256": "471a4ae611352dbb50f691d6dd1a944dccae40f2a657100d36b6a9ce5f558da6",
    "language": "Python",
    "license": "MIT",
@@ -16,18 +17,14 @@
     "data-provenance",
     "data-quality",
     "pick-your-ai",
-    "validation"
+    "python",
+    "validation",
+    "workspace"
    ],
    "type": "workspace",
    "visibility": "public"
   },
-  "missing": [
-   "generation:docs/images/banner.png",
-   "generation:docs/images/card.svg",
-   "staged:README.md",
-   "staged:docs/images/banner.png",
-   "staged:docs/images/card.svg"
-  ],
+  "missing": [],
   "outputs": {
    "README.md": {
     "sha256": "196fb865c797a4b2d940c36ce5c6037e01a8835498535e5374364435997178f7"
@@ -43,19 +40,30 @@
   "scope": "recorded-outputs",
   "version": 1
  },
+ "fingerprint": "dacb40a85c0cb5e32483c066a47299d8945002309d5d7269743b7a1ea9627c18",
+ "inputs": {
+  "description": "Validate Pick Your AI catalog records against concept glossaries, unit rules, and prompt-injection checks.",
+  "icon_sha256": "471a4ae611352dbb50f691d6dd1a944dccae40f2a657100d36b6a9ce5f558da6",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "41fb185fd3cbef60a117c51fc066831aac82100d1c11a48adbfd418f7f82253b",
+  "owner": "Pick-Your-AI",
+  "repo": "pick-your-ai-data-quality",
+  "topics": [
+   "ai-stack",
+   "compatibility",
+   "data-catalog",
+   "data-provenance",
+   "data-quality",
+   "pick-your-ai",
+   "python",
+   "validation",
+   "workspace"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
  "outputs": {
-  "README.md": {
-   "bytes": 6758,
-   "fingerprint": "6118f2acabbf618d71a1e8c9bacfd588557ab0d6befdd299a7c55364c6857363",
-   "repository_id": 1481588537,
-   "sha256": "196fb865c797a4b2d940c36ce5c6037e01a8835498535e5374364435997178f7",
-   "staged_description": {
-    "live_description_sha256": "609b1c71cce38ffb7817efd0a8ca44e541ae599fec5a1778a64614b6a322c2c9",
-    "sha256": "ea78c10827a7ebb42b5475cc2c6b0e7e788d36110eebf42536a53dda5d8e84e8",
-    "text": "Validate Pick Your AI catalog records against concept glossaries, unit rules, and prompt-injection checks."
-   },
-   "tagline_sha256": "a7c3fbc8fed9283fe408638b6e41b10f19ae35e4e16de1e1006853cc8c2b75e7"
-  },
   "banner.png": {
    "bytes": 87835,
    "chips": [
@@ -93,7 +101,7 @@
      "text": "Python"
     }
    ],
-   "fingerprint": "43d60388d044b865933b829df82af46a4dd9e73aa3f168e2f1dad7ccdf5ad169",
+   "fingerprint": "dacb40a85c0cb5e32483c066a47299d8945002309d5d7269743b7a1ea9627c18",
    "icon_source": "repo",
    "px": [
     2560,
@@ -101,30 +109,20 @@
    ],
    "repository_id": 1481588537,
    "scale": 2,
-   "sha256": "5ab3733a3a39b20f3ba615c2b4ef6df402a38303ef2c425fa636fb29e0624f9d",
-   "staged_description": {
-    "live_description_sha256": "609b1c71cce38ffb7817efd0a8ca44e541ae599fec5a1778a64614b6a322c2c9",
-    "sha256": "ea78c10827a7ebb42b5475cc2c6b0e7e788d36110eebf42536a53dda5d8e84e8",
-    "text": "Validate Pick Your AI catalog records against concept glossaries, unit rules, and prompt-injection checks."
-   }
+   "sha256": "5ab3733a3a39b20f3ba615c2b4ef6df402a38303ef2c425fa636fb29e0624f9d"
   },
   "card.svg": {
    "bytes": 26443,
-   "fingerprint": "43d60388d044b865933b829df82af46a4dd9e73aa3f168e2f1dad7ccdf5ad169",
+   "fingerprint": "dacb40a85c0cb5e32483c066a47299d8945002309d5d7269743b7a1ea9627c18",
    "repository_id": 1481588537,
-   "sha256": "f1b87064a7280228b7cbb58d6cfab60f9c2dab1ce8ebd653f679795b92142424",
-   "staged_description": {
-    "live_description_sha256": "609b1c71cce38ffb7817efd0a8ca44e541ae599fec5a1778a64614b6a322c2c9",
-    "sha256": "ea78c10827a7ebb42b5475cc2c6b0e7e788d36110eebf42536a53dda5d8e84e8",
-    "text": "Validate Pick Your AI catalog records against concept glossaries, unit rules, and prompt-injection checks."
-   }
+   "sha256": "f1b87064a7280228b7cbb58d6cfab60f9c2dab1ce8ebd653f679795b92142424"
   }
  },
  "provenance": {
-  "fingerprint": "6118f2acabbf618d71a1e8c9bacfd588557ab0d6befdd299a7c55364c6857363",
-  "first_run_at": "2026-12-18T02:10:34Z",
-  "last_changed_at": "2026-12-18T02:10:34Z",
-  "last_run_at": "2026-12-18T02:10:34Z",
+  "fingerprint": "dacb40a85c0cb5e32483c066a47299d8945002309d5d7269743b7a1ea9627c18",
+  "first_run_at": "2026-12-18T20:19:58Z",
+  "last_changed_at": "2026-12-18T20:19:58Z",
+  "last_run_at": "2026-12-18T20:19:58Z",
   "publisher": "CompleteTech LLC",
   "run_count": 1,
   "skill": "github-showcase-skill",
