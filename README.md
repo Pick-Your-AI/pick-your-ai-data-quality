@@ -14,7 +14,7 @@ Keeping the Pick Your AI catalog trustworthy: second-person verification of reco
 
 Tracked in internal-discussion:
 
-- #49 Link benchmark measurements to catalog items
+- #49 Link benchmark measurements to catalog items: draft importer and data in [`measurements/`](measurements/README.md)
 - #50 Turn the prose compatibility rules into machine-readable rules
 - #51 Fill the 10 component kinds that have no data
 - #52 Verify the 124 catalog records
