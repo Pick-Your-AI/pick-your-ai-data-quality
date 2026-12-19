@@ -1,6 +1,6 @@
 # Pick Your AI: Data Quality
 
-Keeping the Pick Your AI catalog trustworthy: second-person verification of records, compatibility rules written as data, coverage of every component type, and benchmark measurements tied to the hardware, model and engine they measured.
+Keeping the Pick Your AI catalog trustworthy: [second-person verification of records](record-audit/README.md), compatibility rules written as data, coverage of every component type, and benchmark measurements tied to the hardware, model and engine they measured.
 
 **Lead maintainer:** zwright (@zwright8)
 **Team:** casualsmoker (@Mattycodes69), CompleteTech (@CompleteDotTech)

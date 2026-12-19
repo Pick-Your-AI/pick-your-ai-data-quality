@@ -1,0 +1,74 @@
+{
+  "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "proposals_tree": "8896b2d99db40c82caa8e37ed6c2f9c1bc0715d1",
+  "records": 124,
+  "expected_count": 124,
+  "unique_ids": 124,
+  "schema_v1": {
+    "pass": 124
+  },
+  "kinds": {
+    "accelerator": 16,
+    "agent_framework": 10,
+    "compute_profile": 2,
+    "context_policy": 2,
+    "cost_policy": 1,
+    "embedding_model": 2,
+    "evaluation_suite": 33,
+    "hosting_platform": 5,
+    "inference_engine": 3,
+    "integration": 2,
+    "mcp_server": 9,
+    "memory_store": 6,
+    "model": 2,
+    "model_provider": 8,
+    "monitoring_stack": 1,
+    "storage": 7,
+    "tool": 8,
+    "training_framework": 4,
+    "vector_database": 3
+  },
+  "id_styles": {
+    "<kind>.<slug>": 38,
+    "<slug>": 31,
+    "cat.<kind>.<slug>": 18,
+    "evaluation-<slug>": 33,
+    "inference-<slug>": 3,
+    "monitoring-<slug>": 1
+  },
+  "provenance_entries": 407,
+  "verification_status_values": {
+    "unverified=1": 15,
+    "unverified=3": 33,
+    "unverified=4": 29,
+    "unverified=5": 13,
+    "unverified=2": 25,
+    "unverified=7": 3,
+    "unverified=6": 4,
+    "unverified=8": 1,
+    "unverified=9": 1
+  },
+  "exceptions_by_severity": {
+    "blocker": 2,
+    "fix": 124,
+    "review": 181,
+    "info": 0
+  },
+  "exceptions_by_code": {
+    "DUP-NAME": 6,
+    "ID-CONVENTION": 1,
+    "NO-DESCRIPTION": 12,
+    "NO-RESEARCH-REF": 7,
+    "PIN-UNAVAILABLE": 14,
+    "SINGLE-SOURCE": 15,
+    "SRC-MOVING": 85,
+    "SRC-SELF": 2,
+    "SRC-UNREACHABLE": 2,
+    "UNVERIFIED": 124,
+    "VERSION-UNANCHORED": 39
+  },
+  "records_with_blockers": 1,
+  "records_with_fixes": 44,
+  "online_checks": "merged",
+  "human_verification_attested": false
+}
