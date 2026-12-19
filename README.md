@@ -7,7 +7,7 @@ Keeping the Pick Your AI catalog trustworthy: second-person verification of reco
 
 ## Scope
 
-- **Here:** verification status and review records, machine-readable compatibility rules converted from the research prose, coverage tracking for all 29 component types, and the measurement-to-catalog links.
+- **Here:** verification status and review records, [machine-readable compatibility rules](compatibility-rules/README.md) converted from the research prose, coverage tracking for all 29 component types, and the measurement-to-catalog links.
 - **Not here:** the contract itself ([pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research) `contracts/v1`, changes via research #40), the database design ([pick-your-ai-schema](https://github.com/Pick-Your-AI/pick-your-ai-schema)), hardware records ([pick-your-ai-hardware](https://github.com/Pick-Your-AI/pick-your-ai-hardware)), and automated pipeline validation ([pick-your-ai-catalog-pipeline](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline)).
 
 ## Open work

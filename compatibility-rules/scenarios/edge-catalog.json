@@ -1,0 +1,384 @@
+{
+  "note": "SYNTHETIC fixtures only. They are added to the pinned real records solely for edge-case scenarios and never appear in real-record results.",
+  "items": [
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.model.weights-90gb",
+      "kind": "model",
+      "tier": "T1",
+      "name": "SYNTHETIC self-hostable safetensors model, 90 GB resident weights",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "provider_ref": "cat.model_provider.qwen",
+        "model_type": "generative",
+        "modalities_in": [
+          "text"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "context_window_tokens": 32768,
+        "max_output_tokens": 8192,
+        "access_modes": [
+          "weights"
+        ],
+        "model_formats": [
+          "safetensors"
+        ],
+        "supported_precisions": [
+          "bf16"
+        ],
+        "min_weights_vram_gb": 90
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.model_provider.fine-tunable",
+      "kind": "model_provider",
+      "tier": "T1",
+      "name": "SYNTHETIC provider that supports fine-tuning",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "supports_fine_tuning": true
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.model.fine-tunable",
+      "kind": "model",
+      "tier": "T1",
+      "name": "SYNTHETIC API model that supports fine-tuning",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "provider_ref": "synthetic.model_provider.fine-tunable",
+        "model_type": "generative",
+        "modalities_in": [
+          "text"
+        ],
+        "modalities_out": [
+          "text"
+        ],
+        "context_window_tokens": 128000,
+        "max_output_tokens": 16000,
+        "supports_fine_tuning": true,
+        "access_modes": [
+          "api"
+        ],
+        "model_formats": [
+          "api_only"
+        ]
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.context_policy.reject-only",
+      "kind": "context_policy",
+      "tier": "T1",
+      "name": "SYNTHETIC context policy supporting only reject",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "supported_truncation": [
+          "reject"
+        ]
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.hosting.no-private-network",
+      "kind": "hosting_platform",
+      "tier": "T2",
+      "name": "SYNTHETIC host without private networking",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "hosting_type": "cloud",
+        "regions": [
+          "synthetic-region-1"
+        ],
+        "supports_private_networking": false
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.engine.no-tool-calling",
+      "kind": "inference_engine",
+      "tier": "T2",
+      "name": "SYNTHETIC engine with explicit no tool calling",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "backends": [
+          "cuda"
+        ],
+        "model_formats": [
+          "safetensors"
+        ],
+        "supported_precisions": [
+          "bf16"
+        ],
+        "supports_tool_calling": false
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.fine_tuned_model.adapter-other-base",
+      "kind": "fine_tuned_model",
+      "tier": "T5",
+      "name": "SYNTHETIC unmerged adapter for a different base",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "base_model_ref": "synthetic.model.other-base",
+        "training_framework_ref": "cat.training_framework.peft",
+        "training_dataset_ref": "synthetic.training_dataset.none",
+        "artifact_format": "safetensors",
+        "adapter_only": true
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.fine_tuned_model.merged",
+      "kind": "fine_tuned_model",
+      "tier": "T5",
+      "name": "SYNTHETIC merged checkpoint",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "base_model_ref": "synthetic.model.weights-90gb",
+        "training_framework_ref": "cat.training_framework.peft",
+        "training_dataset_ref": "synthetic.training_dataset.none",
+        "artifact_format": "safetensors",
+        "adapter_only": false
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.fine_tuned_model.unmarked",
+      "kind": "fine_tuned_model",
+      "tier": "T5",
+      "name": "SYNTHETIC artifact without adapter_only",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "base_model_ref": "synthetic.model.weights-90gb",
+        "training_framework_ref": "cat.training_framework.peft",
+        "training_dataset_ref": "synthetic.training_dataset.none",
+        "artifact_format": "safetensors"
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.knowledge_base.acl",
+      "kind": "knowledge_base",
+      "tier": "T3",
+      "name": "SYNTHETIC ACL-bearing knowledge base",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "data_source_refs": [
+          "synthetic.data_source.none"
+        ],
+        "supports_acl": true
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.knowledge_base.public",
+      "kind": "knowledge_base",
+      "tier": "T3",
+      "name": "SYNTHETIC public knowledge base",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "data_source_refs": [
+          "synthetic.data_source.none"
+        ],
+        "supports_acl": false
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.rag.hybrid-no-rerank",
+      "kind": "rag_pipeline",
+      "tier": "T3",
+      "name": "SYNTHETIC hybrid pipeline without rerank support",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "retrieval_mode": "hybrid",
+        "supports_rerank": false
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.rag.keyword",
+      "kind": "rag_pipeline",
+      "tier": "T3",
+      "name": "SYNTHETIC keyword pipeline",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "retrieval_mode": "keyword"
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "synthetic.vector_database.no-hybrid",
+      "kind": "vector_database",
+      "tier": "T3",
+      "name": "SYNTHETIC vector database without hybrid search",
+      "version": "synthetic-1",
+      "status": "preview",
+      "billing_class": "unknown",
+      "description": "Synthetic edge-case fixture for compatibility-rules tests only. Not research evidence and not a catalog proposal.",
+      "spec": {
+        "supported_metrics": [
+          "dot"
+        ],
+        "supports_hybrid_search": false
+      },
+      "provenance": [
+        {
+          "checked_at": "2026-12-03T00:00:00Z",
+          "verification_status": "unverified",
+          "notes": "Synthetic test fixture; reaches rule branches no pinned real record exercises."
+        }
+      ],
+      "updated_at": "2026-12-03T00:00:00Z"
+    }
+  ]
+}
