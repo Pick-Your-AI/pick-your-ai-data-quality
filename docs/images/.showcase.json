@@ -1,0 +1,145 @@
+{
+ "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+ "evidence": {
+  "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+  "inputs": {
+   "description": "Validate Pick Your AI catalog records against concept glossaries, unit rules, and prompt-injection checks.",
+   "icon_sha256": "471a4ae611352dbb50f691d6dd1a944dccae40f2a657100d36b6a9ce5f558da6",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "41fb185fd3cbef60a117c51fc066831aac82100d1c11a48adbfd418f7f82253b",
+   "owner": "Pick-Your-AI",
+   "repo": "pick-your-ai-data-quality",
+   "topics": [
+    "ai-stack",
+    "compatibility",
+    "data-catalog",
+    "data-provenance",
+    "data-quality",
+    "pick-your-ai",
+    "python",
+    "validation",
+    "workspace"
+   ],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "196fb865c797a4b2d940c36ce5c6037e01a8835498535e5374364435997178f7"
+   },
+   "docs/images/banner.png": {
+    "sha256": "5ab3733a3a39b20f3ba615c2b4ef6df402a38303ef2c425fa636fb29e0624f9d"
+   },
+   "docs/images/card.svg": {
+    "sha256": "f1b87064a7280228b7cbb58d6cfab60f9c2dab1ce8ebd653f679795b92142424"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "dacb40a85c0cb5e32483c066a47299d8945002309d5d7269743b7a1ea9627c18",
+ "inputs": {
+  "description": "Validate Pick Your AI catalog records against concept glossaries, unit rules, and prompt-injection checks.",
+  "icon_sha256": "471a4ae611352dbb50f691d6dd1a944dccae40f2a657100d36b6a9ce5f558da6",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "41fb185fd3cbef60a117c51fc066831aac82100d1c11a48adbfd418f7f82253b",
+  "owner": "Pick-Your-AI",
+  "repo": "pick-your-ai-data-quality",
+  "topics": [
+   "ai-stack",
+   "compatibility",
+   "data-catalog",
+   "data-provenance",
+   "data-quality",
+   "pick-your-ai",
+   "python",
+   "validation",
+   "workspace"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 87835,
+   "chips": [
+    {
+     "box": [
+      520,
+      238.6,
+      137.7,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Fail-Closed"
+    },
+    {
+     "box": [
+      669.7,
+      238.6,
+      84.4,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Stdlib"
+    },
+    {
+     "box": [
+      766.0,
+      238.6,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Python"
+    }
+   ],
+   "fingerprint": "dacb40a85c0cb5e32483c066a47299d8945002309d5d7269743b7a1ea9627c18",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1481588537,
+   "scale": 2,
+   "sha256": "5ab3733a3a39b20f3ba615c2b4ef6df402a38303ef2c425fa636fb29e0624f9d"
+  },
+  "card.svg": {
+   "bytes": 26443,
+   "fingerprint": "dacb40a85c0cb5e32483c066a47299d8945002309d5d7269743b7a1ea9627c18",
+   "repository_id": 1481588537,
+   "sha256": "f1b87064a7280228b7cbb58d6cfab60f9c2dab1ce8ebd653f679795b92142424"
+  }
+ },
+ "provenance": {
+  "fingerprint": "dacb40a85c0cb5e32483c066a47299d8945002309d5d7269743b7a1ea9627c18",
+  "first_run_at": "2026-12-18T20:19:58Z",
+  "last_changed_at": "2026-12-18T20:19:58Z",
+  "last_run_at": "2026-12-18T20:19:58Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Pick-Your-AI/pick-your-ai-data-quality",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
