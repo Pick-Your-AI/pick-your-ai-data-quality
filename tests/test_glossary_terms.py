@@ -802,6 +802,25 @@ class GlossaryChecksTestCase(unittest.TestCase):
             with self.assertRaises(cgt.GlossaryValidationError):
                 cgt.build_glossary_index({"concepts": concepts})
 
+    def test_cli_rejects_repeated_json_keys_before_values_are_overwritten(self) -> None:
+        records = (
+            '{"fields":[{"field":"memory_gb","concept_id":"term.memory.device_vram_gb",'
+            '"unit":"GiB","unit":"GB"}]}'
+        )
+        glossary = r'{"concepts": [], "\u0063oncepts": [{"id": "term.test"}]}'
+        for filename, key, inputs in (
+            ("records.json", "unit", {"raw_records": records}),
+            ("glossary.json", "concepts", {"raw_glossary": glossary}),
+        ):
+            for mode in ("draft", "strict"):
+                with self.subTest(filename=filename, mode=mode):
+                    result = self._run_cli(self.glossary, {}, mode=mode, **inputs)
+                    self.assertEqual(result.returncode, 1, msg=result.stderr)
+                    error = json.loads(result.stdout)["errors"][0]
+                    self.assertEqual(error["check"], "input_validation")
+                    self.assertIn(f"duplicate JSON key {key!r}", error["message"])
+                    self.assertIn(filename, error["message"])
+
     def test_cli_exit_codes_and_invalid_json_fail_closed(self) -> None:
         res_pass = self._run_cli(self.glossary, self.cases["pass"], mode="strict")
         self.assertEqual(res_pass.returncode, 0, msg=res_pass.stderr)
