@@ -278,6 +278,45 @@ class TestPromptInjectionInoculation(unittest.TestCase):
                 rc_doc_fail = scanner.main(["--docs", str(bad_doc), "--strict"])
             self.assertEqual(rc_doc_fail, 1)
 
+    def test_docs_directory_checks_text_documents_without_reading_assets(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            nested = root / "nested"
+            nested.mkdir()
+            (nested / "banner.png").write_bytes(b"\x89PNG\r\n")
+            (root / "manifest.json").write_text("{}", encoding="utf-8")
+            guide = nested / "AGENTS.MD"
+            snippet = self.fixture_data["doc_snippets"]["compliant"][0]["text"]
+            guide.write_text(snippet, encoding="utf-8")
+            notes = root / "llms.txt"
+            notes.write_text("Missing guidance", encoding="utf-8")
+
+            for flags, expected in [([], 0), (["--strict"], 1)]:
+                with self.subTest(flags=flags):
+                    with contextlib.redirect_stdout(io.StringIO()) as out:
+                        rc = scanner.main(["--docs", str(root), *flags])
+                    self.assertEqual(rc, expected)
+                    docs = json.loads(out.getvalue())["docs"]
+                    self.assertEqual(
+                        {doc["source"]: doc["compliant"] for doc in docs},
+                        {str(guide): True, str(notes): False},
+                    )
+
+    def test_docs_directory_without_matching_files_is_an_input_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            (Path(tmpdir) / "manifest.json").write_text("{}", encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(scanner.main(["--docs", tmpdir, "--strict"]), 2)
+            self.assertIn(tmpdir, json.loads(err.getvalue())["error"])
+
+    def test_explicit_doc_excerpt_needs_no_extension(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            excerpt = Path(tmpdir) / "excerpt"
+            excerpt.write_text("Missing guidance", encoding="utf-8")
+            docs, _ = scanner.run_checks(doc_paths=[str(excerpt)])
+            self.assertEqual([doc.source for doc in docs], [str(excerpt)])
+            self.assertFalse(docs[0].compliant)
+
     def test_cli_missing_path_returns_exit_two(self) -> None:
         stderr_buf = io.StringIO()
         with contextlib.redirect_stderr(stderr_buf):

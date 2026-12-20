@@ -548,16 +548,19 @@ def check_doc_file(path: Path) -> DocCheckResult:
     return check_inoculation_doc(content, source=str(path))
 
 
-def _expand_paths(raw_paths: Sequence[str], suffix: str | None = None) -> list[Path]:
+def _expand_paths(raw_paths: Sequence[str], *, for_docs: bool) -> list[Path]:
+    suffixes = (".md", ".markdown", ".txt") if for_docs else (".json",)
     expanded: list[Path] = []
     for raw in raw_paths:
         path = Path(raw)
         if not path.exists():
             raise FileNotFoundError(f"Path does not exist: {raw}")
         if path.is_dir():
-            candidates = sorted(p for p in path.rglob("*") if p.is_file())
-            if suffix is not None:
-                candidates = [p for p in candidates if p.suffix.lower() == suffix]
+            candidates = sorted(
+                p for p in path.rglob("*") if p.suffix.lower() in suffixes and p.is_file()
+            )
+            if for_docs and not candidates:
+                raise FileNotFoundError(f"No Markdown or text documents found in: {raw}")
             expanded.extend(candidates)
         else:
             expanded.append(path)
@@ -570,9 +573,9 @@ def run_checks(
     record_paths: Sequence[str] = (),
 ) -> tuple[list[DocCheckResult], list[InjectionFinding]]:
     """Run doc inoculation checks and/or JSON record scans across given paths."""
-    doc_results = [check_doc_file(p) for p in _expand_paths(doc_paths)]
+    doc_results = [check_doc_file(p) for p in _expand_paths(doc_paths, for_docs=True)]
     findings: list[InjectionFinding] = []
-    for rec_path in _expand_paths(record_paths, suffix=".json"):
+    for rec_path in _expand_paths(record_paths, for_docs=False):
         findings.extend(scan_records_file(rec_path))
     findings.sort(key=lambda f: (f.source, f.field_path, f.category, f.pattern_name))
     return doc_results, findings
@@ -620,7 +623,10 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="+",
         default=[],
         metavar="PATH",
-        help="Inoculation doc files (llms.txt, AGENTS.md, SKILL.md, *.md) to validate.",
+        help=(
+            "Validate files such as llms.txt, AGENTS.md or SKILL.md. Directories "
+            "are searched recursively for .md, .markdown and .txt files (exit 2 if none)."
+        ),
     )
     parser.add_argument(
         "--records",
