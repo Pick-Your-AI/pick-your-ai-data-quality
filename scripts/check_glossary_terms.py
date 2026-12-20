@@ -63,12 +63,20 @@ class GlossaryIndex:
 
 def load_json_file(path: Path) -> Any:
     """Read and parse a UTF-8 JSON file, failing closed on I/O or syntax errors."""
+    def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise GlossaryValidationError(f"duplicate JSON key {key!r} in {path}")
+            result[key] = value
+        return result
+
     try:
         raw = path.read_text(encoding="utf-8")
     except OSError as exc:
         raise GlossaryValidationError(f"cannot read file {path}: {exc}") from exc
     try:
-        return json.loads(raw)
+        return json.loads(raw, object_pairs_hook=unique_object)
     except json.JSONDecodeError as exc:
         raise GlossaryValidationError(f"invalid JSON in {path}: {exc}") from exc
 
