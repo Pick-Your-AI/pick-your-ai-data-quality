@@ -1,0 +1,10 @@
+{
+  "author": "author",
+  "eligible_humans": ["author", "one", "two", "three"],
+  "events": [
+    {"type": "head", "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    {"type": "created", "id": "1", "login": "one", "body": "/tribunal ai=partial read=yes"},
+    {"type": "created", "id": "2", "login": "two", "body": "/tribunal ai=no read=yes"},
+    {"type": "created", "id": "3", "login": "three", "body": "/tribunal ai=partial read=yes"}
+  ]
+}
