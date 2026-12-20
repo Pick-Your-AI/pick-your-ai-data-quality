@@ -35,6 +35,7 @@ UNIT_ALIASES: dict[str, str] = {
 }
 
 FIELD_NAME_KEYS = ("field", "pointer", "path", "name")
+RULESET_NAME_KEYS = FIELD_NAME_KEYS + ("metric",)
 EXACT_LABEL_KEYS = ("label", "raw_label", "display_label", "term_label", "labels")
 FREE_TEXT_LABEL_KEYS = ("free_text", "free_text_label", "free_text_labels")
 
@@ -353,6 +354,7 @@ def _check_ambiguous_entry(
     bound_concept_ids: tuple[str, ...],
     index: GlossaryIndex,
     patterns: list[tuple[str, re.Pattern[str], tuple[str, ...]]],
+    name_keys: tuple[str, ...] = FIELD_NAME_KEYS,
 ) -> list[dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
@@ -382,7 +384,7 @@ def _check_ambiguous_entry(
             )
         )
 
-    for key in FIELD_NAME_KEYS:
+    for key in name_keys:
         val = entry.get(key)
         if isinstance(val, str) and val.strip():
             norm = normalize_label(val)
@@ -715,7 +717,7 @@ def check_records(
             explicit_cid = None
         elif isinstance(item, dict):
             pointer_val = None
-            for key in FIELD_NAME_KEYS + ("metric",):
+            for key in RULESET_NAME_KEYS:
                 candidate = item.get(key)
                 if isinstance(candidate, str) and candidate.strip():
                     pointer_val = candidate.strip()
@@ -753,6 +755,7 @@ def check_records(
             entry_dict,
             location=location,
             field_name=pointer,
+            name_keys=RULESET_NAME_KEYS,
             bound_concept_ids=resolved_cids,
             index=index,
             patterns=patterns,

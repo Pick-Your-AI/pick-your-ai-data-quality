@@ -191,6 +191,34 @@ class GlossaryChecksTestCase(unittest.TestCase):
         self.assertEqual(bad_report["checks"]["ambiguous_labels"]["error_count"], 1)
         self.assertEqual(bad_report["errors"][0]["surface"], "field_name")
 
+    def test_ambiguous_metric_name_requires_a_matching_concept(self) -> None:
+        entries = [
+            {
+                "metric": "context",
+                "concept_id": "term.memory.device_vram_gb",
+                "unit": "GB",
+                "value": 24,
+            },
+            {
+                "metric": "context",
+                "concept_id": "term.context.window_tokens",
+                "unit": "tokens",
+                "value": 8192,
+            },
+        ]
+        for key in ("metrics", "ruleset_pointers"):
+            for mode in ("draft", "strict"):
+                with self.subTest(key=key, mode=mode):
+                    report = cgt.check_records(self.glossary, {key: entries}, mode=mode)
+                    self.assertEqual(report["error_count"], 1, msg=report)
+                    error = report["errors"][0]
+                    self.assertEqual(error["check"], "ambiguous_label")
+                    self.assertEqual(error["location"], f"{key}[0]")
+                    self.assertEqual(
+                        error["candidate_concepts"],
+                        ["term.context.requested_tokens", "term.context.window_tokens"],
+                    )
+
     def test_bound_ambiguous_value_passes_strict_and_misbound_fails(self) -> None:
         bound_ok = {
             "fields": [
