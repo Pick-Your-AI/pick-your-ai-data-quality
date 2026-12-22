@@ -3,7 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_coverage import build, item, row, run
+try:
+    from tests.test_kind_coverage import build, item, row, run
+except ModuleNotFoundError:
+    from test_kind_coverage import build, item, row, run
 
 
 class ReferenceTargetTest(unittest.TestCase):

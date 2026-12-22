@@ -19,16 +19,16 @@ A file under `catalog/proposals/` that has a fixture ID, a `FICTIONAL` name, a r
 
 ```bash
 # Working tree of a research checkout
-python component-coverage/coverage.py ../pick-your-ai-research --focus
+python component-coverage/kind_coverage.py ../pick-your-ai-research --focus
 # Any commit, read with git show (no checkout needed)
-python component-coverage/coverage.py ../pick-your-ai-research --ref origin/main
+python component-coverage/kind_coverage.py ../pick-your-ai-research --ref origin/main
 # Also validate against the frozen v1 schema (needs research's requirements-research.txt)
-python component-coverage/coverage.py ../pick-your-ai-research --schema --format json
+python component-coverage/kind_coverage.py ../pick-your-ai-research --schema --format json
 # Tests (standard library only)
-python -m unittest discover -s component-coverage/tests -v
+python -m unittest discover -s tests -p "test_kind_coverage*.py" -v
 ```
 
-Exit status is 1 for unresolved or wrong-kind references, synthetic markers in proposals, duplicate keys or IDs, schema errors (with `--schema`), and kinds with zero real records that have no documented gap with `allows_zero`. With `--strict` it also fails on any kind below target, including documented gaps. `targets.json` sets the minimum (3 by default, 1 for the single-cardinality policy kinds), the ten focus kinds, and the documented gaps.
+Exit status is 1 for unresolved or wrong-kind references, synthetic markers in proposals, duplicate keys or IDs, schema errors (with `--schema`), and kinds with zero real records that have no documented gap with `allows_zero` (and exit status 2 if `--schema` is requested without `jsonschema` installed). With `--strict` it also fails on any kind below target, including documented gaps. `targets.json` sets the minimum (3 by default, 1 for the single-cardinality policy kinds), the ten focus kinds, and the documented gaps.
 
 The reference map mirrors the research intake validator (`scripts/validate_research.py`). The check does not fetch sources, judge evidence or rights, or establish freshness.
 

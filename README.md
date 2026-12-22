@@ -99,7 +99,7 @@ Implements the shared inoculation policy and recursive JSON scanner documented i
 | --- | --- |
 | `scripts/check_glossary_terms.py` | Fail-closed glossary coverage, ambiguity, unit, upper-ontology, duplicate-key, and deprecation checker |
 | `scripts/check_prompt_injection_inoculation.py` | Advisory / `--strict` inoculation doc validator and recursive JSON injection scanner |
-| [`component-coverage/`](component-coverage/) | Component-kind coverage checker (`coverage.py`), targets, and snapshot (`#51`) |
+| [`component-coverage/`](component-coverage/) | Component-kind coverage checker (`kind_coverage.py`), targets, and snapshot (`#51`) |
 | `docs/glossary-checks.md` | Specification for glossary compliance Checks 1–4 (`#7`) |
 | `docs/prompt-injection-inoculation.md` | Shared untrusted-data inoculation block, scanner CLI guide, agent entry points, and fixture candidates (`#9`) |
 | `tests/` | Unit tests (`test_glossary_terms.py`, `test_prompt_injection_inoculation.py`) and synthetic fixtures (`tests/fixtures/`) |

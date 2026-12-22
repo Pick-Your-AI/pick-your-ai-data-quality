@@ -1,5 +1,6 @@
-"""Tests for coverage.py. All trees built here are synthetic test fixtures, not research evidence."""
+"""Tests for kind_coverage.py. All trees built here are synthetic test fixtures, not research evidence."""
 import contextlib
+import importlib.util
 import io
 import json
 import subprocess
@@ -7,9 +8,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import coverage  # noqa: E402
+REPO_ROOT = Path(__file__).resolve().parents[1]
+_SPEC = importlib.util.spec_from_file_location('kind_coverage', REPO_ROOT / 'component-coverage' / 'kind_coverage.py')
+assert _SPEC is not None and _SPEC.loader is not None
+kind_coverage = importlib.util.module_from_spec(_SPEC)
+sys.modules['kind_coverage'] = kind_coverage
+_SPEC.loader.exec_module(kind_coverage)
 
 KINDS = {'data_source': 'T3', 'knowledge_base': 'T3', 'fine_tuned_model': 'T5', 'model': 'T1'}
 TARGETS = {'default_minimum': 1, 'documented_gaps': {
@@ -29,8 +35,8 @@ def build(root, proposals, samples=()):
     (root / 'contracts/v1/schemas').mkdir(parents=True)
     (root / 'contracts/v1/examples').mkdir(parents=True)
     registry = {'kinds': {k: {'tier': t} for k, t in KINDS.items()}}
-    (root / coverage.REGISTRY).write_text(json.dumps(registry))
-    (root / coverage.SAMPLES).write_text(json.dumps({'items': list(samples)}))
+    (root / kind_coverage.REGISTRY).write_text(json.dumps(registry))
+    (root / kind_coverage.SAMPLES).write_text(json.dumps({'items': list(samples)}))
     for name, payload in proposals.items():
         text = payload if isinstance(payload, str) else json.dumps(payload)
         (root / 'catalog/proposals' / name).write_text(text)
@@ -41,7 +47,7 @@ def run(root, *extra):
     targets = Path(root) / 'targets.json'
     targets.write_text(json.dumps(TARGETS))
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-        code = coverage.main([str(root), '--targets', str(targets), '--format', 'json', *extra])
+        code = kind_coverage.main([str(root), '--targets', str(targets), '--format', 'json', *extra])
     return code, json.loads(out.getvalue()), err.getvalue()
 
 
@@ -135,6 +141,58 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(code, 0, err)
         self.assertEqual(report['source'], sha)
         self.assertEqual(row(report, 'data_source')['real'], 1)
+
+    def test_malformed_proposals_report_errors_without_crashing(self):
+        self.normal_tree(**{
+            'no_id.json': {'kind': 'data_source', 'name': 'Missing ID'},
+            'empty_id.json': {'id': '   ', 'kind': 'data_source'},
+            'bad_kind.json': {'id': 'cat.data_source.bad_kind', 'kind': ['data_source']},
+            'bad_spec.json': item('knowledge_base', 'cat.knowledge_base.bad_spec', spec=['not-an-object']),
+            'bad_prov.json': {**item('data_source', 'cat.data_source.bad_prov'), 'provenance': 'not-a-list'},
+            'bad_uri.json': {**item('data_source', 'cat.data_source.bad_uri'),
+                             'provenance': [{'source_uri': 123}]},
+        })
+        code, report, _ = run(self.root)
+        self.assertEqual(code, 1)
+        self.assertTrue(any('no_id.json' in e for e in report['errors']))
+        self.assertTrue(any('empty_id.json' in e for e in report['errors']))
+        self.assertTrue(any('bad_kind.json' in e for e in report['errors']))
+        self.assertTrue(any('bad_spec.json' in e and 'spec must be an object' in e for e in report['errors']))
+        synthetic_ids = {s['id']: s['reasons'] for s in report['synthetic_in_proposals']}
+        self.assertIn('cat.data_source.bad_prov', synthetic_ids)
+        self.assertIn('cat.data_source.bad_uri', synthetic_ids)
+        self.assertEqual(row(report, 'data_source')['real'], 1)
+
+    def test_non_string_reference_is_reported_as_unresolved(self):
+        self.normal_tree(**{
+            'kb_obj_ref.json': item(
+                'knowledge_base',
+                'cat.knowledge_base.obj_ref',
+                {'data_source_refs': [{'id': 'cat.data_source.a'}]},
+            ),
+        })
+        code, report, err = run(self.root)
+        self.assertEqual(code, 1)
+        self.assertEqual(report['unresolved_references'], [{
+            'path': 'catalog/proposals/kb_obj_ref.json',
+            'field': 'data_source_refs',
+            'ref': {'id': 'cat.data_source.a'},
+            'expected_kind': 'data_source',
+            'found_kind': None,
+        }])
+        self.assertIn("unresolved data_source_refs {'id': 'cat.data_source.a'}", err)
+
+    def test_schema_without_jsonschema_exits_two(self):
+        self.normal_tree()
+        targets = Path(self.root) / 'targets.json'
+        targets.write_text(json.dumps(TARGETS))
+        out, err = io.StringIO(), io.StringIO()
+        with patch.dict(sys.modules, {'jsonschema': None}):
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = kind_coverage.main([str(self.root), '--targets', str(targets), '--schema'])
+        self.assertEqual(code, 2)
+        self.assertEqual(out.getvalue(), '')
+        self.assertIn('--schema requires jsonschema', err.getvalue())
 
 
 if __name__ == '__main__':

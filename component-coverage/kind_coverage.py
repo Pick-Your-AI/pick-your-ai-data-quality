@@ -102,12 +102,16 @@ def synthetic_markers(item):
         reasons.append('fixture ID')
     if 'FICTIONAL' in str(item.get('name', '')):
         reasons.append('FICTIONAL name')
-    provenance = item.get('provenance') or []
-    if not any(p.get('source_uri') for p in provenance if isinstance(p, dict)):
+    raw_provenance = item.get('provenance')
+    provenance = raw_provenance if isinstance(raw_provenance, list) else []
+    if not any(isinstance(p, dict) and isinstance(p.get('source_uri'), str) and p.get('source_uri') for p in provenance):
         reasons.append('no public source_uri')
     for entry in provenance:
         uri = entry.get('source_uri') if isinstance(entry, dict) else None
         if not uri:
+            continue
+        if not isinstance(uri, str):
+            reasons.append(f'non-string source_uri {uri!r}')
             continue
         parts = urlsplit(uri)
         host = (parts.hostname or '').lower()
@@ -136,8 +140,14 @@ def analyse(tree, targets, schema=False):
         except ValueError as exc:
             errors.append(f'{path}: {exc}')
             continue
-        if not isinstance(item, dict) or 'kind' not in item:
-            errors.append(f'{path}: not a CatalogItem')
+        if (
+            not isinstance(item, dict)
+            or not isinstance(item.get('id'), str)
+            or not item['id'].strip()
+            or not isinstance(item.get('kind'), str)
+            or not item['kind'].strip()
+        ):
+            errors.append(f'{path}: not a CatalogItem (requires non-empty string id and kind)')
             continue
         proposals.append((path, item))
 
@@ -167,12 +177,16 @@ def analyse(tree, targets, schema=False):
     synthetic_ids = {s['id'] for s in synthetic}
     unresolved = []
     for path, item in proposals:
-        spec = item.get('spec') or {}
+        raw_spec = item.get('spec')
+        if raw_spec is not None and not isinstance(raw_spec, dict):
+            errors.append(f'{path}: spec must be an object')
+            continue
+        spec = raw_spec or {}
         for (kind, field), target in REFERENCES.items():
             if item['kind'] != kind:
                 continue
             for ref in ref_values(spec, field):
-                hit = None if ref in synthetic_ids else by_id.get(ref)
+                hit = None if (not isinstance(ref, str) or ref in synthetic_ids) else by_id.get(ref)
                 if hit is None or hit['kind'] != target:
                     unresolved.append({'path': path, 'field': field, 'ref': ref, 'expected_kind': target,
                                        'found_kind': hit['kind'] if hit else None})
@@ -237,7 +251,11 @@ def main(argv=None):
     ap.add_argument('--strict', action='store_true', help='fail on below-target kinds, including documented gaps')
     args = ap.parse_args(argv)
     targets = strict_json(Path(args.targets).read_text(encoding='utf-8'))
-    report = analyse(Tree(args.research, args.ref), targets, schema=args.schema)
+    try:
+        report = analyse(Tree(args.research, args.ref), targets, schema=args.schema)
+    except ImportError as exc:
+        print(f'ERROR: --schema requires jsonschema and referencing ({exc})', file=sys.stderr)
+        return 2
     focus = set(targets.get('focus', [])) if args.focus else None
     print(json.dumps(report, indent=2) if args.format == 'json' else markdown(report, focus), end='')
     bad = failures(report, args.strict)

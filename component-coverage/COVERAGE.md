@@ -1,6 +1,6 @@
 # Component coverage snapshot
 
-Generated with `python component-coverage/coverage.py <research> --ref f1e04d33e69be4b763aadea39a1bb6670a5ec098 --schema`. That commit is the proposed research branch that adds the records; on research `main` (`0160812`), seven of the ten focus kinds are `missing` and three are blocked or below target. Regenerate after the research branch merges.
+Generated with `python component-coverage/kind_coverage.py <research> --ref f1e04d33e69be4b763aadea39a1bb6670a5ec098 --schema`. That commit is the proposed research branch that adds the records; on research `main` (`0160812`), seven of the ten focus kinds are `missing` and three are blocked or below target. Regenerate after the research branch merges.
 
 Source: `f1e04d33e69be4b763aadea39a1bb6670a5ec098` · proposal files: 159
 
