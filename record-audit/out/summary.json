@@ -1,14 +1,14 @@
 {
-  "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
-  "proposals_tree": "8896b2d99db40c82caa8e37ed6c2f9c1bc0715d1",
-  "records": 124,
-  "expected_count": 124,
-  "unique_ids": 124,
+  "commit": "fe54188d3116357adff7eeba27c8319e582dd3fd",
+  "proposals_tree": "b2789190863c4bece9ac1d7bcaf73209f7be2e83",
+  "records": 126,
+  "expected_count": 126,
+  "unique_ids": 126,
   "schema_v1": {
-    "pass": 124
+    "pass": 126
   },
   "kinds": {
-    "accelerator": 16,
+    "accelerator": 18,
     "agent_framework": 10,
     "compute_profile": 2,
     "context_policy": 2,
@@ -30,28 +30,31 @@
   },
   "id_styles": {
     "<kind>.<slug>": 38,
-    "<slug>": 31,
+    "<slug>": 33,
     "cat.<kind>.<slug>": 18,
     "evaluation-<slug>": 33,
     "inference-<slug>": 3,
     "monitoring-<slug>": 1
   },
-  "provenance_entries": 407,
+  "provenance_entries": 415,
   "verification_status_values": {
-    "unverified=1": 15,
-    "unverified=3": 33,
-    "unverified=4": 29,
-    "unverified=5": 13,
-    "unverified=2": 25,
+    "unverified=1": 17,
+    "unverified=3": 30,
+    "unverified=4": 30,
+    "unverified=5": 12,
+    "unverified=2": 26,
+    "verified=3": 4,
+    "verified=2": 2,
     "unverified=7": 3,
-    "unverified=6": 4,
+    "unverified=6": 3,
     "unverified=8": 1,
-    "unverified=9": 1
+    "unverified=9": 1,
+    "verified=4": 1
   },
   "exceptions_by_severity": {
     "blocker": 2,
-    "fix": 124,
-    "review": 181,
+    "fix": 47,
+    "review": 182,
     "info": 0
   },
   "exceptions_by_code": {
@@ -61,14 +64,14 @@
     "NO-RESEARCH-REF": 7,
     "PIN-UNAVAILABLE": 14,
     "SINGLE-SOURCE": 15,
-    "SRC-MOVING": 85,
-    "SRC-SELF": 2,
+    "SRC-MOVING": 29,
+    "SRC-SELF": 4,
     "SRC-UNREACHABLE": 2,
-    "UNVERIFIED": 124,
-    "VERSION-UNANCHORED": 39
+    "UNVERIFIED": 123,
+    "VERSION-UNANCHORED": 18
   },
   "records_with_blockers": 1,
-  "records_with_fixes": 44,
+  "records_with_fixes": 31,
   "online_checks": "merged",
   "human_verification_attested": false
 }

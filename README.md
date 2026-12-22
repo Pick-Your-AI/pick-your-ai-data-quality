@@ -30,7 +30,7 @@
 
 ## About
 
-Keeping the Pick Your AI catalog trustworthy through fail-closed verification checks, concept-glossary enforcement, prompt-injection inoculation scanning, machine-readable compatibility rules, component-kind coverage tracking, and benchmark measurement links.
+Keeping the Pick Your AI catalog trustworthy through fail-closed verification checks, [second-person verification records](record-audit/README.md), concept-glossary enforcement, prompt-injection inoculation scanning, machine-readable compatibility rules, component-kind coverage tracking, and benchmark measurement links.
 
 **Lead maintainer:** `@zwright8`
 **Team:** `@Mattycodes69`, `@CompleteDotTech`

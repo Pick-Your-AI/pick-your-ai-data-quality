@@ -159,7 +159,7 @@ def id_style(ident, kind):
         return 'cat.<kind>.<slug>'
     if ident.startswith(f'{kind}.'):
         return '<kind>.<slug>'
-    head = re.split(r'[-._]', ident, 1)[0]
+    head = re.split(r'[-._]', ident, maxsplit=1)[0]
     if head in {'evaluation', 'inference', 'monitoring'}:
         return f'{head}-<slug>'
     return '<slug>'
@@ -502,8 +502,10 @@ def exceptions_markdown(exceptions, summary):
         lines.append(f'| {severity} | {code} | {len(items)} | {CODE_HELP.get(code, "")} |')
     for (severity, code), items in groups.items():
         if code == 'UNVERIFIED':
+            desc = ('Every record' if len(items) == summary['records']
+                    else f"{len(items)} of {summary['records']} records")
             lines += ['', f'## {severity} · {code} ({len(items)})', '',
-                      'Every record. See `worksheet.csv` reviewer columns.']
+                      f'{desc}. See `worksheet.csv` reviewer columns.']
             continue
         lines += ['', f'## {severity} · {code} ({len(items)})', '']
         for e in items:
@@ -522,6 +524,10 @@ def main(argv=None):
     parser.add_argument('--skip-schema', action='store_true')
     parser.add_argument('--out', type=Path, default=HERE / 'out')
     args = parser.parse_args(argv)
+
+    if args.commit != pin['commit']:
+        print(f"warning: --commit {args.commit} differs from pin.json ({pin['commit']})",
+              file=sys.stderr)
 
     schema_check = None
     if not args.skip_schema:

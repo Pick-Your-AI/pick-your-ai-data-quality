@@ -10,37 +10,35 @@ Each record is listed by its exact ID, with a reviewer worksheet for the second-
 > A record counts as verified only when two people fill in the reviewer columns
 > and a research pull request changes the record's `verification_status`.
 
-## Reconciling the count of 124
+## Reconciling the count of 126
 
 | Check | Result |
 |---|---|
-| Pinned commit | `01608126652bd67bafd61763039a2e2d9ffaf8e1` (research `main`, 2026-11-19) |
-| `catalog/proposals/*.json` at that commit | **124** files (plus `README.md`), 124 unique IDs |
-| `catalog/proposals` tree id | `8896b2d99db40c82caa8e37ed6c2f9c1bc0715d1` |
-| Same tree at the open research PR heads | #526 `2c92bee`, #532 `bb95bce`, #533 `9e5f8c1`: identical, so no PR changes a record |
-| Upstream `scripts/validate_research.py` (pinned requirements) | `Validated 124 catalog proposals and 3 pricebooks` |
-| Frozen `contracts/v1` catalog-item schema (`audit.py`) | 124 pass |
-| `verification_status` values | 407 of 407 provenance entries are `unverified` |
+| Pinned commit | `fe54188d3116357adff7eeba27c8319e582dd3fd` (research `main`, 2026-12-20) |
+| `catalog/proposals/*.json` at that commit | **126** files (plus `README.md`), 126 unique IDs |
+| `catalog/proposals` tree id | `b2789190863c4bece9ac1d7bcaf73209f7be2e83` |
+| Frozen `contracts/v1` catalog-item schema (`audit.py`) | 126 pass |
+| `verification_status` values | 395 of 415 provenance entries are `unverified`; 20 are `verified` (3 records all-verified, 4 mixed, 119 all-unverified) |
 
-The claim of 124 records matches the pinned commit exactly. `pin.json` records the pin, and `audit.py` exits with a `COUNT` blocker if the count changes.
+The claim of 126 records matches the pinned commit exactly. `pin.json` records the pin, and `audit.py` exits with a `COUNT` blocker if the count changes.
 
 ## Results at the pin
 
-Online observations are from 2026-12-04 (`out/source-checks.json`).
+Online observations are from 2026-12-22 (`out/source-checks.json`).
 
 | Severity | Code | Count | Records |
 |---|---|---:|---:|
 | blocker | SRC-UNREACHABLE (HTTP 404) | 2 | 1 (`agent_framework.strands-agents-python`) |
-| fix | SRC-MOVING: branch head, unversioned registry or `latest` locator | 85 | 31 |
-| fix | VERSION-UNANCHORED: no locator pins the record version | 39 | 39 |
+| fix | SRC-MOVING: branch head, unversioned registry or `latest` locator | 29 | 18 |
+| fix | VERSION-UNANCHORED: no locator pins the record version | 18 | 18 |
 | review | PIN-UNAVAILABLE: no conventional tag/version URL resolved | 14 | 10 |
 | review | SINGLE-SOURCE | 15 | 15 |
 | review | NO-DESCRIPTION (optional field) | 12 | 12 |
 | review | NO-RESEARCH-REF: no repo file outside proposals names the ID | 7 | 7 |
 | review | DUP-NAME: same base name (variant or transport splits) | 6 | 6 |
-| review | SRC-SELF: project-authored source (`cost_policy`) | 2 | 1 |
+| review | SRC-SELF: project-authored source (`cost_policy` and AMD GPU catalog refs) | 4 | 3 |
 | review | ID-CONVENTION: corpus level | 1 | n/a |
-| review | UNVERIFIED | 124 | 124 |
+| review | UNVERIFIED | 123 | 123 |
 
 Other checks:
 
@@ -53,8 +51,8 @@ Other checks:
   - 63 GitHub blobs at a pinned commit, checked by git blob id and SHA256
   - 14 PyPI archive digests
   - 17 archive-member digests, read from the downloaded archive in memory; nothing is installed or run
-- **Sources reachable:** 322 of 324 distinct cited sources responded. The 2 failures are the Strands docs pages above. A same-path page exists at `https://strandsagents.com/latest/documentation/docs/user-guide/concepts/tools/mcp-tools/`. It is only a candidate replacement: a reviewer must confirm that it supports the claim.
-- **63 records** have no exception other than UNVERIFIED.
+- **Sources reachable:** 330 of 332 distinct cited sources responded. The 2 failures are the Strands docs pages above. A same-path page exists at `https://strandsagents.com/latest/documentation/docs/user-guide/concepts/tools/mcp-tools/`. It is only a candidate replacement: a reviewer must confirm that it supports the claim. [Research PR #537](https://github.com/Pick-Your-AI/pick-your-ai-research/pull/537) proposes replacement citations for Strands Agents Python and is still open upstream, so the 2-URL blocker remains until #537 merges.
+- **70 records** have no exception other than `UNVERIFIED`, and **3 records** (`postgresql`, `redis-open-source`, `vector_database.pgvector`) have zero exceptions.
 
 The full per-record list is in `out/EXCEPTIONS.md`, and in `out/exceptions.csv` for filtering.
 
@@ -83,7 +81,7 @@ python3 record-audit/audit.py --repo ../pick-your-ai-research --skip-schema   # 
 # Tests (standard library only). The reproduction test needs jsonschema and:
 PYA_RESEARCH_REPO=../pick-your-ai-research python3 -m unittest discover -s record-audit/tests
 
-# Refresh the online observations (about 560 read-only GETs, about 40 MB of PyPI archives)
+# Refresh the online observations (about 410 read-only GETs, about 40 MB of PyPI archives)
 python3 record-audit/check_sources.py --repo ../pick-your-ai-research
 ```
 
@@ -128,10 +126,10 @@ Suggested outcomes are `verified`, `needs-change` and `reject`.
 
 ## Decisions still needed (not made here)
 
-- **ID convention.** The 124 IDs use six styles:
+- **ID convention.** The 126 IDs use six styles:
   - `<kind>.<slug>` 38
+  - `<slug>` 33
   - `evaluation-<slug>` 33
-  - `<slug>` 31
   - `cat.<kind>.<slug>` 18
   - `inference-<slug>` 3
   - `monitoring-<slug>` 1

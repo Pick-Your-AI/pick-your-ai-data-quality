@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
@@ -194,6 +196,30 @@ class AuditTests(unittest.TestCase):
         self.assertIn('CHECKED-AFTER-UPDATE', codes(exceptions))
         self.assertIn('NO-DESCRIPTION', codes(exceptions))
 
+    def test_warns_when_commit_differs_from_pin(self):
+        repo = self.make({'a.json': record('agent_framework.alpha')})
+        with tempfile.TemporaryDirectory() as out_dir:
+            stderr_buf = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(stderr_buf):
+                rc = audit.main(['--repo', str(repo.path), '--commit', repo.commit,
+                                 '--expected-count', '1', '--skip-schema', '--out', out_dir])
+        self.assertEqual(rc, 0)
+        self.assertIn('differs from pin.json', stderr_buf.getvalue())
+
+    def test_exceptions_markdown_unverified_count_wording(self):
+        md_all = audit.exceptions_markdown(
+            [{'severity': 'review', 'code': 'UNVERIFIED', 'id': 'a', 'file': 'a.json',
+              'subject': 's', 'detail': 'd', 'suggested_action': 'act'}],
+            {'commit': 'abc', 'records': 1},
+        )
+        self.assertIn('Every record. See `worksheet.csv` reviewer columns.', md_all)
+        md_partial = audit.exceptions_markdown(
+            [{'severity': 'review', 'code': 'UNVERIFIED', 'id': 'a', 'file': 'a.json',
+              'subject': 's', 'detail': 'd', 'suggested_action': 'act'}],
+            {'commit': 'abc', 'records': 3},
+        )
+        self.assertIn('1 of 3 records. See `worksheet.csv` reviewer columns.', md_partial)
+
 
 class ClassifierTests(unittest.TestCase):
     def test_classify_source(self):
@@ -223,10 +249,13 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(audit.pin_candidates('https://pypi.org/pypi/p/1.0/json', '1.0'), [])
 
     def test_id_style(self):
-        self.assertEqual(audit.id_style('cat.model.x', 'model'), 'cat.<kind>.<slug>')
-        self.assertEqual(audit.id_style('tool.x', 'tool'), '<kind>.<slug>')
-        self.assertEqual(audit.id_style('evaluation-x', 'evaluation_suite'), 'evaluation-<slug>')
-        self.assertEqual(audit.id_style('nvidia-x', 'accelerator'), '<slug>')
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter('always', DeprecationWarning)
+            self.assertEqual(audit.id_style('cat.model.x', 'model'), 'cat.<kind>.<slug>')
+            self.assertEqual(audit.id_style('tool.x', 'tool'), '<kind>.<slug>')
+            self.assertEqual(audit.id_style('evaluation-x', 'evaluation_suite'), 'evaluation-<slug>')
+            self.assertEqual(audit.id_style('nvidia-x', 'accelerator'), '<slug>')
+        self.assertEqual([w for w in caught if issubclass(w.category, DeprecationWarning)], [])
 
 
 class DigestTests(unittest.TestCase):
