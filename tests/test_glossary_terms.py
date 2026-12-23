@@ -577,6 +577,26 @@ class GlossaryChecksTestCase(unittest.TestCase):
         self.assertTrue(report["ok"], msg=report)
         self.assertEqual(report["checks"]["field_coverage"]["mapped"], 1)
 
+    def test_coverage_excludes_unknown_field_and_pointer_bindings(self) -> None:
+        glossary = {"concepts": [
+            {"id": "term.a", "contract_refs": ["bench:a:tps"]},
+            {"id": "term.b", "contract_refs": ["bench:b:tps"]},
+        ]}
+        records = {
+            "fields": [{"field": "rate", "concept_id": "term.missing"}],
+            "ruleset_pointers": ["tps", "bench:a:tps"],
+            "metrics": [{"metric": "speed", "concept_id": "term.missing"}],
+            "mappings": {"tps": "term.missing"},
+        }
+        for mode in ("draft", "strict"):
+            with self.subTest(mode=mode):
+                result = self._run_cli(glossary, records, mode=mode)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                report = json.loads(result.stdout)
+                self.assertEqual([e["check"] for e in report["errors"]], ["unknown_concept"] * 3)
+                coverage = report["checks"]["field_coverage"]
+                self.assertEqual((coverage["mapped"], coverage["total"]), (1, 4))
+
     def test_unknown_concept_id_fails_closed(self) -> None:
         records = {
             "fields": [
