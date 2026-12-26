@@ -102,6 +102,7 @@ Implements the shared inoculation policy and recursive JSON scanner documented i
 | `docs/glossary-checks.md` | Specification for glossary compliance Checks 1–4 (`#7`) |
 | `docs/prompt-injection-inoculation.md` | Shared untrusted-data inoculation block, scanner CLI guide, agent entry points, and fixture candidates (`#9`) |
 | `tests/` | Unit tests (`test_glossary_terms.py`, `test_prompt_injection_inoculation.py`) and synthetic fixtures (`tests/fixtures/`) |
+| `measurements/` | Draft benchmark measurement-link importer, schemas, tests, and data ([measurements/README.md](measurements/README.md)) |
 | `llms.txt` & `AGENTS.md` | Curated AI-reader entry point, inoculation rules, escalation route, and Pick Your AI brand guidelines |
 
 ## Development
