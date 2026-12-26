@@ -30,7 +30,7 @@
 
 ## About
 
-Keeping the Pick Your AI catalog trustworthy through fail-closed verification checks, concept-glossary enforcement, prompt-injection inoculation scanning, machine-readable compatibility rules, component-kind coverage tracking, and benchmark measurement links.
+Keeping the Pick Your AI catalog trustworthy through fail-closed verification checks, [second-person verification records](record-audit/README.md), concept-glossary enforcement, prompt-injection inoculation scanning, machine-readable compatibility rules, component-kind coverage tracking, and benchmark measurement links.
 
 **Lead maintainer:** `@zwright8`
 **Team:** `@Mattycodes69`, `@CompleteDotTech`
@@ -97,6 +97,7 @@ Implements the shared inoculation policy and recursive JSON scanner documented i
 
 | Path | Contents |
 | --- | --- |
+| `record-audit/` | Reproducible audit of research catalog proposals and second-person review worksheet ([guide](record-audit/README.md)) |
 | `scripts/check_glossary_terms.py` | Fail-closed glossary coverage, ambiguity, unit, upper-ontology, duplicate-key, and deprecation checker |
 | `scripts/check_prompt_injection_inoculation.py` | Advisory / `--strict` inoculation doc validator and recursive JSON injection scanner |
 | `docs/glossary-checks.md` | Specification for glossary compliance Checks 1–4 (`#7`) |
