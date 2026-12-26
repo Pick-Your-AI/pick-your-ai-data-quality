@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rules.dq.t1-context-warnings",
+  "version": "0.1.0",
+  "published_at": "2026-12-03T00:00:00Z",
+  "rules": [
+    {
+      "id": "ctx-03.strategy-support",
+      "severity": "warning",
+      "applies_when": {
+        "op": "exists",
+        "value": {
+          "ref": {
+            "scope": "selection",
+            "kind": "context_policy",
+            "role": "primary",
+            "pointer": "/settings/truncation_strategy"
+          }
+        }
+      },
+      "assert": {
+        "op": "any",
+        "args": [
+          {
+            "op": "in",
+            "left": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/settings/truncation_strategy"
+              }
+            },
+            "right": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/spec/supported_truncation"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/list.completeness"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Selected truncation strategy is not evidenced as supported by the context policy.",
+      "remediation": "Choose an evidenced strategy or record complete strategy-support evidence.",
+      "affected_kinds": [
+        "context_policy"
+      ],
+      "owner": "pick-your-ai-research:CTX-03"
+    },
+    {
+      "id": "ctx-03.recount",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/settings/truncation_strategy"
+              }
+            }
+          },
+          {
+            "op": "ne",
+            "left": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/settings/truncation_strategy"
+              }
+            },
+            "right": {
+              "literal": "reject"
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/ctx.recount-provenance"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "A transforming context strategy needs a recount of its actual output before fit and cost are reused.",
+      "remediation": "Recount the transformed request with the generation tokenizer and re-evaluate CTX-01.",
+      "affected_kinds": [
+        "context_policy",
+        "model"
+      ],
+      "owner": "pick-your-ai-research:CTX-03"
+    },
+    {
+      "id": "ctx-04.price-classification",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "in",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "model",
+                  "role": "primary",
+                  "pointer": "/id"
+                }
+              },
+              "right": {
+                "literal": [
+                  "cat.model.sonnet55_anthropic"
+                ]
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "in",
+                "left": {
+                  "ref": {
+                    "scope": "catalog",
+                    "kind": "model",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                },
+                "right": {
+                  "literal": [
+                    "cat.model.gpt54_openai"
+                  ]
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/price.rate-condition"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/price.rate-condition"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Context-dependent price tier cannot be classified from v1 Pricebook data.",
+      "remediation": "State comparator, meter, scope and tier; present conditional scenarios and budget on the higher tier.",
+      "affected_kinds": [
+        "model",
+        "context_policy",
+        "cost_policy"
+      ],
+      "owner": "pick-your-ai-research:CTX-04"
+    }
+  ]
+}

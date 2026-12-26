@@ -112,7 +112,7 @@ CI (`.github/workflows/ci.yml`) runs `python -m pytest tests`, strict inoculatio
 
 ### Scope and Companion Repositories
 
-- **In scope here:** verification records and review status, fail-closed glossary and prompt-injection checks, machine-readable compatibility rules converted from research prose, coverage tracking for all 29 component types, and benchmark measurement links.
+- **In scope here:** verification records and review status, fail-closed glossary and prompt-injection checks, [machine-readable compatibility rules](compatibility-rules/README.md) converted from research prose, coverage tracking for all 29 component types, and benchmark measurement links.
 - **Not here:** the shared data contract ([pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research) `contracts/v1`, changes via research `#40`; starting points in `catalog/proposals/`, `research/T1|T2|T3-*/rules/`, and `research/*/measurements/`), database schema design ([pick-your-ai-schema](https://github.com/Pick-Your-AI/pick-your-ai-schema)), hardware records ([pick-your-ai-hardware](https://github.com/Pick-Your-AI/pick-your-ai-hardware)), and automated catalog snapshot publishing ([pick-your-ai-catalog-pipeline](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline)).
 - **Synthetic fixtures:** everything under `tests/fixtures/` is synthetic test data; never cite fixture entries as real catalog records.
 
