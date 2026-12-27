@@ -1,0 +1,21 @@
+{
+ "_comment": "Pinned public inputs. The importer reads these Git objects only; change a pin, re-run the importer, and review the data diff.",
+ "research": {
+  "repository": "Pick-Your-AI/pick-your-ai-research",
+  "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+  "trees": ["research/market/measurements/", "research/T2-infrastructure/measurements/"]
+ },
+ "research_pr_533": {
+  "url": "https://github.com/Pick-Your-AI/pick-your-ai-research/pull/533",
+  "head": "9e5f8c17e4414f6eb44e86a830aa2fb99d701159",
+  "state_at_pin": "open",
+  "measurement_records": ["research/T2-infrastructure/measurements/ryzen-ai-max-395-llamacpp-2026-10-06.json"]
+ },
+ "hardware_pr_2": {
+  "repository": "Pick-Your-AI/pick-your-ai-hardware",
+  "url": "https://github.com/Pick-Your-AI/pick-your-ai-hardware/pull/2",
+  "head": "27969803ab491435f59d1fb87a26ff5d9edea21d",
+  "state_at_pin": "open",
+  "use": "candidate system/CPU records for hardware with no v1 accelerator record (proposed-0.1, not contract v1)"
+ }
+}

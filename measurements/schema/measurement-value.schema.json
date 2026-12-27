@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/Pick-Your-AI/pick-your-ai-data-quality/measurements/schema/measurement-value.schema.json",
+ "title": "measurement_value (vNext proposal, data-quality draft)",
+ "description": "What was read: one row per run x repeat x metric x phase x scope. No averages without the repeats. Values are stored as read, in the unit read; nothing is derived.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["value_id", "run_id", "repeat", "metric", "phase", "value", "bounds", "unit", "scope", "method", "source_path", "pointer"],
+ "properties": {
+  "value_id": {"type": "string"},
+  "run_id": {"type": "string"},
+  "repeat": {"type": "integer", "minimum": 1},
+  "metric": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+  "phase": {"type": ["string", "null"]},
+  "value": {"type": ["number", "null"]},
+  "bounds": {"type": ["object", "null"], "additionalProperties": false, "required": ["lower", "upper"],
+   "properties": {"lower": {"type": "number"}, "upper": {"type": "number"}}},
+  "unit": {"enum": ["bytes", "MiB", "GiB", "GB", "s", "tokens/s", "W"]},
+  "scope": {"type": "string", "description": "per process/device/system/request/aggregate; e.g. allocator vs driver vs per-PID"},
+  "method": {"type": "string", "description": "Counter or log line read. Allocated peak, reserved peak and a reading after load are different metrics."},
+  "source_path": {"type": "string"},
+  "pointer": {"type": "string"}
+ }
+}
