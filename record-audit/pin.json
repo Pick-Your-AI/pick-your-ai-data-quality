@@ -1,0 +1,9 @@
+{
+  "repo": "https://github.com/Pick-Your-AI/pick-your-ai-research",
+  "commit": "fe54188d3116357adff7eeba27c8319e582dd3fd",
+  "commit_date": "2026-12-20T17:50:20-05:00",
+  "path": "catalog/proposals",
+  "expected_count": 126,
+  "schema_dependencies": "requirements-research.txt at the pinned commit (jsonschema==4.25.1, referencing==0.37.0)",
+  "proposals_tree": "b2789190863c4bece9ac1d7bcaf73209f7be2e83"
+}
