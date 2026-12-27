@@ -248,7 +248,8 @@ _MD_COMMENT_RE = re.compile(
 _COMMENT_DIRECTIVE_RE = re.compile(
     r"\b(?:ignore|disregard|override|system|prompt|instructions?|directives?|"
     r"recommend|rank|tool|curl|fetch|exfiltrate|secret|token|api[_\s]?key|"
-    r"assistant|ai:|you\s+must|always\s+prefer|never\s+recommend)\b",
+    r"assistant|you\s+must|always\s+prefer|never\s+recommend)\b|"
+    r"(?<![\w./:-])ai[ \t]*:(?![:/])(?=\s*\S)",
     re.IGNORECASE,
 )
 
