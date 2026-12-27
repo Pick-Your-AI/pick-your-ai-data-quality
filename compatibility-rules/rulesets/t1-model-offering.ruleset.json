@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rules.dq.t1-model-offering",
+  "version": "0.1.0",
+  "published_at": "2026-12-03T00:00:00Z",
+  "rules": [
+    {
+      "id": "t1-o1",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model_provider",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "catalog",
+            "kind": "model",
+            "role": "primary",
+            "pointer": "/spec/provider_ref"
+          }
+        },
+        "right": {
+          "ref": {
+            "scope": "selection",
+            "kind": "model_provider",
+            "role": "primary",
+            "pointer": "/catalog_item_id"
+          }
+        }
+      },
+      "on_unknown": "review",
+      "message": "The model record does not resolve to the selected serving/source provider.",
+      "remediation": "Select the provider-specific release; keep publisher identity separate from the serving route.",
+      "affected_kinds": [
+        "model",
+        "model_provider"
+      ],
+      "owner": "pick-your-ai-research:T1-O1"
+    },
+    {
+      "id": "t1-o2",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "fine_tuned_model",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "training_framework",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "ne",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/spec/supports_fine_tuning"
+              }
+            },
+            "right": {
+              "literal": false
+            }
+          },
+          {
+            "op": "ne",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "model_provider",
+                "role": "primary",
+                "pointer": "/spec/supports_fine_tuning"
+              }
+            },
+            "right": {
+              "literal": false
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/spec/supports_fine_tuning"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "model_provider",
+                "role": "primary",
+                "pointer": "/spec/supports_fine_tuning"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Fine-tuning is selected but the model or provider explicitly does not support it, or support is not recorded.",
+      "remediation": "Choose an offering that supports fine-tuning or obtain scoped capability evidence; a licence answer cannot override this.",
+      "affected_kinds": [
+        "model",
+        "model_provider",
+        "fine_tuned_model",
+        "training_framework"
+      ],
+      "owner": "pick-your-ai-research:T1-O2"
+    }
+  ]
+}

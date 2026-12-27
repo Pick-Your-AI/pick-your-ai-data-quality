@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rules.dq.t1-context-fit",
+  "version": "0.1.0",
+  "published_at": "2026-12-03T00:00:00Z",
+  "rules": [
+    {
+      "id": "ctx-01.shared-window",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "in",
+                "left": {
+                  "ref": {
+                    "scope": "catalog",
+                    "kind": "model",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                },
+                "right": {
+                  "literal": [
+                    "cat.model.gpt54_openai",
+                    "cat.model.sonnet55_anthropic"
+                  ]
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/ctx.budget-semantics"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "lte",
+        "left": {
+          "metric": "context.total_requested_tokens"
+        },
+        "right": {
+          "ref": {
+            "scope": "catalog",
+            "kind": "model",
+            "role": "primary",
+            "pointer": "/spec/context_window_tokens"
+          }
+        }
+      },
+      "on_unknown": "review",
+      "message": "Requested input plus reserved output exceeds, or cannot be checked against, the route's shared context window.",
+      "remediation": "Reduce input or output reservation, or select another evidenced route; do not truncate silently.",
+      "affected_kinds": [
+        "model",
+        "context_policy"
+      ],
+      "owner": "pick-your-ai-research:CTX-01"
+    },
+    {
+      "id": "ctx-01.output-cap",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "lte",
+        "left": {
+          "ref": {
+            "scope": "selection",
+            "kind": "context_policy",
+            "role": "primary",
+            "pointer": "/settings/reserved_output_tokens"
+          }
+        },
+        "right": {
+          "ref": {
+            "scope": "catalog",
+            "kind": "model",
+            "role": "primary",
+            "pointer": "/spec/max_output_tokens"
+          }
+        }
+      },
+      "on_unknown": "review",
+      "message": "Reserved output exceeds, or cannot be checked against, the model's output cap.",
+      "remediation": "Lower reserved_output_tokens to the evidenced output cap or select another route.",
+      "affected_kinds": [
+        "model",
+        "context_policy"
+      ],
+      "owner": "pick-your-ai-research:CTX-01"
+    },
+    {
+      "id": "ctx-01.policy-ceiling",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/spec/max_allowed_tokens"
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "lte",
+        "left": {
+          "metric": "context.total_requested_tokens"
+        },
+        "right": {
+          "ref": {
+            "scope": "catalog",
+            "kind": "context_policy",
+            "role": "primary",
+            "pointer": "/spec/max_allowed_tokens"
+          }
+        }
+      },
+      "on_unknown": "review",
+      "message": "Requested input plus reserved output exceeds the selected context policy ceiling (proposed P+O semantics, pending #40).",
+      "remediation": "Reduce the request or choose a context policy with a sufficient evidenced ceiling.",
+      "affected_kinds": [
+        "context_policy"
+      ],
+      "owner": "pick-your-ai-research:CTX-01"
+    },
+    {
+      "id": "ctx-01.separate-budget",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "in",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "model",
+                  "role": "primary",
+                  "pointer": "/id"
+                }
+              },
+              "right": {
+                "literal": [
+                  "cat.model.gpt54_openai",
+                  "cat.model.sonnet55_anthropic"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/ctx.separate-input-limit"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Route budget semantics are not evidenced as a shared window; the independent input limit cannot be checked in v1.",
+      "remediation": "Evidence the route's budget semantics and input cap through a reviewed contract version.",
+      "affected_kinds": [
+        "model",
+        "context_policy"
+      ],
+      "owner": "pick-your-ai-research:CTX-01"
+    },
+    {
+      "id": "ctx-02.native-runtime-limit",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "inference_engine",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "lte",
+            "left": {
+              "metric": "context.total_requested_tokens"
+            },
+            "right": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "model",
+                "role": "primary",
+                "pointer": "/spec/context_window_tokens"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/ctx.native-runtime-limit"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Self-hosted context request exceeds the model's advertised window, or its native/runtime limit is not evidenced.",
+      "remediation": "Provide the pinned runtime configuration (native vs extended limit) or reduce the budget; never enable YaRN silently.",
+      "affected_kinds": [
+        "model",
+        "context_policy",
+        "inference_engine"
+      ],
+      "owner": "pick-your-ai-research:CTX-02"
+    }
+  ]
+}

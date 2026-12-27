@@ -1,0 +1,1011 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rules.dq.t2-hosting-rules",
+  "version": "0.1.0",
+  "published_at": "2026-12-03T00:00:00Z",
+  "rules": [
+    {
+      "id": "t2-hosting-private-networking",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "hosting_platform",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "hosting_platform",
+                    "role": "primary",
+                    "pointer": "/settings/network_isolation"
+                  }
+                },
+                "right": {
+                  "literal": "private"
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/workload.network-requirement"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "catalog",
+            "kind": "hosting_platform",
+            "role": "primary",
+            "pointer": "/spec/supports_private_networking"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Private networking is requested but the host does not document, or explicitly lacks, private-network capability.",
+      "remediation": "Choose an evidenced private-capable host or obtain a deployment/network review.",
+      "affected_kinds": [
+        "hosting_platform",
+        "workload",
+        "deployment_mode"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-private-networking"
+    },
+    {
+      "id": "t2-hosting-private-networking-evidence",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "hosting_platform",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "hosting_platform",
+                    "role": "primary",
+                    "pointer": "/settings/network_isolation"
+                  }
+                },
+                "right": {
+                  "literal": "private"
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/workload.network-requirement"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "any",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "hosting_platform",
+                "role": "primary",
+                "pointer": "/spec/supports_private_networking"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "hosting_platform",
+                "role": "primary",
+                "pointer": "/spec/supports_private_networking"
+              }
+            },
+            "right": {
+              "literal": false
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "The host record carries no explicit private-networking capability value.",
+      "remediation": "Record eligible, version-scoped claim-level evidence for the selected tuple.",
+      "affected_kinds": [
+        "hosting_platform",
+        "workload",
+        "deployment_mode"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-private-networking"
+    },
+    {
+      "id": "t2-hosting-private-networking-applicability",
+      "severity": "info",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "hosting_platform",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "hosting_platform",
+                    "role": "primary",
+                    "pointer": "/settings/network_isolation"
+                  }
+                },
+                "right": {
+                  "literal": "private"
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/workload.network-requirement"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "literal": true
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "defer",
+      "message": "t2-hosting-private-networking applicability could not be established for this component.",
+      "remediation": "Record whether the component is customer-operated (in scope) or provider-operated (skipped).",
+      "affected_kinds": [
+        "hosting_platform",
+        "workload",
+        "deployment_mode"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-private-networking"
+    },
+    {
+      "id": "t2-hosting-mounted-storage-locality",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "storage",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "compute_profile",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/storage.mount-relation"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "implies",
+            "if": {
+              "op": "eq",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "storage",
+                  "role": "primary",
+                  "pointer": "/spec/hosting_ref"
+                }
+              },
+              "right": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "compute_profile",
+                  "role": "primary",
+                  "pointer": "/spec/hosting_ref"
+                }
+              }
+            },
+            "then": {
+              "op": "eq",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "storage",
+                  "role": "primary",
+                  "pointer": "/spec/region"
+                }
+              },
+              "right": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "compute_profile",
+                  "role": "primary",
+                  "pointer": "/spec/region"
+                }
+              }
+            }
+          },
+          {
+            "op": "implies",
+            "if": {
+              "op": "ne",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "storage",
+                  "role": "primary",
+                  "pointer": "/spec/hosting_ref"
+                }
+              },
+              "right": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "compute_profile",
+                  "role": "primary",
+                  "pointer": "/spec/hosting_ref"
+                }
+              }
+            },
+            "then": {
+              "op": "eq",
+              "left": {
+                "ref": {
+                  "scope": "build",
+                  "pointer": "/x-dq-needs/location.provider-mapping"
+                }
+              },
+              "right": {
+                "literal": true
+              }
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "A directly mounted volume and its compute placement are not evidenced as co-located.",
+      "remediation": "Co-locate compute and storage, use an evidenced attachment strategy, or choose separate storage.",
+      "affected_kinds": [
+        "storage",
+        "compute_profile",
+        "hosting_platform"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-mounted-storage-locality"
+    },
+    {
+      "id": "t2-hosting-mounted-storage-locality-evidence",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "storage",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "compute_profile",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/storage.mount-relation"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/storage.mount-relation"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Mount-versus-fetch relation and placement are not evidenced.",
+      "remediation": "Record eligible, version-scoped claim-level evidence for the selected tuple.",
+      "affected_kinds": [
+        "storage",
+        "compute_profile",
+        "hosting_platform"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-mounted-storage-locality"
+    },
+    {
+      "id": "t2-hosting-mounted-storage-locality-applicability",
+      "severity": "info",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "storage",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "compute_profile",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/storage.mount-relation"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "literal": true
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "defer",
+      "message": "t2-hosting-mounted-storage-locality applicability could not be established for this component.",
+      "remediation": "Record whether the component is customer-operated (in scope) or provider-operated (skipped).",
+      "affected_kinds": [
+        "storage",
+        "compute_profile",
+        "hosting_platform"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-mounted-storage-locality"
+    },
+    {
+      "id": "t2-hosting-offering-membership",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "hosting_platform",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "hosting_platform",
+                    "role": "primary",
+                    "pointer": "/settings/region"
+                  }
+                }
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "compute_profile",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/offering.scope"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "implies",
+                "if": {
+                  "op": "exists",
+                  "value": {
+                    "ref": {
+                      "scope": "selection",
+                      "kind": "hosting_platform",
+                      "role": "primary",
+                      "pointer": "/settings/region"
+                    }
+                  }
+                },
+                "then": {
+                  "op": "any",
+                  "args": [
+                    {
+                      "op": "in",
+                      "left": {
+                        "ref": {
+                          "scope": "selection",
+                          "kind": "hosting_platform",
+                          "role": "primary",
+                          "pointer": "/settings/region"
+                        }
+                      },
+                      "right": {
+                        "ref": {
+                          "scope": "catalog",
+                          "kind": "hosting_platform",
+                          "role": "primary",
+                          "pointer": "/spec/regions"
+                        }
+                      }
+                    },
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": {
+                          "scope": "build",
+                          "pointer": "/x-dq-needs/list.completeness"
+                        }
+                      },
+                      "right": {
+                        "literal": true
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "implies",
+                "if": {
+                  "op": "exists",
+                  "value": {
+                    "ref": {
+                      "scope": "selection",
+                      "kind": "compute_profile",
+                      "role": "primary",
+                      "pointer": "/id"
+                    }
+                  }
+                },
+                "then": {
+                  "op": "any",
+                  "args": [
+                    {
+                      "op": "in",
+                      "left": {
+                        "ref": {
+                          "scope": "catalog",
+                          "kind": "compute_profile",
+                          "role": "primary",
+                          "pointer": "/spec/region"
+                        }
+                      },
+                      "right": {
+                        "ref": {
+                          "scope": "catalog",
+                          "kind": "hosting_platform",
+                          "role": "primary",
+                          "pointer": "/spec/regions"
+                        }
+                      }
+                    },
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": {
+                          "scope": "build",
+                          "pointer": "/x-dq-needs/list.completeness"
+                        }
+                      },
+                      "right": {
+                        "literal": true
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "op": "implies",
+            "if": {
+              "op": "exists",
+              "value": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "compute_profile",
+                  "role": "primary",
+                  "pointer": "/id"
+                }
+              }
+            },
+            "then": {
+              "op": "eq",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "compute_profile",
+                  "role": "primary",
+                  "pointer": "/spec/hosting_ref"
+                }
+              },
+              "right": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "hosting_platform",
+                  "role": "primary",
+                  "pointer": "/catalog_item_id"
+                }
+              }
+            }
+          },
+          {
+            "op": "implies",
+            "if": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "exists",
+                  "value": {
+                    "ref": {
+                      "scope": "selection",
+                      "kind": "compute_profile",
+                      "role": "primary",
+                      "pointer": "/id"
+                    }
+                  }
+                },
+                {
+                  "op": "exists",
+                  "value": {
+                    "ref": {
+                      "scope": "selection",
+                      "kind": "accelerator",
+                      "role": "primary",
+                      "pointer": "/id"
+                    }
+                  }
+                }
+              ]
+            },
+            "then": {
+              "op": "eq",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "compute_profile",
+                  "role": "primary",
+                  "pointer": "/spec/accelerator_ref"
+                }
+              },
+              "right": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "accelerator",
+                  "role": "primary",
+                  "pointer": "/catalog_item_id"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "The requested region/device offering is not evidenced for the selected host (presence only; not quota or stock).",
+      "remediation": "Obtain current scoped offer evidence or select an evidenced host/region/profile.",
+      "affected_kinds": [
+        "hosting_platform",
+        "compute_profile",
+        "accelerator"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-offering-membership"
+    },
+    {
+      "id": "t2-hosting-offering-membership-evidence",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "hosting_platform",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "hosting_platform",
+                    "role": "primary",
+                    "pointer": "/settings/region"
+                  }
+                }
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "compute_profile",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/offering.scope"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "implies",
+            "if": {
+              "op": "exists",
+              "value": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "hosting_platform",
+                  "role": "primary",
+                  "pointer": "/settings/region"
+                }
+              }
+            },
+            "then": {
+              "op": "any",
+              "args": [
+                {
+                  "op": "in",
+                  "left": {
+                    "ref": {
+                      "scope": "selection",
+                      "kind": "hosting_platform",
+                      "role": "primary",
+                      "pointer": "/settings/region"
+                    }
+                  },
+                  "right": {
+                    "ref": {
+                      "scope": "catalog",
+                      "kind": "hosting_platform",
+                      "role": "primary",
+                      "pointer": "/spec/regions"
+                    }
+                  }
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": {
+                      "scope": "build",
+                      "pointer": "/x-dq-needs/list.completeness"
+                    }
+                  },
+                  "right": {
+                    "literal": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "op": "implies",
+            "if": {
+              "op": "exists",
+              "value": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "compute_profile",
+                  "role": "primary",
+                  "pointer": "/id"
+                }
+              }
+            },
+            "then": {
+              "op": "any",
+              "args": [
+                {
+                  "op": "in",
+                  "left": {
+                    "ref": {
+                      "scope": "catalog",
+                      "kind": "compute_profile",
+                      "role": "primary",
+                      "pointer": "/spec/region"
+                    }
+                  },
+                  "right": {
+                    "ref": {
+                      "scope": "catalog",
+                      "kind": "hosting_platform",
+                      "role": "primary",
+                      "pointer": "/spec/regions"
+                    }
+                  }
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": {
+                      "scope": "build",
+                      "pointer": "/x-dq-needs/list.completeness"
+                    }
+                  },
+                  "right": {
+                    "literal": true
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Offering presence for the requested location is not in the host's (unmarked) region list.",
+      "remediation": "Record eligible, version-scoped claim-level evidence for the selected tuple.",
+      "affected_kinds": [
+        "hosting_platform",
+        "compute_profile",
+        "accelerator"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-offering-membership"
+    },
+    {
+      "id": "t2-hosting-offering-membership-applicability",
+      "severity": "info",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "hosting_platform",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "hosting_platform",
+                    "role": "primary",
+                    "pointer": "/settings/region"
+                  }
+                }
+              },
+              {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "compute_profile",
+                    "role": "primary",
+                    "pointer": "/id"
+                  }
+                }
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/x-dq-needs/offering.scope"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "literal": true
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "defer",
+      "message": "t2-hosting-offering-membership applicability could not be established for this component.",
+      "remediation": "Record whether the component is customer-operated (in scope) or provider-operated (skipped).",
+      "affected_kinds": [
+        "hosting_platform",
+        "compute_profile",
+        "accelerator"
+      ],
+      "owner": "pick-your-ai-research:t2-hosting-offering-membership"
+    }
+  ]
+}

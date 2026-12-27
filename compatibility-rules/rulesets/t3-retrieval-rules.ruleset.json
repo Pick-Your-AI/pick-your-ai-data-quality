@@ -1,0 +1,467 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rules.dq.t3-retrieval-rules",
+  "version": "0.1.0",
+  "published_at": "2026-12-03T00:00:00Z",
+  "rules": [
+    {
+      "id": "rag-01",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "lte",
+            "left": {
+              "ref": {
+                "scope": "selection",
+                "kind": "knowledge_base",
+                "role": "primary",
+                "pointer": "/settings/chunk_size_tokens"
+              }
+            },
+            "right": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/settings/requested_context_tokens"
+              }
+            }
+          },
+          {
+            "op": "lte",
+            "left": {
+              "ref": {
+                "scope": "selection",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/settings/max_chunks"
+              }
+            },
+            "right": {
+              "ref": {
+                "scope": "selection",
+                "kind": "context_policy",
+                "role": "primary",
+                "pointer": "/settings/requested_context_tokens"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/rag.payload-bound"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "block",
+      "message": "Retrieved upper bound (max_chunks x chunk size + overhead) exceeds, or cannot be checked against, the input allowance.",
+      "remediation": "Lower max_chunks or chunk size, or raise the allowance after CTX-01 passes; never truncate silently.",
+      "affected_kinds": [
+        "rag_pipeline",
+        "knowledge_base",
+        "context_policy"
+      ],
+      "owner": "pick-your-ai-research:RAG-01"
+    },
+    {
+      "id": "rag-02",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": {
+                    "scope": "catalog",
+                    "kind": "knowledge_base",
+                    "role": "primary",
+                    "pointer": "/spec/supports_acl"
+                  }
+                },
+                "right": {
+                  "literal": true
+                }
+              },
+              {
+                "op": "in",
+                "left": {
+                  "ref": {
+                    "scope": "build",
+                    "pointer": "/objectives/data_classification"
+                  }
+                },
+                "right": {
+                  "literal": [
+                    "restricted",
+                    "confidential"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "selection",
+                "kind": "knowledge_base",
+                "role": "primary",
+                "pointer": "/settings/acl_enforced"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/rag.authorization-binding"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "block",
+      "message": "Caller authorization is not enforced, or not evidenced, before model/tool exposure.",
+      "remediation": "Bind the authenticated caller, enforce mandatory scope before reranking/model/tool exposure, and test revocation.",
+      "affected_kinds": [
+        "rag_pipeline",
+        "knowledge_base",
+        "workload",
+        "guardrail"
+      ],
+      "owner": "pick-your-ai-research:RAG-02"
+    },
+    {
+      "id": "rag-03",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "selection",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/settings/rerank_enabled"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "ne",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/spec/supports_rerank"
+              }
+            },
+            "right": {
+              "literal": false
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/rag.reranker-limits"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Reranking is enabled but unsupported, or the reranker identity/limits are not evidenced.",
+      "remediation": "Identify the reranker and its joint input limit; rechunk or obtain an explicit content-loss decision.",
+      "affected_kinds": [
+        "rag_pipeline",
+        "model"
+      ],
+      "owner": "pick-your-ai-research:RAG-03"
+    },
+    {
+      "id": "rag-04",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/spec/retrieval_mode"
+              }
+            },
+            "right": {
+              "literal": "hybrid"
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "ne",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "vector_database",
+                "role": "primary",
+                "pointer": "/spec/supports_hybrid_search"
+              }
+            },
+            "right": {
+              "literal": false
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/rag.hybrid-operation"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Hybrid retrieval is requested but the backend explicitly lacks it, or the exact operation is not evidenced.",
+      "remediation": "Pin the operation/store and resolve conflicting evidence, or select a qualified plan.",
+      "affected_kinds": [
+        "rag_pipeline",
+        "vector_database"
+      ],
+      "owner": "pick-your-ai-research:RAG-04"
+    },
+    {
+      "id": "rag-05",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "in",
+            "left": {
+              "ref": {
+                "scope": "catalog",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/spec/retrieval_mode"
+              }
+            },
+            "right": {
+              "literal": [
+                "dense",
+                "hybrid"
+              ]
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/rag.filtered-search-method"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/rag.filtered-search-method"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Filtered approximate search may return fewer than k results; mitigation is not evidenced.",
+      "remediation": "Configure an applicable prefilter, iterative scan or partitioned plan and measure shortfall under #36.",
+      "affected_kinds": [
+        "rag_pipeline",
+        "vector_database",
+        "knowledge_base"
+      ],
+      "owner": "pick-your-ai-research:RAG-05"
+    },
+    {
+      "id": "rag-06",
+      "severity": "warning",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "rag_pipeline",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": {
+                "scope": "build",
+                "pointer": "/x-dq-needs/rag.citation-requirement"
+              }
+            },
+            "right": {
+              "literal": true
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/rag.citation-requirement"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Citation requirement and request-composition support are not v1 operands.",
+      "remediation": "Select a qualified model/route/input/output composition and preserve source revision identities.",
+      "affected_kinds": [
+        "rag_pipeline",
+        "model",
+        "workload"
+      ],
+      "owner": "pick-your-ai-research:RAG-06"
+    }
+  ]
+}

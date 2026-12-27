@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rules.dq.t3-embedding-rules",
+  "version": "0.1.0",
+  "published_at": "2026-12-03T00:00:00Z",
+  "rules": [
+    {
+      "id": "emb-01",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "embedding_model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "vector_database",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "implies",
+            "if": {
+              "op": "exists",
+              "value": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "rag_pipeline",
+                  "role": "primary",
+                  "pointer": "/id"
+                }
+              }
+            },
+            "then": {
+              "op": "in",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "rag_pipeline",
+                  "role": "primary",
+                  "pointer": "/spec/retrieval_mode"
+                }
+              },
+              "right": {
+                "literal": [
+                  "dense",
+                  "hybrid"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "all",
+        "args": [
+          {
+            "op": "implies",
+            "if": {
+              "op": "exists",
+              "value": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "embedding_model",
+                  "role": "primary",
+                  "pointer": "/settings/output_dimensions"
+                }
+              }
+            },
+            "then": {
+              "op": "eq",
+              "left": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "embedding_model",
+                  "role": "primary",
+                  "pointer": "/settings/output_dimensions"
+                }
+              },
+              "right": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "vector_database",
+                  "role": "primary",
+                  "pointer": "/settings/index_dimension"
+                }
+              }
+            }
+          },
+          {
+            "op": "implies",
+            "if": {
+              "op": "not",
+              "arg": {
+                "op": "exists",
+                "value": {
+                  "ref": {
+                    "scope": "selection",
+                    "kind": "embedding_model",
+                    "role": "primary",
+                    "pointer": "/settings/output_dimensions"
+                  }
+                }
+              }
+            },
+            "then": {
+              "op": "eq",
+              "left": {
+                "ref": {
+                  "scope": "build",
+                  "pointer": "/x-dq-needs/emb.selected-width"
+                }
+              },
+              "right": {
+                "literal": true
+              }
+            }
+          }
+        ]
+      },
+      "on_unknown": "review",
+      "message": "Selected embedding width and index field width differ, or the selected width is not recorded.",
+      "remediation": "Select equal supported widths and re-encode the population if needed; check VDB-01 capacity separately.",
+      "affected_kinds": [
+        "embedding_model",
+        "vector_database",
+        "rag_pipeline",
+        "memory_store"
+      ],
+      "owner": "pick-your-ai-research:EMB-01"
+    },
+    {
+      "id": "emb-02",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "embedding_model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "vector_database",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "implies",
+            "if": {
+              "op": "exists",
+              "value": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "rag_pipeline",
+                  "role": "primary",
+                  "pointer": "/id"
+                }
+              }
+            },
+            "then": {
+              "op": "in",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "rag_pipeline",
+                  "role": "primary",
+                  "pointer": "/spec/retrieval_mode"
+                }
+              },
+              "right": {
+                "literal": [
+                  "dense",
+                  "hybrid"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/emb.generation-pair"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Query profile and the index generation's document profile are not evidenced as a compatible pair.",
+      "remediation": "Bind the query profile to the generation that produced the index, or rebuild under a migration plan.",
+      "affected_kinds": [
+        "embedding_model",
+        "vector_database",
+        "knowledge_base",
+        "rag_pipeline",
+        "memory_store"
+      ],
+      "owner": "pick-your-ai-research:EMB-02"
+    },
+    {
+      "id": "emb-03",
+      "severity": "error",
+      "applies_when": {
+        "op": "all",
+        "args": [
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "embedding_model",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "exists",
+            "value": {
+              "ref": {
+                "scope": "selection",
+                "kind": "vector_database",
+                "role": "primary",
+                "pointer": "/id"
+              }
+            }
+          },
+          {
+            "op": "implies",
+            "if": {
+              "op": "exists",
+              "value": {
+                "ref": {
+                  "scope": "selection",
+                  "kind": "rag_pipeline",
+                  "role": "primary",
+                  "pointer": "/id"
+                }
+              }
+            },
+            "then": {
+              "op": "in",
+              "left": {
+                "ref": {
+                  "scope": "catalog",
+                  "kind": "rag_pipeline",
+                  "role": "primary",
+                  "pointer": "/spec/retrieval_mode"
+                }
+              },
+              "right": {
+                "literal": [
+                  "dense",
+                  "hybrid"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/emb.scoring-contract"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Index operator, normalization and ordering are not evidenced against the encoder's scoring contract.",
+      "remediation": "Record the actual operator, normalization location and ordering; use an evidenced equivalent.",
+      "affected_kinds": [
+        "embedding_model",
+        "vector_database"
+      ],
+      "owner": "pick-your-ai-research:EMB-03"
+    },
+    {
+      "id": "emb-04",
+      "severity": "error",
+      "applies_when": {
+        "op": "exists",
+        "value": {
+          "ref": {
+            "scope": "selection",
+            "kind": "embedding_model",
+            "role": "primary",
+            "pointer": "/id"
+          }
+        }
+      },
+      "assert": {
+        "op": "eq",
+        "left": {
+          "ref": {
+            "scope": "build",
+            "pointer": "/x-dq-needs/emb.input-accounting"
+          }
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      "on_unknown": "review",
+      "message": "Embedding input accounting (tokenizer, prefixes, limits, content policy) is not evidenced.",
+      "remediation": "Count with the embedding tokenizer, re-chunk or obtain an explicit lossy-policy decision.",
+      "affected_kinds": [
+        "embedding_model",
+        "knowledge_base"
+      ],
+      "owner": "pick-your-ai-research:EMB-04"
+    }
+  ]
+}
