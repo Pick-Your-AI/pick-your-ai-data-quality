@@ -702,8 +702,9 @@ def check_records(
         if not isinstance(raw_cid, str):
             raise GlossaryValidationError(f"{location}.concept_id must be a string")
 
-        mapped_count += 1
         cid = raw_cid.strip()
+        if cid in index.concepts_by_id:
+            mapped_count += 1
         for finding in _check_concept_binding(
             concept_id=cid,
             field_name=field_name,
@@ -803,7 +804,8 @@ def check_records(
             )
             continue
 
-        mapped_count += 1
+        if all(cid in index.concepts_by_id for cid in resolved_cids):
+            mapped_count += 1
         should_check_unit = isinstance(item, dict) and ("unit" in item or "value" in item)
         for cid in resolved_cids:
             for finding in _check_concept_binding(
